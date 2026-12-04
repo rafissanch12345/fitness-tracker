@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{longtable,tabularx,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\title{Fitness Tracker: High-Level Workflow}
+\author{Project owner: rafissanch12345}
+\date{Draft v0.1 --- December 4, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status:} Planning draft. Proposed behavior is not implemented or verified.
+\section*{Revision History}
+\begin{tabularx}{\textwidth}{l l X}
+Version & Snapshot & Changes \\
+0.1 & Planning & Initial draft; scope and implementation pending. \\
+\end{tabularx}
+\tableofcontents
+
+\section{Proposed System Overview}
+\begin{center}
+\fbox{User on local computer}\\[0.5em]
+$\downarrow$ Open local application in browser $\uparrow$\\[0.5em]
+\fbox{Browser UI: Dashboard / Workouts / Goals}\\[0.5em]
+$\downarrow$ Local HTTP requests with workout data $\uparrow$ Results/errors\\[0.5em]
+\fbox{Application: validate input and calculate progress}\\[0.5em]
+$\downarrow$ Parameterized database access $\uparrow$ Saved records\\[0.5em]
+\fbox{SQLite file on the user's computer}
+\end{center}
+\section{Where Data Goes and Who Has Access}
+The user enters a workout or goal in the browser. The local application validates it, writes it to SQLite, and returns the saved result. When the dashboard opens, the application reads saved records and calculates weekly totals. The browser never accesses SQLite directly. The local user, application process, and anyone with sufficient computer/file access can access the saved data. The proposed first release sends no workout records to external services.
+\section{Project Services}
+GitHub contains source code and documentation. Jira contains project tasks. TestRail contains test cases and run evidence. They are development services outside the workout data path. Use synthetic test data in all public artifacts.
+\section{Boundary and Deployment Notes}
+This design assumes a local-only service and no login. A public GitHub repository publishes code and documents; it does not host the running application. A shared or internet-hosted version requires an updated access-control and deployment design.
+
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{longtable,tabularx,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\title{Fitness Tracker: Software Requirements Specification}
+\author{Project owner: rafissanch12345}
+\date{Draft v0.1 --- December 4, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status:} Planning draft. Proposed behavior is not implemented or verified.
+\section*{Revision History}
+\begin{tabularx}{\textwidth}{l l X}
+Version & Snapshot & Changes \\
+0.1 & Planning & Initial draft; scope and implementation pending. \\
+\end{tabularx}
+\tableofcontents
+
+\section{Purpose and Need}
+Fitness Tracker will help an individual record workouts, set weekly activity goals, and review progress in one place. The proposed first release is a local, single-user web application for a course demonstration. It does not provide medical advice.
+\section{Scope and Users}
+The primary user is a person tracking their own workouts on their computer. A reviewer can run the project with sample data. Multi-user accounts, wearable integrations, nutrition tracking, and public hosting are outside the proposed initial scope. Confirm scope with the team and instructor.
+\section{Functional Requirements}
+\begin{longtable}{p{0.13\textwidth}p{0.78\textwidth}}
+FR-01 & Create a workout with date, activity, duration in minutes, and optional notes. \\
+FR-02 & List workouts in newest-date-first order and filter by date range or activity. \\
+FR-03 & Edit and delete an existing workout with a confirmation before deletion. \\
+FR-04 & Set and update a positive weekly activity target in minutes. \\
+FR-05 & Display total minutes, workout count, and goal progress for the current week. \\
+FR-06 & Keep saved workouts and goals after the application restarts. \\
+FR-07 & Show understandable validation errors without losing valid entered fields. \\
+\end{longtable}
+\section{Quality Requirements}
+NFR-01: All database queries use parameters. NFR-02: The service binds only to the local computer by default. NFR-03: Forms have labels, keyboard access, and readable error messages. NFR-04: The setup instructions reproduce a clean local start. NFR-05: With 1,000 sample workouts, list and summary requests should complete within one second on the recorded test machine; this target is not yet measured.
+\section{Acceptance Criteria}
+AC-01: Saving a valid 30-minute workout adds exactly one record and updates the correct weekly summary. AC-02: Blank activity, invalid date, or non-positive duration is rejected. AC-03: An edit survives restart. AC-04: A canceled deletion keeps the record; confirmed deletion removes it. AC-05: Weekly totals respect Monday-through-Sunday boundaries using dates supplied by the user. AC-06: An empty database shows an empty state and zero totals, without errors.
+\section{Assumptions and Open Decisions}
+Jira URL, team roles, due dates, exact package versions, and instructor approval of scope are pending. Duration is stored as a positive whole number of minutes. Proposed maximum duration is 1,440 minutes per workout. Goals are measured in minutes per week. The application uses local calendar dates and a Monday-start week.
+\section{Traceability}
+FR-01/02/06 map to Snapshot 2; FR-03/04/05 map to Snapshot 3; FR-07 and quality requirements are refined throughout Snapshots 2--4. Associate each requirement with a Jira issue and a TestRail case before implementation.
+
+\end{document}

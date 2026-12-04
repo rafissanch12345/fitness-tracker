@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{longtable,tabularx,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\title{Fitness Tracker: README and User Manual}
+\author{Project owner: rafissanch12345}
+\date{Draft v0.1 --- December 4, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status:} Planning draft. Proposed behavior is not implemented or verified.
+\section*{Revision History}
+\begin{tabularx}{\textwidth}{l l X}
+Version & Snapshot & Changes \\
+0.1 & Planning & Initial draft; scope and implementation pending. \\
+\end{tabularx}
+\tableofcontents
+
+\section{Objective and Goals}
+Provide a simple record of exercise and visible weekly progress. Objective 1: capture consistent workout data. Objective 2: make history easy to review. Objective 3: compare activity minutes with a personal goal. Objective 4: make the application reproducible and testable for course evaluation.
+\section{Project Links}
+GitHub: \url{https://github.com/rafissanch12345/fitness-tracker}. Jira: \textbf{TODO: insert the real Jira project URL before submission}. The project is incomplete until the Jira link is supplied.
+\section{Download and Access}
+After publication, open the public GitHub repository and choose Code, then Download ZIP, or clone its HTTPS URL. This starter contains planning documents only; there is no runnable fitness application yet.
+\section{Planned Installation}
+The intended setup is to create a Python virtual environment, install the exact versions in the future requirements.txt, initialize the database, and start the local Flask server. Final commands, required runtime versions, and the local address must be documented and tested when the app exists. Docker instructions must be verified with the actual Dockerfile before submission.
+\section{Planned User Tasks}
+Open Dashboard to see this week's totals. Choose Add Workout, fill in date, activity, and minutes, and save. Open History to filter, edit, or delete a workout. Open Goal Settings to set a weekly minutes target. These instructions describe the proposed interface and must be revised against the implemented pages.
+\section{Troubleshooting and Data}
+Planned guidance: check required fields for validation errors; check application logs for startup problems; back up the database before resetting it. Document the actual database location and backup/restore commands after implementation. Uninstall instructions must explain whether local data is retained.
+\section{Document Compilation}
+Each .tex document is standalone. With a LaTeX installation providing latexmk, run latexmk -pdf followed by the document filename from the docs directory. Run twice with pdflatex if latexmk is unavailable. LaTeX compilation was not available in the starter environment.
+
+\end{document}

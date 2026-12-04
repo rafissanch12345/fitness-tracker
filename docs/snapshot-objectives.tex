@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{longtable,tabularx,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\title{Fitness Tracker: Snapshot Objectives}
+\author{Project owner: rafissanch12345}
+\date{Draft v0.1 --- December 4, 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status:} Planning draft. Proposed behavior is not implemented or verified.
+\section*{Revision History}
+\begin{tabularx}{\textwidth}{l l X}
+Version & Snapshot & Changes \\
+0.1 & Planning & Initial draft; scope and implementation pending. \\
+\end{tabularx}
+\tableofcontents
+
+\section{Snapshot 1: Scope and Design}
+Define the problem, target user, success criteria, and exclusions. Create public repository, Jira backlog, initial SRS, SDD, manual, design specification, and workflow. Exit criteria: scope reviewed, Jira link added, each requirement has an identifier, and the proposed design is consistent. Status: planning draft only.
+\section{Snapshot 2: Working Core}
+Implement database initialization, workout creation, workout history, validation, and persistence. Add automated checks and TestRail cases for FR-01, FR-02, FR-06, and FR-07. Revise the same SRS and SDD. Exit criteria: a clean install works, accepted cases have evidence, and an actual TestRail run report is exported.
+\section{Snapshot 3: Goals and Progress}
+Implement editing, deletion confirmation, weekly goals, filtering refinements, and summary calculations. Test weekly boundaries, empty states, and failures. Revise all affected documents. Exit criteria: FR-03 through FR-05 pass their agreed acceptance criteria and a genuine Snapshot 3 report is exported.
+\section{Snapshot 4: Release and Evaluation}
+Resolve remaining defects, complete accessibility checks, verify container startup and data persistence, finalize the manual and dependency inventory, and run regression tests. Exit criteria: reports exported, traceability complete, all submission links checked, and remaining limitations disclosed.
+\section{TestRail Deliverable Clarification}
+The assignment requests four documents but names three testing snapshots (2, 3, and 4). Provisional slots: Snapshot 2 run, Snapshot 3 run, Snapshot 4 acceptance run, and Snapshot 4 regression run. Confirm the intended fourth report with the instructor. Empty folders and templates are not TestRail exports.
+\section{Milestone Evidence}
+Record actual dates, commit identifiers, Jira issues, TestRail run links, and results at each milestone. Keep one evolving copy of each main document and use Git history/tags to preserve snapshots. Do not claim earlier milestones happened before they did.
+
+\end{document}
