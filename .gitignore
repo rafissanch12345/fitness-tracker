@@ -1,0 +1,19 @@
+# Private local configuration and data
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
