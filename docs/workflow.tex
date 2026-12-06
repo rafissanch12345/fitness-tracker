@@ -1,36 +1,43 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{longtable,tabularx,hyperref}
-\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\usepackage{lmodern,booktabs,longtable,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \title{Fitness Tracker: High-Level Workflow}
-\author{Project owner: rafissanch12345}
-\date{Draft v0.1 --- December 4, 2026}
+\author{Group 2}
+\date{Version 1.1 --- December 6, 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Status:} Planning draft. Proposed behavior is not implemented or verified.
-\section*{Revision History}
-\begin{tabularx}{\textwidth}{l l X}
-Version & Snapshot & Changes \\
-0.1 & Planning & Initial draft; scope and implementation pending. \\
+\section*{Version Description}
+\begin{tabularx}{\textwidth}{l Y l}
+\toprule Version & Description & Date\\\midrule
+0.1 & Initial planning starter. & Dec. 4, 2026\\
+1.1 & Updated for the implemented local application and actual verification. & Dec. 6, 2026\\\bottomrule
 \end{tabularx}
 \tableofcontents
+\newpage
 
-\section{Proposed System Overview}
+\section{How the Software Works}
 \begin{center}
-\fbox{User on local computer}\\[0.5em]
-$\downarrow$ Open local application in browser $\uparrow$\\[0.5em]
-\fbox{Browser UI: Dashboard / Workouts / Goals}\\[0.5em]
-$\downarrow$ Local HTTP requests with workout data $\uparrow$ Results/errors\\[0.5em]
-\fbox{Application: validate input and calculate progress}\\[0.5em]
-$\downarrow$ Parameterized database access $\uparrow$ Saved records\\[0.5em]
-\fbox{SQLite file on the user's computer}
+\fbox{User on the local computer}\\[0.4em]
+$\downarrow$ opens $\uparrow$ interacts with\\[0.4em]
+\fbox{Browser UI: Overview / Workout history / Weekly goals}\\[0.4em]
+$\downarrow$ local HTTP/JSON requests $\uparrow$ results and errors\\[0.4em]
+\fbox{Flask application served by Waitress}\\[0.4em]
+\textit{Validate input, check request origin/token, calculate weekly progress}\\[0.4em]
+$\downarrow$ bound SQL values $\uparrow$ saved records\\[0.4em]
+\fbox{SQLite: workouts and weekly goals on the computer}
 \end{center}
-\section{Where Data Goes and Who Has Access}
-The user enters a workout or goal in the browser. The local application validates it, writes it to SQLite, and returns the saved result. When the dashboard opens, the application reads saved records and calculates weekly totals. The browser never accesses SQLite directly. The local user, application process, and anyone with sufficient computer/file access can access the saved data. The proposed first release sends no workout records to external services.
-\section{Project Services}
-GitHub contains source code and documentation. Jira contains project tasks. TestRail contains test cases and run evidence. They are development services outside the workout data path. Use synthetic test data in all public artifacts.
-\section{Boundary and Deployment Notes}
-This design assumes a local-only service and no login. A public GitHub repository publishes code and documents; it does not host the running application. A shared or internet-hosted version requires an updated access-control and deployment design.
+\section{Data and Access}
+The browser sends entered workout or goal information to the local application. The server validates it and commits valid changes to SQLite. Dashboard requests read saved records and calculate Monday-through-Sunday totals. The browser never opens the database file directly.
+
+The user, running application, and people/processes with sufficient computer or database-file access can read the data. This edition has no login and does not encrypt the database. Python startup binds to loopback. Docker exposes its service to the host loopback address and persists records in a named volume. No fitness data is sent to external services.
+\section{Tools Outside the Workout Data Path}
+GitHub contains source and documents. Jira contains tasks/assignments. TestRail is intended to hold cases and actual run evidence. Use only synthetic records in public artifacts. The public repository does not make the running app or its database public. Shared hosting would require a separate access-control and deployment design.
 
 \end{document}

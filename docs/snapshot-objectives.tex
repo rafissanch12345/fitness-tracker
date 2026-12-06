@@ -1,32 +1,38 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{longtable,tabularx,hyperref}
-\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\usepackage{lmodern,booktabs,longtable,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \title{Fitness Tracker: Snapshot Objectives}
-\author{Project owner: rafissanch12345}
-\date{Draft v0.1 --- December 4, 2026}
+\author{Group 2}
+\date{Version 1.1 --- December 6, 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Status:} Planning draft. Proposed behavior is not implemented or verified.
-\section*{Revision History}
-\begin{tabularx}{\textwidth}{l l X}
-Version & Snapshot & Changes \\
-0.1 & Planning & Initial draft; scope and implementation pending. \\
+\section*{Version Description}
+\begin{tabularx}{\textwidth}{l Y l}
+\toprule Version & Description & Date\\\midrule
+0.1 & Initial planning starter. & Dec. 4, 2026\\
+1.1 & Updated for the implemented local application and actual verification. & Dec. 6, 2026\\\bottomrule
 \end{tabularx}
 \tableofcontents
+\newpage
 
-\section{Snapshot 1: Scope and Design}
-Define the problem, target user, success criteria, and exclusions. Create public repository, Jira backlog, initial SRS, SDD, manual, design specification, and workflow. Exit criteria: scope reviewed, Jira link added, each requirement has an identifier, and the proposed design is consistent. Status: planning draft only.
+\section{Snapshot 1: Requirements and Design}
+Objectives: define scope, audience, acceptance criteria, architecture, UI and database; create public repository and Jira; prepare SRS/SDD version 1.0. Evidence: original Group 2 sources and Jira FIT-1/FIT-2 review tasks. Status: documents and workspace exist; team approval remains to be recorded. Do not backdate sign-off.
 \section{Snapshot 2: Working Core}
-Implement database initialization, workout creation, workout history, validation, and persistence. Add automated checks and TestRail cases for FR-01, FR-02, FR-06, and FR-07. Revise the same SRS and SDD. Exit criteria: a clean install works, accepted cases have evidence, and an actual TestRail run report is exported.
-\section{Snapshot 3: Goals and Progress}
-Implement editing, deletion confirmation, weekly goals, filtering refinements, and summary calculations. Test weekly boundaries, empty states, and failures. Revise all affected documents. Exit criteria: FR-03 through FR-05 pass their agreed acceptance criteria and a genuine Snapshot 3 report is exported.
-\section{Snapshot 4: Release and Evaluation}
-Resolve remaining defects, complete accessibility checks, verify container startup and data persistence, finalize the manual and dependency inventory, and run regression tests. Exit criteria: reports exported, traceability complete, all submission links checked, and remaining limitations disclosed.
-\section{TestRail Deliverable Clarification}
-The assignment requests four documents but names three testing snapshots (2, 3, and 4). Provisional slots: Snapshot 2 run, Snapshot 3 run, Snapshot 4 acceptance run, and Snapshot 4 regression run. Confirm the intended fourth report with the instructor. Empty folders and templates are not TestRail exports.
-\section{Milestone Evidence}
-Record actual dates, commit identifiers, Jira issues, TestRail run links, and results at each milestone. Keep one evolving copy of each main document and use Git history/tags to preserve snapshots. Do not claim earlier milestones happened before they did.
+Objectives: implement valid workout creation, history, inclusive filters, persistence, and corrective validation. Jira: FIT-3 (Juan Contreras) and FIT-4 (Kyle M Hulog). Current build includes these capabilities and automated checks; snapshot acceptance and a genuine Snapshot 2 TestRail run/export remain pending.
+\section{Snapshot 3: Goals and History Management}
+Objectives: implement weekly goals and dashboard summaries, editing, delete confirmation, and filtering refinements. Jira: FIT-5 (Rafael Sanchez) and FIT-6 (Luc Sanders). Current build includes these capabilities, boundary checks, and observed browser flows; team acceptance and a genuine Snapshot 3 run/export remain pending.
+\section{Snapshot 4: Reproduction, Review, and Release}
+Objectives: pin dependencies, verify Docker startup/non-root persistence, finish user instructions, perform accessibility/release review, and execute/export the required test reports. Jira: FIT-7 (KyuHo Lee), FIT-8 (Luc Sanders), FIT-9 (Kyle M Hulog). Docker and initial verification have run; team review, TestRail access/execution, and final instructor clarification remain outstanding.
+\section{Four TestRail Documents}
+The assignment names Snapshots 2, 3, and 4 but requests four documents. Provisional allocation: Snapshot 2 core run, Snapshot 3 feature run, Snapshot 4 acceptance run, Snapshot 4 regression run. The instructor must confirm this allocation. No TestRail site URL was supplied, so no TestRail run or export is claimed. Prepared cases and automated verification are not substitutes for these four exports.
+\section{Milestone Evidence and Revision Rules}
+Maintain a single evolving SRS and a single evolving SDD. Record actual revision dates, Git commits/tags, Jira identifiers, TestRail run URLs, and results. Tag snapshot-1 through snapshot-4 only when the corresponding milestones are genuinely reviewed/completed. A single build implementing later features does not establish a historical release sequence.
 
 \end{document}

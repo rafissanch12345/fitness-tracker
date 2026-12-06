@@ -1,34 +1,83 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{longtable,tabularx,hyperref}
-\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\usepackage{lmodern,booktabs,longtable,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \title{Fitness Tracker: README and User Manual}
-\author{Project owner: rafissanch12345}
-\date{Draft v0.1 --- December 4, 2026}
+\author{Group 2}
+\date{Version 1.1 --- December 6, 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Status:} Planning draft. Proposed behavior is not implemented or verified.
-\section*{Revision History}
-\begin{tabularx}{\textwidth}{l l X}
-Version & Snapshot & Changes \\
-0.1 & Planning & Initial draft; scope and implementation pending. \\
+\section*{Version Description}
+\begin{tabularx}{\textwidth}{l Y l}
+\toprule Version & Description & Date\\\midrule
+0.1 & Initial planning starter. & Dec. 4, 2026\\
+1.1 & Updated for the implemented local application and actual verification. & Dec. 6, 2026\\\bottomrule
 \end{tabularx}
 \tableofcontents
+\newpage
 
-\section{Objective and Goals}
-Provide a simple record of exercise and visible weekly progress. Objective 1: capture consistent workout data. Objective 2: make history easy to review. Objective 3: compare activity minutes with a personal goal. Objective 4: make the application reproducible and testable for course evaluation.
-\section{Project Links}
-GitHub: \url{https://github.com/rafissanch12345/fitness-tracker}. Jira: \textbf{TODO: insert the real Jira project URL before submission}. The project is incomplete until the Jira link is supplied.
-\section{Download and Access}
-After publication, open the public GitHub repository and choose Code, then Download ZIP, or clone its HTTPS URL. This starter contains planning documents only; there is no runnable fitness application yet.
-\section{Planned Installation}
-The intended setup is to create a Python virtual environment, install the exact versions in the future requirements.txt, initialize the database, and start the local Flask server. Final commands, required runtime versions, and the local address must be documented and tested when the app exists. Docker instructions must be verified with the actual Dockerfile before submission.
-\section{Planned User Tasks}
-Open Dashboard to see this week's totals. Choose Add Workout, fill in date, activity, and minutes, and save. Open History to filter, edit, or delete a workout. Open Goal Settings to set a weekly minutes target. These instructions describe the proposed interface and must be revised against the implemented pages.
-\section{Troubleshooting and Data}
-Planned guidance: check required fields for validation errors; check application logs for startup problems; back up the database before resetting it. Document the actual database location and backup/restore commands after implementation. Uninstall instructions must explain whether local data is retained.
-\section{Document Compilation}
-Each .tex document is standalone. With a LaTeX installation providing latexmk, run latexmk -pdf followed by the document filename from the docs directory. Run twice with pdflatex if latexmk is unavailable. LaTeX compilation was not available in the starter environment.
+\section{Objective and Need}
+Fitness Tracker helps an individual record exercise, review history, set weekly activity targets, and view progress without an external fitness account. The objectives are consistent workout capture, understandable weekly summaries, local data persistence, and reproducible setup for course review. It is a personal tracking tool, not a source of medical recommendations.
+\section{Access and Project Links}
+Public source repository: \url{https://github.com/rafissanch12345/fitness-tracker}.
+
+Jira: \url{https://cs3338-group2.atlassian.net/browse/FIT}. Jira requires workspace access. Work items FIT-1 through FIT-9 cover documentation review, implementation, testing, and release review.
+
+Download the repository using Code / Download ZIP on GitHub, or clone it:
+\begin{verbatim}
+git clone https://github.com/rafissanch12345/fitness-tracker.git
+cd fitness-tracker
+\end{verbatim}
+\section{Local Installation and Startup}
+The verified Python version is 3.13.3. A recent browser and a Python distribution with sqlite3 support are required. From the repository root on macOS/Linux:
+\begin{verbatim}
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python serve.py
+\end{verbatim}
+On Windows use \texttt{py -3.13 -m venv .venv}, then activate with \texttt{.venv\textbackslash Scripts\textbackslash Activate.ps1} in PowerShell; the install/start commands are the same. Windows commands are documented but were not executed in this verification.
+
+Open \url{http://127.0.0.1:8080}. Keep the terminal running and stop the server with Control+C. There is no login: this edition is for one user on one local computer. The first launch creates an empty database and a session-signing key under \texttt{instance/}.
+\section{Using Docker}
+Start Docker Desktop (or an equivalent Docker engine) first. From the repository root:
+\begin{verbatim}
+docker compose up --build -d
+\end{verbatim}
+Open \url{http://127.0.0.1:8080}. The port is published to the host loopback address. Inside the container the service listens on port 8080, runs as user 10001, and stores data in the named volume mounted at \texttt{/data}. Stop with \texttt{docker compose down}; the volume remains. Do not add \texttt{-v} unless you intend to remove that volume and its saved data.
+
+If another service uses 8080, stop it first or change only the host-side mapping in compose.yaml, for example to \texttt{127.0.0.1:8082:8080}. For local Python use, set \texttt{FITNESS\_PORT=8082} before startup. The app accepts localhost and loopback hostnames; deployment on other hosts is outside this release.
+\section{User Tasks}
+\subsection{Log a Workout}
+Choose Log a workout. Enter a valid date (1900--9998), an activity of 1--80 characters, and a whole-number duration of 1--1,440 minutes. Notes are optional, up to 1,000 characters. Save to persist the record and refresh totals. Invalid fields show corrective messages while valid entries remain. Cancel closes the form without saving.
+\subsection{Review and Filter History}
+Choose Workout history. Records appear newest-date-first; ties use newest record first. Filter by From date, To date, and an exact activity name (case-insensitive). Date limits are inclusive. Apply filters shows matching records; Reset clears all filters. History is independent of the dashboard week selector.
+\subsection{Edit or Delete}
+Choose Edit beside a record, change its fields, then Save workout. Delete opens a confirmation identifying the record. Keep workout cancels; Delete workout removes it from active storage and updates totals. User-made backups are not automatically changed.
+\subsection{Set Goals and Review the Dashboard}
+Use the week selector or arrow buttons to review a Monday-through-Sunday week. Choose Set weekly goal, enter a personal target of 1--10,080 minutes, and save. Other weeks retain their own targets. The dashboard shows total minutes, workout count, active days, a daily chart, and goal progress. The numeric percentage can exceed 100\%; its progress bar stops at full. With no target, the app displays No goal set.
+\section{Privacy, Backup, and Removal}
+Workouts remain in local SQLite storage. No workout data is sent to external fitness services, GitHub, Jira, or TestRail. The local database is not encrypted; people with sufficient computer/file access may read it. Avoid sensitive medical details. Public demonstrations must use synthetic records. Source code being public does not publish the running application or database.
+
+For a local backup, stop the server and copy \texttt{instance/fitness.sqlite3} to a safe location. To restore, stop the server, keep a copy of the current file, and replace the database with the backup. For a Docker backup, stop the Compose service, obtain its container ID using \texttt{docker compose ps -aq fitness-tracker}, then copy \texttt{CONTAINER:/data/fitness.sqlite3} with \texttt{docker cp}; restart using \texttt{docker compose start}. Restore only while the service is stopped, ensuring the file remains writable by UID 10001.
+
+Uninstalling Python packages does not delete saved records. To remove all local records, stop the app and remove its local database (and any backups you no longer want). For Docker, \texttt{docker compose down -v} removes the Compose volume and its records; this is destructive and should be deliberate.
+\section{Troubleshooting}
+If the page does not load, check that the app is running and the correct port is open locally. If the browser asks you to refresh after a failed request, reload and retry. Storage errors may indicate permissions, a locked database, or insufficient disk space; preserve records before changing storage files. See \texttt{docker compose logs} for container startup failures. Do not place credentials, database files, or sensitive notes in public issues.
+\section{Testing and Documentation Builds}
+Run \texttt{python -m unittest discover -s tests -v} from the repository root after installing dependencies. See \path{docs/testing/verification.md} for the actual observed checks. This evidence is separate from the four pending TestRail exports.
+
+Every main .tex document is standalone. With a LaTeX distribution providing latexmk:
+\begin{verbatim}
+cd docs
+latexmk -pdf -interaction=nonstopmode -halt-on-error *.tex
+\end{verbatim}
+The sources were also compiled with Tectonic during verification. Keep one evolving SRS and SDD; preserve actual milestones through Git commits/tags rather than fabricated historical revisions.
 
 \end{document}

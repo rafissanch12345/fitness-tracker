@@ -14,7 +14,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small Group 2 | Fitness Tracker}
-\fancyhead[R]{\small Snapshot 1 | Version 1.0}
+\fancyhead[R]{\small Implementation review | Version 1.1}
 \fancyfoot[C]{\thepage}
 \setlength{\headheight}{14pt}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -38,11 +38,11 @@ KyuHo Lee\\
 Luc Sanders
 \vspace{0.5in}
 
-{\large Version 1.0 | Snapshot 1\par}
-{\large December 4, 2026\par}
+{\large Version 1.1 | Implementation review\par}
+{\large December 6, 2026\par}
 \vfill
 \begin{minipage}{0.9\textwidth}
-\textbf{Document status:} Initial Snapshot 1 documentation baseline. Requirements and design describe the planned application; implementation and test results are not claimed. Group review is required before submission.
+\textbf{Document status:} Implementation review baseline. The local application is implemented and has automated and browser checks. Group acceptance and genuine TestRail exports remain pending. The original Snapshot 1 v1.0 sources are preserved in Git history.
 \end{minipage}
 \end{titlepage}
 \pagenumbering{roman}
@@ -57,6 +57,7 @@ Luc Sanders
 \midrule
 0.1 & Initial project planning draft. & Dec. 4, 2026\\
 1.0 & Snapshot 1 baseline reorganized for Lab 14; adds cover, interfaces, glossary, and project-specific detail. & Dec. 4, 2026\\
+1.1 & Records implemented local build, actual interfaces, validation, setup, and verification limitations. & Dec. 6, 2026\\
 \bottomrule
 \end{tabularx}
 
@@ -93,7 +94,7 @@ The planned client uses HTML, CSS, and JavaScript. It communicates with a local 
 
 No external fitness API, analytics service, or cloud database is required. GitHub stores source and documentation; Jira tracks project work; TestRail will store test cases and run evidence. These tools are outside the application's workout-data flow.
 \subsection{Communication and Environment}
-The service shall be reachable only through a local loopback address by default. Client and server shall share an origin; unrestricted cross-origin access shall not be enabled. Invalid requests shall receive a clear error response without exposing database paths, stack traces, or workout notes. The final supported runtime versions and installation commands shall be verified during implementation.
+The service shall be reachable only through a local loopback address by default. Client and server shall share an origin; unrestricted cross-origin access shall not be enabled. Invalid requests shall receive a clear error response without exposing database paths, stack traces, or workout notes. The verified runtime is Python 3.13.3. Exact package versions are pinned in requirements.txt; installation and container commands are documented in the README and user manual.
 \subsection{Input Rules and States}
 A workout shall contain a valid calendar date in YYYY-MM-DD format, a trimmed activity name of 1--80 characters, and an integer duration of 1--1,440 minutes. Optional notes shall be limited to 1,000 characters. A weekly goal shall be an integer of 1--10,080 minutes, representing a user-entered tracking target rather than a health recommendation. A start-date filter shall not follow its end date. An empty history shall show an empty state; failed saves shall retain the user's valid form entries for correction or retry.
 \newpage
@@ -129,6 +130,9 @@ The user shall receive a short notice explaining what is stored, where it is sto
 The application shall describe activity and goals without diagnoses, treatment advice, promised health outcomes, or shaming language. Goals are personal tracking preferences. Demonstrations, screenshots, issues, and tests shall use synthetic records. Team members shall not publish real workout notes, credentials, or database files to the public repository.
 
 The team shall review third-party licenses and acknowledge reused materials. Applicable institutional rules and privacy obligations must be reviewed before collecting information from other people or expanding deployment. This design does not claim legal certification or compliance with a named regulation.
+\section{Implementation and Verification Status}
+The implementation includes dashboard summaries with a daily chart, creating, editing, and deleting workouts, inclusive history filters, weekly targets, SQLite persistence, same-origin/CSRF request checks, and a Docker configuration. Test evidence is recorded separately in \path{docs/testing/verification.md}. TestRail export files and team acceptance are still required. Snapshot labels describe the project plan and do not invent earlier releases or imply milestone approval.
+
 \section{Glossary}
 \begin{tabularx}{\textwidth}{@{}l Y@{}}
 \toprule \textbf{Acronym} & \textbf{Meaning}\\ \midrule
@@ -146,7 +150,7 @@ UI & User Interface.\\
 \section{References}
 \begin{enumerate}
 \item Lab Assignment 14: Building Software Documentation with LaTeX. Course assignment instructions supplied by the student.
-\item Group 2. \textit{Fitness Tracker Software Design Document}, version 1.0, December 4, 2026. Companion file: \texttt{group2\_SDD.tex}.
+\item Group 2. \textit{Fitness Tracker Software Design Document}, version 1.1, December 6, 2026. Companion file: \texttt{group2\_SDD.tex}.
 \item Project repository and Jira workspace linked in Section 2.4.
 \end{enumerate}
 

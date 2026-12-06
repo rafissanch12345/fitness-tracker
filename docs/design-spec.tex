@@ -1,47 +1,73 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{longtable,tabularx,hyperref}
-\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue}
+\usepackage{lmodern,booktabs,longtable,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \title{Fitness Tracker: Design Specification}
-\author{Project owner: rafissanch12345}
-\date{Draft v0.1 --- December 4, 2026}
+\author{Group 2}
+\date{Version 1.1 --- December 6, 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Status:} Planning draft. Proposed behavior is not implemented or verified.
-\section*{Revision History}
-\begin{tabularx}{\textwidth}{l l X}
-Version & Snapshot & Changes \\
-0.1 & Planning & Initial draft; scope and implementation pending. \\
+\section*{Version Description}
+\begin{tabularx}{\textwidth}{l Y l}
+\toprule Version & Description & Date\\\midrule
+0.1 & Initial planning starter. & Dec. 4, 2026\\
+1.1 & Updated for the implemented local application and actual verification. & Dec. 6, 2026\\\bottomrule
 \end{tabularx}
 \tableofcontents
+\newpage
 
-\section{Page and Tool Inventory}
-\begin{longtable}{p{0.2\textwidth}p{0.7\textwidth}}
-Dashboard & Week selector, total minutes, workout count, goal percentage, empty state, and shortcut to add a workout. \\
-Workout Form & Labeled date, activity, positive integer duration, optional notes, save/cancel controls, and inline errors. Reused for creation and editing. \\
-History & Workout list, start/end dates, activity filter, reset filter, edit action, and delete confirmation. \\
-Goal Settings & Week selector, current target, positive target input, and save confirmation. \\
-Application API & Validates requests, coordinates calculations, handles errors, and restricts database access. \\
-Persistence & SQLite schema, database initialization, and future migration/backup tools. \\
-Testing & Automated checks and manual cases managed in TestRail; genuine run exports stored in docs/testing/reports. \\
+\section{Page, Part, and Tool Inventory}
+\begin{longtable}{@{}p{0.22\textwidth}p{0.70\textwidth}@{}}
+\toprule Part & Implemented behavior\\\midrule\endhead
+Navigation shell & Overview, Workout history, and Weekly goals links; local-only status; keyboard skip link; responsive sidebar/mobile navigation.\\
+Week selector & A date input, previous/next week buttons, This week action, and Monday--Sunday range label. Controls dashboard and goal context, not history filters.\\
+Dashboard & Active minutes, workout count, active days, seven-day SVG activity chart with an accessible text description, recent workouts, and a personal goal card.\\
+Workout form & Modal form for date, activity, integer duration, and notes; inline validation, field retention, Cancel, and disabled duplicate submission while saving.\\
+History & Newest-date-first list, inclusive start/end dates, case-insensitive exact activity filter, reset, edit, delete, empty and error states. Notes are rendered as text.\\
+Goal settings & Selected week's target, goal explanation, and a modal input for create/update. Unset targets have an explicit state.\\
+Delete confirmation & Identifies the selected workout; Keep workout cancels and Delete workout confirms. Initial focus favors cancellation.\\
+Application & Flask route/service/data-access functions in src/app.py; validates JSON, restricts hosts/origins, checks a signed-session CSRF token, and returns consistent errors.\\
+Persistence & SQLite schema with workouts and weekly\_goals; parameterized values, transactions, date index, request-scoped connection cleanup, and schema version 1.\\
+Runtime & serve.py starts Waitress; no debug server or frontend build pipeline is required.\\
+Container & Pinned Python base, pinned Python packages, non-root user, health check, named data volume, and loopback-only Compose port publication.\\
+Testing tools & Python unittest integration suite plus observed Chrome and Docker checks. TestRail cases are prepared separately; exports are still required.\\
+\bottomrule
 \end{longtable}
-\section{Visual and Interaction Rules}
-Use a readable, responsive layout with clear navigation between Dashboard, History, and Goals. Use labels and text in addition to color for validation and progress. All actions must be keyboard accessible. Provide explicit loading, empty, error, and success states. Avoid displaying invented health metrics.
-\section{Proposed Runtime and Dependency Inventory}
-\begin{longtable}{p{0.24\textwidth}p{0.66\textwidth}}
-Python & Runtime; exact supported version TBD and must be pinned. \\
-Flask & Proposed application library; pin the direct and transitive packages in a lock file. \\
-SQLite / sqlite3 & Database engine and Python binding; confirm included runtime support. \\
-HTML, CSS, JavaScript & Browser interface; no frontend framework, build system, CDN, or JavaScript package proposed. \\
-Production WSGI server & Select and pin if required for the container; development server is for local development only. \\
-Python unittest & Proposed standard-library automated test runner; no separate runtime package. \\
-LaTeX / latexmk & Documentation-only tools; not needed in the application container. \\
-Git, Jira, TestRail & Development/project services; not application runtime dependencies. \\
-\end{longtable}
-\section{Container Specification to Complete}
-Add a Dockerfile only after the application can start. Pin the Python base image and all application packages, including transitive dependencies. Copy application source, static assets, templates, and initialization scripts. Use a non-root runtime user and a persistent writable volume for SQLite. Record the internal port, host loopback mapping, health check, entry command, environment variables, and backup procedure. Do not place secrets or personal data in the image. Exact versions, full transitive inventory, Dockerfile, and tested build/run commands are pending; this draft is not a final dependency manifest.
-\section{Validation}
-Validate every page at desktop and narrow widths. Confirm invalid input handling, keyboard navigation, goal calculations, persistence, and a fresh container build. Update this document whenever a page, tool, dependency, or deployment choice changes.
+\section{Complete Application Package Inventory}
+\begin{tabularx}{\textwidth}{@{}l l Y@{}}
+\toprule Package & Version & Role\\\midrule
+Flask & 3.1.3 & Application framework (direct dependency).\\
+waitress & 3.0.2 & WSGI server (direct dependency).\\
+Werkzeug & 3.1.9 & Flask HTTP/routing support.\\
+Jinja2 & 3.1.6 & Flask template rendering.\\
+MarkupSafe & 3.0.4 & Template text escaping.\\
+itsdangerous & 2.2.0 & Signed-session support.\\
+click & 8.5.1 & Flask command-line support.\\
+blinker & 1.9.0 & Flask signal support.\\
+\bottomrule
+\end{tabularx}
+The exact same eight packages are pinned in requirements.txt. Python standard-library modules include sqlite3, datetime, pathlib, re, secrets, os, and contextlib; unittest/tempfile are used for testing. There are no npm dependencies, remote fonts, CDN scripts, image downloads, or external fitness API dependencies.
+\section{Container Inputs and Reproduction}
+The base image is \texttt{python:3.13.3-slim-bookworm}, pinned to digest:
+\begin{quote}\small\ttfamily\raggedright
+sha256:56a11364ffe0fee3bd60af6d6d5209eba8a99c2c16dc4c7c5861dc06261503cc
+\end{quote}
+It supplies Python 3.13.3, the Debian Bookworm base, and SQLite support (SQLite 3.40.1 observed inside the verified image). SQLite is a runtime library, not an additional Python package. The local macOS Python also used 3.13.3, with SQLite 3.49.1. Base-image operating-system components are inherited from that digest; no additional apt packages are installed. For a full installed-system inventory use \texttt{dpkg-query -W} in the container.
+
+The image copies requirements.txt, serve.py, and src/ (including templates and static assets). It installs all eight packages, creates UID/GID 10001, owns /data, and starts \texttt{python serve.py}. Runtime environment variables: FITNESS\_DATA\_DIR=/data, FITNESS\_HOST=0.0.0.0, FITNESS\_PORT=8080, PYTHONDONTWRITEBYTECODE=1, and PYTHONUNBUFFERED=1. The internal listening address is isolated by Compose's host mapping \texttt{127.0.0.1:8080:8080}.
+
+The health check requests /health locally; it uses Python urllib rather than requiring curl. The named volume stores the database and session key. Source documents and test artifacts are excluded from the application image. No secret or real workout database is shipped. See the manual for build, stop, backup, restore, and removal commands.
+\section{Accessibility, Errors, and Data Boundaries}
+The visual design uses a green/cream palette, text labels, keyboard focus indicators, responsive views, and native modal dialogs. A desktop review and 390-pixel viewport review were performed; the latter showed no horizontal document overflow. These observations are not a full assistive-technology audit.
+
+Server validation enforces dates from 1900 through 9998, activity length 1--80, workout minutes 1--1,440, notes up to 1,000 characters, and goal minutes 1--10,080. Integers exclude booleans and fractional values. Mutations require JSON and a valid CSRF token. A same-origin policy, trusted local hosts, an HTTP-only SameSite session cookie, and a self-only content security policy support the local-only boundary. There are no accounts; computer/file access determines access to records.
+\section{Verification and Remaining Work}
+Actual test outcomes are recorded in docs/testing/verification.md. The team must review the build and documents, run/record genuine TestRail cases and four exports, and confirm the fourth report's intended allocation with the instructor. No prior snapshot tags or independent sign-offs are claimed.
 
 \end{document}

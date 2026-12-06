@@ -14,7 +14,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small Group 2 | Fitness Tracker}
-\fancyhead[R]{\small Snapshot 1 | Version 1.0}
+\fancyhead[R]{\small Implementation review | Version 1.1}
 \fancyfoot[C]{\thepage}
 \setlength{\headheight}{14pt}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -38,11 +38,11 @@ KyuHo Lee\\
 Luc Sanders
 \vspace{0.5in}
 
-{\large Version 1.0 | Snapshot 1\par}
-{\large December 4, 2026\par}
+{\large Version 1.1 | Implementation review\par}
+{\large December 6, 2026\par}
 \vfill
 \begin{minipage}{0.9\textwidth}
-\textbf{Document status:} Initial Snapshot 1 documentation baseline. Requirements and design describe the planned application; implementation and test results are not claimed. Group review is required before submission.
+\textbf{Document status:} Implementation review baseline. The local application is implemented and has automated and browser checks. Group acceptance and genuine TestRail exports remain pending. The original Snapshot 1 v1.0 sources are preserved in Git history.
 \end{minipage}
 \end{titlepage}
 \pagenumbering{roman}
@@ -57,12 +57,17 @@ Luc Sanders
 \midrule
 0.1 & Initial project planning draft. & Dec. 4, 2026\\
 1.0 & Snapshot 1 baseline reorganized for Lab 14; adds cover, interfaces, glossary, and project-specific detail. & Dec. 4, 2026\\
+1.1 & Records implemented local build, actual interfaces, validation, setup, and verification limitations. & Dec. 6, 2026\\
 \bottomrule
 \end{tabularx}
 
+\subsection*{Revision Policy}
+Maintain one evolving SDD and one evolving SRS. Update their version-description tables when requirements or design change, and use actual Git commits/tags to preserve completed snapshots. Do not label planned features as implemented or planned tests as passed.
+
+
 \section{Introduction}
 \subsection{Purpose of the Document}
-This Software Design Document (SDD) explains how Group 2 plans to implement the requirements in the companion SRS. It defines the architecture, user workflow, interfaces, database, and design constraints for Snapshot 1. It is a design baseline, not a statement that application code or tests are complete.
+This Software Design Document (SDD) explains how Group 2 plans to implement the requirements in the companion SRS. It defines the architecture, user workflow, interfaces, database, and design constraints for Snapshot 1. Version 1.1 describes the implemented local build. Automated and browser checks have run; independent team acceptance and TestRail reports remain outstanding.
 \subsection{Intended Audience}
 The audience includes the Group 2 development and testing team, the course instructor, and future maintainers. Developers can use the component boundaries and data rules to divide work; testers can derive checks from the workflows and the SRS requirement identifiers.
 \subsection{Overview of the System}
@@ -114,17 +119,17 @@ SQLite storage & Persist workouts and one goal per week in a local file outside 
 \texttt{PUT /api/goals/:week} & Normalize the supplied date to Monday; create or replace that week's target. Return 201 for creation or 200 for replacement.\\
 \bottomrule
 \end{longtable}
-The notation \texttt{:id} identifies an integer workout identifier; \texttt{:week} and \texttt{DATE} identify ISO calendar dates. Responses use JSON, except the empty delete response. Errors use an object with a stable code, a readable message, and optional field errors. Return 400 for invalid input, 404 for a missing workout, 415 for an unsupported mutation content type, and a generic 500 for unexpected failures.
+The notation \texttt{:id} identifies an integer workout identifier; \texttt{:week} and \texttt{DATE} identify ISO calendar dates. Responses use JSON, except the empty delete response. Errors use an object with a stable code, a readable message, and optional field errors. Return 400 for invalid input, 404 for a missing workout, 415 for an unsupported mutation content type, 503 for unavailable database storage, and a generic 500 for unexpected failures.
 \subsection{Calculations and Failure Handling}
 For a selected Monday, include workout dates from that Monday up to, but not including, the following Monday. Calculate totals from saved workouts rather than storing duplicate summary records. Goal percentage equals $100\times\mathrm{minutes}/\mathrm{target}$. Round displayed percentages to one decimal place; do not cap the numeric result at 100\%. With no goal, return a null target/percentage and display ``No goal set.'' A progress bar can cap its fill at 100\% without changing the text.
 
 On a failed write, roll back the transaction and preserve the user's form entries. Refresh summaries only after a confirmed successful mutation. Do not automatically retry an ambiguous creation response, since the first write may have succeeded. A missing or deleted workout produces a recoverable message and a history refresh. Logs must omit personal notes and detailed database errors from user-visible responses.
 \subsection{Access and Deployment Boundary}
-The application process accesses the database on behalf of the browser. The local computer's user and others with sufficient file access can read the database. This baseline has no accounts or per-user permissions. Bind the host service to loopback, reject unexpected origins/hosts, and require same-origin JSON mutation requests. Do not allow unrestricted cross-origin access. Use synthetic data in public project tools. GitHub, Jira, and TestRail are development services, not runtime recipients of workout records.
+The server accesses SQLite for the browser. People with sufficient local file access can also read it; there are no accounts or per-user permissions. The service restricts hosts and origins, binds locally by default, and requires a CSRF token for mutations. GitHub, Jira, and TestRail hold project artifacts, not runtime workout data. Use synthetic records in public artifacts.
 \newpage
 \section{User Interface}
 \subsection{How to Use the Planned System}
-After installation and local startup are implemented, the user will open the documented local browser address. Dashboard will show the current week's totals and a prompt to add a workout. Add Workout opens the form; saving valid data returns a confirmation and updates the displayed results. History lets the user change filters, edit a record, or confirm its deletion. Goal Settings lets the user select a week and save its minutes target. The interface will offer a route back to Dashboard from each view.
+Run \texttt{python serve.py} after installing requirements, then open \url{http://127.0.0.1:8080}. Dashboard will show the current week's totals and a prompt to add a workout. Add Workout opens the form; saving valid data returns a confirmation and updates the displayed results. History lets the user change filters, edit a record, or confirm its deletion. Goal Settings lets the user select a week and save its minutes target. The interface will offer a route back to Dashboard from each view.
 \subsection{Page Design and Interaction States}
 \begin{tabularx}{\textwidth}{@{}p{0.22\textwidth} Y@{}}
 \toprule \textbf{Page / part} & \textbf{Controls and behavior}\\ \midrule
@@ -139,10 +144,10 @@ Shared UI & Persistent navigation, keyboard focus indicators, visible labels, re
 \subsection{Validation Design}
 The server is authoritative. Accept valid calendar dates, activity names of 1--80 characters after trimming, integer workout duration of 1--1,440 minutes, and notes of up to 1,000 characters. Weekly targets must be integers of 1--10,080 minutes. Reject invalid ranges and identifiers. Store date-only values without timezone conversion. Store technical timestamps separately in UTC. Client checks mirror these rules for convenience but never replace server validation.
 \subsection{Screenshots}
-Screenshots are optional for this assignment and are omitted because the application interface has not been implemented. Future revisions can add screenshots taken from actual builds.
+Screenshots remain optional and are omitted from this document. The implemented interface was inspected in Chrome at desktop width and at a 390-pixel mobile width. See docs/testing/verification.md for the observed checks.
 \newpage
 \subsection{Database Design and Explanation}
-The proposed file is \texttt{instance/fitness.sqlite3}, excluded from Git. Python's sqlite3 module connects to the file; SQLite does not require a separate database-server service [2]. Separate workout and goal tables avoid repeating a week's target on every workout.
+The default local file is \texttt{instance/fitness.sqlite3}, excluded from Git. Python's sqlite3 module connects to the file; SQLite does not require a separate database-server service [2]. Separate workout and goal tables avoid repeating a week's target on every workout.
 \begin{longtable}{@{}p{0.29\textwidth}p{0.15\textwidth}p{0.47\textwidth}@{}}
 \toprule \textbf{Workout field} & \textbf{Type} & \textbf{Meaning / constraint}\\ \midrule
 \endhead
@@ -167,8 +172,11 @@ A goal relates to zero or more workouts through the calculated week of each work
 
 Deleting a workout removes its row, then the next summary query recalculates totals. Saving a goal inserts or updates the row identified by its Monday date. Do not store a separate user table in this single-user baseline. Back up the database before schema changes; later migrations must document any data conversion. User-made backups require separate handling when deleting all personal data.
 \subsection{Packages and Implementation Decisions}
-The planned runtime uses Python, Flask, a Python distribution with sqlite3 support, and browser HTML/CSS/JavaScript. No frontend package manager or external API is required by this design. Exact supported versions and the full transitive dependency list remain implementation decisions to pin and verify. A later Dockerfile must include the runtime and app files, a writable persistent database volume, a non-root process, and a loopback-only host port mapping. Flask's development server is for development; select a suitable WSGI server for the container [1].
+The planned runtime uses Python, Flask, a Python distribution with sqlite3 support, and browser HTML/CSS/JavaScript. No frontend package manager or external API is required by this design. Python 3.13.3 and the complete application package versions are recorded in requirements.txt and the design specification. The Dockerfile includes the runtime and app files, a writable persistent database volume, a non-root process, and a loopback-only host port mapping. The app runs with Waitress 3.0.2 locally and in the container. The Compose file publishes only to the host loopback address.
 \newpage
+\section{Implementation and Verification Status}
+The implementation includes dashboard summaries with a daily chart, creating, editing, and deleting workouts, inclusive history filters, weekly targets, SQLite persistence, same-origin/CSRF request checks, and a Docker configuration. Test evidence is recorded separately in \path{docs/testing/verification.md}. TestRail export files and team acceptance are still required. Snapshot labels describe the project plan and do not invent earlier releases or imply milestone approval.
+
 \section{Glossary}
 \begin{tabularx}{\textwidth}{@{}l Y@{}}
 \toprule \textbf{Acronym} & \textbf{Meaning}\\ \midrule
@@ -187,16 +195,15 @@ WSGI & Web Server Gateway Interface; Python application/server interface.\\
 \bottomrule
 \end{tabularx}
 \section{References}
+\small
+\raggedright
 The following resources informed the planned design. Accessed December 4, 2026. Numbered citations in this document refer to this list.
 \begin{enumerate}
 \item Pallets. \textit{Flask Quickstart}. Routing, browser responses, and development-server behavior. \url{https://flask.palletsprojects.com/en/stable/quickstart/}.
 \item Python Software Foundation. \textit{sqlite3: DB-API 2.0 interface for SQLite databases}. Connections, bound parameters, and transaction handling. \url{https://docs.python.org/3/library/sqlite3.html}.
 \item SQLite. \textit{CREATE TABLE}. Table definitions, primary keys, and constraints. \url{https://www.sqlite.org/lang_createtable.html}.
 \item The LaTeX Project. \textit{LaTeX Documentation}. Document preparation resources. \url{https://www.latex-project.org/help/documentation/}.
-\item Group 2. \textit{Fitness Tracker Software Requirements Specification}, version 1.0, December 4, 2026. Companion file: \texttt{group2\_SRS.tex}.
+\item Group 2. \textit{Fitness Tracker Software Requirements Specification}, version 1.1, December 6, 2026. Companion file: \texttt{group2\_SRS.tex}.
 \item Lab Assignment 14: Building Software Documentation with LaTeX. Course assignment instructions supplied by the student.
 \end{enumerate}
-\subsection*{Revision Policy}
-Maintain one evolving SDD and one evolving SRS. Update their version-description tables when requirements or design change, and use actual Git commits/tags to preserve completed snapshots. Do not label planned features as implemented or planned tests as passed.
-
 \end{document}
