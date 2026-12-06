@@ -1,0 +1,15 @@
+Reference,Title,Requirements,Planned run,Steps,Expected Result
+TC-01,Create a valid workout,FR-01,Snapshot 2,"Open Log a workout; enter 2026-12-05, Walking, 30; save.",Exactly one workout is saved and shown in history; weekly total increases by 30.
+TC-02,Reject invalid workout fields,FR-07,Snapshot 2,"Submit blank activity, zero minutes, fractional minutes, and an invalid date in separate attempts.",Each invalid value is rejected with clear field feedback; no invalid records are created.
+TC-03,Persist records after restart,FR-06,Snapshot 2,Save a synthetic workout; stop and restart the application; reopen history.,The saved workout remains unchanged.
+TC-04,Apply inclusive history filters,FR-02,Snapshot 2,Create records on start/end dates and outside them; apply start/end and matching activity name using different capitalization.,Both boundary dates are included; other records and nonmatching activities are excluded.
+TC-05,Edit a workout,FR-03,Snapshot 3,Edit a 30-minute record to 45 minutes; save; reload.,The record and relevant dashboard totals show 45 minutes after reload.
+TC-06,Cancel deletion,FR-03,Snapshot 3,Choose Delete for a synthetic record; choose Keep workout.,The record and its contribution to totals remain.
+TC-07,Confirm deletion,FR-03,Snapshot 3,"Choose Delete, then confirm Delete workout.",The selected record is removed and totals refresh; other records remain.
+TC-08,Set and update a weekly target,FR-04,Snapshot 3,Set a goal of 60 minutes for one week; change it to 90; view another week.,Selected week retains 90; other weeks retain their own targets or no-goal state.
+TC-09,Calculate progress and week boundaries,FR-05,Snapshot 3,"Log 30 minutes Monday and 60 Sunday, then 50 the following Monday; set first-week goal to 60.","First week shows 90 minutes, 2 workouts, 2 active days, 150%; following week shows 50 minutes."
+TC-10,Empty state and no goal,FR-05,Snapshot 4 acceptance,Select a week with no workouts or goal.,Zero totals and explicit No goal set appear; no invalid percentages or errors.
+TC-11,Keyboard and narrow layout,NFR-03,Snapshot 4 acceptance,At desktop and 390px width navigate using keyboard; open/save/cancel dialogs; inspect errors and chart description.,"Labels, focus, readable controls and text alternatives work; no horizontal document overflow."
+TC-12,Docker startup and volume persistence,"NFR-04, FR-06",Snapshot 4 regression,Build/start Docker; save synthetic workout and goal; restart container.,Health succeeds; process uses UID 10001; saved records/goal remain.
+TC-13,Reject unauthorized mutation,"NFR-01, NFR-02",Snapshot 4 regression,Send mutation without a CSRF token or from a foreign Origin; try a nonlocal Host.,Requests are rejected; stored records remain unchanged.
+TC-14,Regression of full user journey,FR-01–FR-07,Snapshot 4 regression,"Log, filter, edit, set goal, cancel delete, confirm delete, then restart.","All saved changes, calculations, state transitions, and empty states behave as specified."
