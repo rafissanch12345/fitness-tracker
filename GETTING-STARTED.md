@@ -1,12 +1,7 @@
-# Continue the Fitness Tracker project
+# Start here
 
-Public repository: https://github.com/rafissanch12345/fitness-tracker
+Follow [README.md](README.md) to install and run the app, or start Docker and run `docker compose up --build -d`.
 
-1. Add your real Jira link in README.md and docs/user-manual.tex.
-2. Review Snapshot 1 scope and requirements.
-3. Implement the planned application, then update instructions to match its actual behavior.
-4. Execute tests and export four genuine TestRail reports. Confirm the fourth report with your instructor.
-5. Revise the same SRS and SDD at each real milestone and tag those commits.
-6. Compile and inspect the LaTeX documents before final submission.
+Project coordination: https://cs3338-group2.atlassian.net/browse/FIT
 
-This starter contains planning drafts, not a completed fitness application or completed testing evidence.
+Before final submission: review the implemented app and revised documents with Group 2, find your TestRail site, import/review the prepared cases, execute the actual required runs, and export four genuine reports. Confirm the intended fourth report with the instructor. Do not substitute automated test output for TestRail exports or invent historical snapshots.

@@ -17,3 +17,6 @@ __pycache__/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+instance/
+.session-key
+*.sqlite3-*

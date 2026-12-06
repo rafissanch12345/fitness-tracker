@@ -1,60 +1,95 @@
 # Fitness Tracker
 
-Planning starter for a course project owned by **rafissanch12345**.
+A local, single-user workout tracker built by **Group 2**. Record workouts, set weekly activity targets, and see your week in motion.
 
-**Status:** documentation draft only. No fitness application, container, or completed test runs are included yet.
+- **GitHub:** https://github.com/rafissanch12345/fitness-tracker
+- **Jira:** https://cs3338-group2.atlassian.net/browse/FIT
+- **Status:** working implementation for team review. TestRail execution/exports and milestone approval are still pending.
 
-- Public repository: https://github.com/rafissanch12345/fitness-tracker
-- **Jira: TODO — add the real project URL before submission.**
+## Goals
+Keep workout records in one place, make weekly progress easy to understand, retain records across restarts, and provide a reproducible course demonstration. This is a personal tracker, not a medical advice service.
 
-## Objective
-Help an individual log workouts, set weekly activity goals, and review progress. The proposed first release runs locally for one user, using a browser interface, Python/Flask, and SQLite. These choices are a draft for review.
+## Features
+- Dashboard with minutes, workout count, active days, a daily chart, and goal progress.
+- Create, edit, and delete workouts, with validation and delete confirmation.
+- History with inclusive date filters and case-insensitive exact activity filtering.
+- Independent goals for each Monday-start week, including progress above 100%.
+- Local SQLite persistence, keyboard-accessible forms, and responsive navigation.
 
-## Submission documents
+## Run locally
+Verified with **Python 3.13.3** on macOS. Run from the repository root:
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python serve.py
+```
+Open **http://127.0.0.1:8080**. Keep the terminal running; stop with Control+C.
+
+Windows PowerShell activation: `.venv\Scripts\Activate.ps1` after `py -3.13 -m venv .venv`. Windows instructions have not been executed in this review.
+
+The first run creates `instance/fitness.sqlite3` and a local session key. No account or sample records are required. Set `FITNESS_PORT` to use another port, or `FITNESS_DATA_DIR` to store data in a different directory. Keep the default loopback host for this local edition.
+
+## Run with Docker
+Start Docker Desktop or another Docker engine, then:
+```sh
+docker compose up --build -d
+```
+Open **http://127.0.0.1:8080**. If the local Python server is using 8080, stop it first. Compose publishes only to the host loopback address and saves the database in a named volume. Inside the container, the app runs as UID 10001.
+
+```sh
+docker compose logs
+docker compose down
+```
+Stopping with `down` keeps the volume. **`docker compose down -v` deletes the volume and its saved records.** The base image is pinned by digest and all eight Python runtime packages are pinned in [requirements.txt](requirements.txt).
+
+## How to use
+1. Choose **Log a workout**. Enter a date, activity, whole-number duration, and optional notes; save.
+2. Choose **Workout history** to filter, edit, or delete. **Keep workout** cancels deletion.
+3. Use the week selector on Overview or Weekly goals. Weeks run Monday–Sunday.
+4. Choose **Set weekly goal** and enter your target minutes. Each week has its own target. This is a personal tracking preference, not a health recommendation.
+
+Workouts accept 1–1,440 minutes, activity names of 1–80 characters, notes up to 1,000 characters, and dates in 1900–9998. Goals accept 1–10,080 whole minutes. History filters are independent of the dashboard's selected week.
+
+## Privacy and backups
+Data stays in local SQLite storage. Anyone with sufficient access to the computer/database file may read it. There are no accounts and the database is not encrypted. Do not expose this edition as a shared internet service. No workout records are sent to GitHub, Jira, TestRail, analytics, or fitness services.
+
+For a local backup, stop the server and copy `instance/fitness.sqlite3`. Restore while stopped and preserve a copy of the current file first. For Docker, stop the service with `docker compose stop`, find its container ID with `docker compose ps -aq fitness-tracker`, and copy `CONTAINER:/data/fitness.sqlite3` using `docker cp`; then use `docker compose start`. Restored container files must remain writable by UID 10001. See the [LaTeX user manual](docs/user-manual.tex) for details.
+
+Deleting a workout removes it from active storage; user-made backups may still contain it. Uninstalling packages does not remove saved data. Stop the app before deliberately removing its database or Docker volume.
+
+## Checks
+```sh
+python -m unittest discover -s tests -v
+```
+See [actual verification](docs/testing/verification.md). Automated tests and browser/Docker checks are separate from the **four still-required TestRail exports**. Prepared cases: [test-cases.csv](docs/testing/test-cases.csv). The instructor must clarify the fourth report, since the instructions name only three testing snapshots.
+
+## Required documents
 | Requirement | File |
 | --- | --- |
-| Software Design Document | [docs/sdd.tex](docs/sdd.tex) |
-| Software Requirements Specification | [docs/srs.tex](docs/srs.tex) |
-| README / user manual in LaTeX | [docs/user-manual.tex](docs/user-manual.tex) |
-| Design and dependency specification | [docs/design-spec.tex](docs/design-spec.tex) |
-| All four snapshot objectives | [docs/snapshot-objectives.tex](docs/snapshot-objectives.tex) |
-| High-level workflow | [docs/workflow.tex](docs/workflow.tex) |
-| Four genuine TestRail exports, still needed | [docs/testing/README.md](docs/testing/README.md) |
+| One evolving SRS | [group2_SRS.tex](docs/group2_SRS.tex) |
+| One evolving SDD | [group2_SDD.tex](docs/group2_SDD.tex) |
+| README / user manual | [user-manual.tex](docs/user-manual.tex) |
+| Page/tool and dependency design | [design-spec.tex](docs/design-spec.tex) |
+| Objectives for all snapshots | [snapshot-objectives.tex](docs/snapshot-objectives.tex) |
+| High-level workflow | [workflow.tex](docs/workflow.tex) |
+| TestRail evidence instructions | [testing/README.md](docs/testing/README.md) |
 
-## Workflow (proposed)
+Build each source with a standard LaTeX installation (`latexmk -pdf`) or Tectonic. Version 1.0 remains the original Snapshot 1 planning baseline; the current SRS/SDD version is 1.1. Preserve real milestone revisions in Git, and tag snapshots only when genuinely reviewed/completed.
+
+## Workflow
 ```mermaid
 flowchart TD
-    U[Local user] --> B[Browser: dashboard, workouts, goals]
-    B -->|Local HTTP requests| A[Application: validation and calculations]
-    A -->|Results and errors| B
-    A -->|Read and write| D[(Local SQLite database)]
+    U[Local user] --> B[Browser: dashboard, history, goals]
+    B -->|Local HTTP / JSON| A[Flask + Waitress: validate and calculate]
+    A -->|Results / errors| B
+    A -->|Parameterized reads and writes| D[(Local SQLite database)]
     D -->|Records| A
     G[GitHub: source and documents]
     J[Jira: tasks]
-    T[TestRail: tests and reports]
+    T[TestRail: case and run evidence]
 ```
-The application accesses the database. People with access to the computer/database file can also access saved data. GitHub, Jira, and TestRail are project tools outside the workout data path. A public repository does not make the application available online.
+GitHub, Jira, and TestRail are development tools outside the workout data path. A public code repository does not host the running fitness app.
 
-## Download and use
-Once published, choose **Code → Download ZIP** on GitHub or clone this repository. There are no application startup commands yet because application code has not been written. Start with Snapshot 1 in the objectives document.
-
-## Build the documents
-Install a LaTeX distribution with `latexmk`, then run from the repository root:
-```sh
-cd docs
-latexmk -pdf -interaction=nonstopmode -halt-on-error sdd.tex srs.tex user-manual.tex design-spec.tex snapshot-objectives.tex workflow.tex
-```
-Each document is standalone. LaTeX compilation has not been checked in this environment because the tools are unavailable.
-
-## Snapshot process
-Keep one evolving SRS and one evolving SDD. At each actual milestone, update revision histories and commit the corresponding changes. Create tags `snapshot-1`, `snapshot-2`, `snapshot-3`, and `snapshot-4` when those milestones are reached. Do not create historical snapshots without the work/evidence.
-
-## Before submission
-- Add the actual Jira link here and in `docs/user-manual.tex`.
-- Review scope, requirements, page inventory, and snapshot objectives with your team.
-- Implement the app; document and verify its installation and container instructions.
-- Pin all runtime dependencies and record the complete dependency inventory.
-- Replace report placeholders with four actual TestRail exports.
-- Ask the instructor which fourth test report is intended: the assignment names only three testing snapshots.
-- Compile and review every LaTeX document.
-- Verify the repository is public and submit its real GitHub URL.
+## Team review
+Jira FIT-1–FIT-9 are assigned to Rafael Sanchez, Juan Contreras, Kyle M Hulog, KyuHo Lee, and Luc Sanders. Tasks remain open for review; assignments do not imply an individual's completed work or instructor approval. Final submission still needs group acceptance and four genuine TestRail exports.
