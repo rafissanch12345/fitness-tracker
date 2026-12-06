@@ -1,0 +1,153 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.18}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Group 2 | Fitness Tracker}
+\fancyhead[R]{\small Snapshot 1 | Version 1.0}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{1.0in}
+{\Large Lab Assignment 14\par}
+\vspace{0.5in}
+{\Huge\bfseries Fitness Tracker\par}
+\vspace{0.25in}
+{\LARGE Software Requirement Specification\par}
+\vspace{0.6in}
+{\Large Group 2\par}
+\vspace{0.2in}
+Rafael Sanchez\\
+Juan Contreras\\
+Kyle M Hulog\\
+KyuHo Lee\\
+Luc Sanders
+\vspace{0.5in}
+
+{\large Version 1.0 | Snapshot 1\par}
+{\large December 4, 2026\par}
+\vfill
+\begin{minipage}{0.9\textwidth}
+\textbf{Document status:} Initial Snapshot 1 documentation baseline. Requirements and design describe the planned application; implementation and test results are not claimed. Group review is required before submission.
+\end{minipage}
+\end{titlepage}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+\section{Version Description}
+\begin{tabularx}{\textwidth}{@{}l Y l@{}}
+\toprule
+\textbf{Version} & \textbf{Description of additions} & \textbf{Date added}\\
+\midrule
+0.1 & Initial project planning draft. & Dec. 4, 2026\\
+1.0 & Snapshot 1 baseline reorganized for Lab 14; adds cover, interfaces, glossary, and project-specific detail. & Dec. 4, 2026\\
+\bottomrule
+\end{tabularx}
+
+\section{Introduction}
+\subsection{Purpose of the Document}
+This Software Requirements Specification (SRS) defines the planned behavior, user interfaces, external interactions, and privacy expectations for Group 2's Fitness Tracker. It provides a baseline for implementation and later acceptance testing. ``Shall'' identifies a requirement, rather than evidence that the feature already exists.
+\subsection{Intended Audience}
+The audience includes Group 2's developers and testers, the course instructor, and reviewers evaluating Snapshot 1. Future maintainers can use the requirement identifiers to connect implementation changes with Jira tasks and TestRail cases.
+\subsection{Overview of the Software}
+Fitness Tracker will help a person record exercise, review workout history, and compare weekly activity with a personal goal. Keeping these records together supports consistent self-monitoring without requiring a wearable device or an external fitness account.
+
+The initial scope is a single-user application running on the user's computer and viewed in a browser. Planned capabilities include workout creation, editing, deletion, filtering, weekly goals, and progress summaries. Multi-user accounts, cloud hosting, wearable synchronization, calorie estimation, nutrition advice, and medical recommendations are outside this baseline.
+\subsection{Project Resources}
+Source repository: \url{https://github.com/rafissanch12345/fitness-tracker}.
+
+Jira project: \url{https://cs3338-group2.atlassian.net/browse/FIT}. Jira access requires an authorized workspace account.
+
+\newpage
+\section{External Interface Requirements}
+\subsection{User Interface}
+The application shall provide four connected views: Dashboard, Workout Form, Workout History, and Goal Settings. Navigation shall remain understandable at desktop and narrow browser widths. Inputs shall have visible labels; errors shall identify the affected field and explain how to correct it. Core actions shall be usable with a keyboard, and progress shall be expressed in text as well as visually.
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth} Y@{}}
+\toprule
+\textbf{View} & \textbf{Required interaction}\\
+\midrule
+Dashboard & Select a week; see workout count, total minutes, and progress toward that week's goal. Open Add Workout from an obvious action.\\
+Workout Form & Enter date, activity, duration in minutes, and optional notes. Save or cancel. Reuse the form for editing.\\
+Workout History & Review newest workouts first; filter by date range and activity; edit a selected record; confirm or cancel deletion.\\
+Goal Settings & Select a week; view and save its positive target in minutes. Show a clear state when a goal is unset.\\
+\bottomrule
+\end{tabularx}
+\subsection{Software Interfaces}
+The planned client uses HTML, CSS, and JavaScript. It communicates with a local Python/Flask service using HTTP requests and JSON responses. The browser shall not open the database directly. The service shall use Python's sqlite3 interface to read and write a local SQLite file. The design of the routes and stored records is defined in the companion SDD.
+
+No external fitness API, analytics service, or cloud database is required. GitHub stores source and documentation; Jira tracks project work; TestRail will store test cases and run evidence. These tools are outside the application's workout-data flow.
+\subsection{Communication and Environment}
+The service shall be reachable only through a local loopback address by default. Client and server shall share an origin; unrestricted cross-origin access shall not be enabled. Invalid requests shall receive a clear error response without exposing database paths, stack traces, or workout notes. The final supported runtime versions and installation commands shall be verified during implementation.
+\subsection{Input Rules and States}
+A workout shall contain a valid calendar date in YYYY-MM-DD format, a trimmed activity name of 1--80 characters, and an integer duration of 1--1,440 minutes. Optional notes shall be limited to 1,000 characters. A weekly goal shall be an integer of 1--10,080 minutes, representing a user-entered tracking target rather than a health recommendation. A start-date filter shall not follow its end date. An empty history shall show an empty state; failed saves shall retain the user's valid form entries for correction or retry.
+\newpage
+\section{Functional and Quality Requirements}
+\subsection{Functional Requirements}
+\begin{longtable}{@{}p{0.12\textwidth}p{0.81\textwidth}@{}}
+\toprule \textbf{ID} & \textbf{Requirement}\\ \midrule
+\endhead
+FR-01 & The system shall create a workout from valid date, activity, duration, and optional notes.\\
+FR-02 & The system shall list workouts newest-date-first, breaking date ties by newest identifier, and apply inclusive date filters and a case-insensitive exact activity filter.\\
+FR-03 & The system shall edit existing workouts and delete them only after explicit confirmation. Canceling deletion shall preserve the record.\\
+FR-04 & The system shall create or update one goal for each Monday-start week without changing goals for other weeks.\\
+FR-05 & The system shall display the selected week's total duration, workout count, and goal progress. Weeks run Monday through Sunday.\\
+FR-06 & The system shall retain saved workouts and goals after a normal application restart.\\
+FR-07 & The system shall reject invalid data and explain errors while preserving valid form entries.\\
+\bottomrule
+\end{longtable}
+\subsection{Quality Requirements}
+NFR-01: All SQL values shall use bound parameters. NFR-02: Local-only binding shall be the default. NFR-03: The interface shall provide labels, keyboard operation, readable contrast, and errors that do not rely only on color. NFR-04: The manual shall support a verified clean installation. NFR-05: Listing and summary requests shall complete within one second for a 1,000-record test dataset on a documented test machine; this is a target, not a measured result.
+\subsection{Acceptance Examples}
+A saved 30-minute workout shall increase its week's total by 30 and count by one. A zero or fractional duration shall be rejected. A canceled deletion shall leave totals unchanged. An edit shall remain after restart. A Sunday workout shall belong to the preceding Monday's week, and the following Monday shall begin a new week. With no goal, the dashboard shall say ``No goal set'' instead of showing an undefined percentage. With 90 minutes against a 60-minute goal, progress shall display 150\%; the progress bar may stop at 100\% while the text preserves the true result.
+\subsection{Snapshot 1 Boundary and Later Verification}
+Snapshot 1 delivers the SRS and SDD baseline, scope, workflow, and Jira/GitHub setup. Snapshot 2 is planned to implement FR-01, FR-02, FR-06, and basic FR-07 validation. Snapshot 3 adds FR-03 through FR-05. Snapshot 4 covers regression, reproducible setup, and final documentation. TestRail execution and report exports occur against actual later builds; no run results are asserted here.
+\newpage
+\section{Legal and Ethical Considerations}
+\subsection{Data Storage and Privacy}
+Workout dates, activities, durations, and notes may reveal personal habits. The application shall store only the fields needed for tracking and shall not require a real name, email address, location, medical history, or account password. The database shall remain on the user's computer. No workout data shall be sent to GitHub, Jira, TestRail, or another external service by the running application.
+
+The local database is not assumed to be encrypted. Anyone with sufficient computer or file-system access may read it. A local-only application without accounts does not protect records from other users of the same computer. The interface/manual shall explain this limitation before the first save. Public hosting or shared use requires a new authentication, authorization, transport-security, and privacy design before deployment.
+\subsection{Consent, Retention, and Deletion}
+The user shall receive a short notice explaining what is stored, where it is stored, and how to remove it. No optional analytics or sharing is included. Records shall remain until the user deletes them or removes the local database. Confirmed deletion shall remove a record from active storage; existing user-made backups may still contain it. The manual shall identify the actual database path and explain backup and full-data removal once implemented.
+\subsection{Responsible Use and Project Materials}
+The application shall describe activity and goals without diagnoses, treatment advice, promised health outcomes, or shaming language. Goals are personal tracking preferences. Demonstrations, screenshots, issues, and tests shall use synthetic records. Team members shall not publish real workout notes, credentials, or database files to the public repository.
+
+The team shall review third-party licenses and acknowledge reused materials. Applicable institutional rules and privacy obligations must be reviewed before collecting information from other people or expanding deployment. This design does not claim legal certification or compliance with a named regulation.
+\section{Glossary}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule \textbf{Acronym} & \textbf{Meaning}\\ \midrule
+API & Application Programming Interface.\\
+DB & Database.\\
+FR / NFR & Functional Requirement / Nonfunctional Requirement.\\
+HTML / CSS & HyperText Markup Language / Cascading Style Sheets.\\
+HTTP & Hypertext Transfer Protocol.\\
+JSON & JavaScript Object Notation.\\
+SDD / SRS & Software Design Document / Software Requirements Specification.\\
+SQL & Structured Query Language.\\
+UI & User Interface.\\
+\bottomrule
+\end{tabularx}
+\section{References}
+\begin{enumerate}
+\item Lab Assignment 14: Building Software Documentation with LaTeX. Course assignment instructions supplied by the student.
+\item Group 2. \textit{Fitness Tracker Software Design Document}, version 1.0, December 4, 2026. Companion file: \texttt{group2\_SDD.tex}.
+\item Project repository and Jira workspace linked in Section 2.4.
+\end{enumerate}
+
+\end{document}
