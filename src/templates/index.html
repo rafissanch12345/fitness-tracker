@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>Fitness Tracker · Your week in motion</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23166858'/%3E%3Cpath d='M8 18h5l3-9 3 15 3-8h3' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="sidebar">
+  <a class="brand" href="#dashboard" aria-label="Fitness Tracker home"><span class="brand-symbol" aria-hidden="true">↗</span><span>fitness<span class="brand-light">tracker</span></span></a>
+  <p class="nav-label">YOUR SPACE</p>
+  <nav aria-label="Main navigation">
+    <a href="#dashboard" data-view="dashboard"><span aria-hidden="true">◫</span> Overview</a>
+    <a href="#history" data-view="history"><span aria-hidden="true">≡</span> Workout history</a>
+    <a href="#goals" data-view="goals"><span aria-hidden="true">◎</span> Weekly goals</a>
+  </nav>
+  <div class="sidebar-bottom"><span class="local-dot"></span> Local workspace<p>Your movement. Your data.<br>Saved on this computer.</p><span class="group-mark">GROUP 2 / FITNESS TRACKER</span></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><span id="breadcrumb">Your activity / Overview</span><div><span class="local-badge">● Local only</span><span class="avatar" aria-label="Personal workspace">YOU</span></div></header>
+  <main id="main" tabindex="-1">
+    <div class="page-heading"><div><p class="eyebrow">MAKE ROOM FOR MOVEMENT</p><h1 id="page-title">Your week in motion.</h1><p id="page-subtitle">Every little effort adds up. Here’s yours.</p></div><button class="primary" id="add-workout"><span aria-hidden="true">＋</span> Log a workout</button></div>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <div id="page-error" class="error-banner" role="alert" hidden></div>
+    <div class="week-toolbar"><div class="week-nav"><button id="previous-week" class="icon-button" aria-label="Previous week">←</button><strong id="week-label">Loading your week…</strong><button id="next-week" class="icon-button" aria-label="Next week">→</button></div><div class="week-pick"><label for="week-date">Week containing</label><input type="date" id="week-date" min="1900-01-01" max="9998-12-31"><button class="text-button" id="this-week">This week</button></div></div>
+
+    <section id="view-dashboard" aria-labelledby="overview-heading">
+      <h2 class="sr-only" id="overview-heading">Weekly overview</h2>
+      <div class="stats-grid">
+        <article class="stat"><div class="stat-top"><p>Active minutes</p><span aria-hidden="true">◷</span></div><p class="stat-value"><span id="stat-minutes">—</span><small>min</small></p><p class="stat-foot">Time you made for yourself</p></article>
+        <article class="stat"><div class="stat-top"><p>Workouts logged</p><span aria-hidden="true">↗</span></div><p class="stat-value" id="stat-count">—</p><p class="stat-foot">One session at a time</p></article>
+        <article class="stat"><div class="stat-top"><p>Active days</p><span aria-hidden="true">▦</span></div><p class="stat-value"><span id="stat-days">—</span><small>/ 7</small></p><p class="stat-foot">A rhythm that works for you</p></article>
+      </div>
+      <div class="dashboard-grid">
+        <article class="card activity-card"><div class="card-heading"><div><p class="eyebrow">A LITTLE, OFTEN</p><h2>Activity this week</h2></div><span class="legend"><i></i> Minutes</span></div><div id="weekly-chart" class="weekly-chart" aria-label="Daily activity chart"></div><p class="chart-caption">Your pace. Your progress. No comparison needed.</p></article>
+        <article class="card goal-card"><div class="card-heading"><div><p class="eyebrow">YOUR NEXT SMALL WIN</p><h2>Weekly goal</h2></div><span aria-hidden="true">◎</span></div><div class="goal-ring"><strong id="goal-percent">—</strong><span id="goal-ring-label">of your goal</span></div><p id="goal-detail">Set a target that fits your week.</p><progress id="goal-progress" max="100" value="0" aria-label="Weekly minutes goal progress"></progress><button class="secondary" id="dashboard-goal">Set weekly goal <span aria-hidden="true">↗</span></button></article>
+      </div>
+      <article class="card recent-card"><div class="card-heading"><div><p class="eyebrow">SHOWING UP COUNTS</p><h2>Recent workouts</h2></div><a href="#history" class="text-button">View all history →</a></div><div id="recent-workouts"></div></article>
+    </section>
+
+    <section id="view-history" aria-labelledby="history-heading" hidden>
+      <h2 id="history-heading" class="sr-only">Workout history</h2>
+      <form id="filter-form" class="card filter-form"><div><label for="filter-start">From date</label><input type="date" id="filter-start" name="start" min="1900-01-01" max="9998-12-31"><p class="field-error" id="filter-start-error"></p></div><div><label for="filter-end">To date</label><input type="date" id="filter-end" name="end" min="1900-01-01" max="9998-12-31"><p class="field-error" id="filter-end-error"></p></div><div><label for="filter-activity">Activity name</label><input id="filter-activity" name="activity" placeholder="e.g. Walking" maxlength="80"><p class="field-hint">Exact name, any capitalization</p></div><div class="filter-actions"><button class="primary" type="submit">Apply filters</button><button class="text-button" type="reset">Reset</button></div></form>
+      <article class="card"><div class="card-heading"><h2>All your movement</h2><span id="history-count" class="muted"></span></div><div id="history-workouts"></div></article>
+    </section>
+
+    <section id="view-goals" aria-labelledby="goals-heading" hidden>
+      <article class="card goal-settings"><p class="eyebrow">CONSISTENCY LOOKS DIFFERENT FOR EVERYONE</p><h2 id="goals-heading">A goal that feels like you.</h2><p class="muted">Choose how many active minutes you’d like to log for the selected week. This is your personal tracking target, not a health recommendation.</p><p id="goal-settings-current" class="goal-current"></p><button class="primary" id="settings-goal">Set weekly goal</button><hr><h3>How your goal works</h3><p>Each week runs Monday through Sunday. Logged workout minutes count toward that week’s target. You can change a target at any time; other weeks stay the same.</p><p>Your progress can go above 100%. If you haven’t set a target, we’ll still keep track of your activity.</p></article>
+    </section>
+    <footer class="page-footer"><span>Built for the habit, not the highlight reel.</span><span>Fitness Tracker · Group 2</span></footer>
+  </main>
+</div>
+
+<dialog id="workout-dialog" aria-labelledby="workout-title"><form id="workout-form" novalidate>
+  <div class="dialog-heading"><div><p class="eyebrow">A MOMENT FOR MOVEMENT</p><h2 id="workout-title">Log a workout</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close workout form">×</button></div>
+  <p class="dialog-description">Big effort or small stretch. It all belongs here.</p><div id="workout-form-error" class="error-banner" role="alert" hidden></div>
+  <div class="form-grid"><div><label for="workout-date">Date</label><input type="date" id="workout-date" name="workout_date" required min="1900-01-01" max="9998-12-31" aria-describedby="workout-date-error"><p id="workout-date-error" class="field-error"></p></div><div><label for="workout-duration">Duration (minutes)</label><input type="number" id="workout-duration" name="duration_minutes" min="1" max="1440" step="1" inputmode="numeric" placeholder="30" required aria-describedby="workout-duration-error"><p id="workout-duration-error" class="field-error"></p></div></div>
+  <label for="workout-activity">Activity</label><input id="workout-activity" name="activity" maxlength="80" placeholder="e.g. Walking, Strength, Yoga" required aria-describedby="workout-activity-error"><p id="workout-activity-error" class="field-error"></p>
+  <label for="workout-notes">Notes <span class="optional">optional</span></label><textarea id="workout-notes" name="notes" rows="3" maxlength="1000" placeholder="How did it feel?" aria-describedby="workout-notes-error"></textarea><p id="workout-notes-error" class="field-error"></p>
+  <div class="privacy-note"><span aria-hidden="true">◉</span><p>Stored on this computer. Anyone with access to your database file may be able to read it. Please avoid sensitive medical details.</p></div>
+  <div class="dialog-actions"><button type="button" class="secondary close-dialog">Cancel</button><button type="submit" class="primary" id="save-workout">Save workout</button></div>
+</form></dialog>
+
+<dialog id="goal-dialog" aria-labelledby="goal-title"><form id="goal-form" novalidate><div class="dialog-heading"><div><p class="eyebrow">ONE WEEK AT A TIME</p><h2 id="goal-title">Set your weekly goal</h2></div><button type="button" class="icon-button close-dialog" aria-label="Close goal form">×</button></div><p id="goal-week-description" class="dialog-description"></p><div id="goal-form-error" class="error-banner" role="alert" hidden></div><label for="goal-target">Activity target (minutes)</label><input type="number" id="goal-target" min="1" max="10080" step="1" inputmode="numeric" required placeholder="150" aria-describedby="goal-target-error"><p id="goal-target-error" class="field-error"></p><p class="field-hint">Choose a personal target of 1–10,080 minutes.</p><div class="dialog-actions"><button type="button" class="secondary close-dialog">Cancel</button><button class="primary" id="save-goal" type="submit">Save goal</button></div></form></dialog>
+
+<dialog id="delete-dialog" aria-labelledby="delete-title"><div class="dialog-heading"><h2 id="delete-title">Delete this workout?</h2><button class="icon-button close-dialog" aria-label="Close delete confirmation">×</button></div><p id="delete-description"></p><p class="muted">It will be removed from your history and weekly totals.</p><div id="delete-error" class="error-banner" role="alert" hidden></div><div class="dialog-actions"><button class="secondary close-dialog" id="cancel-delete">Keep workout</button><button class="danger" id="confirm-delete">Delete workout</button></div></dialog>
+</body>
+</html>
