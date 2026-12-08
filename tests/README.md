@@ -1,9 +1,7 @@
-# Automated integration checks
+# Automated account and collaboration checks
 
-From the repository root after installing requirements:
+Run `python -m unittest discover -s tests -v` from the repository root after installing requirements.
 
-```sh
-python -m unittest discover -s tests -v
-```
+23 isolated tests use temporary databases, captured or private preview email, and synthetic students. Coverage includes domain/code/session controls, profile availability and opt-in privacy, recipient-only invitations, routine/log ownership and CRUD, personal totals, shared-goal consent/archival, restarts and safe legacy migration. SMTP transport is mocked, not real delivery.
 
-Tests create isolated temporary databases and synthetic records. They cover persistence, CRUD, validation, filters, week boundaries, targets, request protections, and safe handling of text resembling executable content. These are not TestRail run exports. See `docs/testing/verification.md` for observed browser/Docker evidence.
+Prepared manual TestRail cases also cover pagination and wider UI review. Local automated results are not genuine TestRail run exports; see docs/testing/verification.md.
