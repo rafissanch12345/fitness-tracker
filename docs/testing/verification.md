@@ -1,64 +1,34 @@
-# Observed verification — December 5–6, 2026
+# Executed verification — student collaboration v2.0
 
-This is local verification evidence, **not a TestRail export** and not independent group acceptance. The group has not identified its TestRail site. The four required TestRail run reports remain outstanding.
+Review date: December 7, 2026 (America/Los_Angeles). This replaces the v1.1 result summary; previous results remain in Git history. These observations are not TestRail exports or independent team acceptance.
 
-## Automated integration suite
+## Automated integration checks
 
-Command from repository root: `python -m unittest discover -s tests -v`.
+Command: `python -m unittest discover -s tests -v`.
 
-**Result: 11 tests passed**, using isolated temporary SQLite files and synthetic records. The clean run completed in 0.075 seconds on the local machine. Coverage includes:
+- macOS / Python 3.13.3 / SQLite 3.49.1: **23 tests passed**.
+- Pinned Docker Python 3.13.3 image / SQLite 3.40.1, UID 10001: **23 tests passed** using tests mounted read-only in a disposable container.
+- Isolated temporary databases and synthetic users were used; no real mail or health information.
+- Checks cover exact-domain registration/password hashing, code binding/expiry/attempt limits/resend, pending access denial, login throttling, logout/expiry/revocation, local mail file permissions/no HTTP inbox, simulated delivery failure, mocked SMTP TLS, CSRF/origin/host/JSON protections.
+- Multi-account checks cover profile availability and opt-in search privacy, filtered results, invitation self/duplicate/crossed/recipient permissions, acceptance/decline/cancel/cooldown, owner-private routine/log CRUD, routine-name preservation after deletion, strict input validation, personal weekly summaries, normal app restart, shared-goal partnership/consent/aggregate boundaries, archiving/end-partnership, and v1 backup/quarantine/explicit claim/conflict rollback.
 
-- Create/read and persistence after constructing a fresh application instance.
-- Invalid dates, activities, notes, booleans/fractional/out-of-range durations, and unknown payload fields.
-- Inclusive date filters, newest-date/tie ordering, and Unicode-insensitive activity matching.
-- Partial edits preserving other fields, summary refresh, deletion, and missing records.
-- Monday/Sunday boundaries, active-day counts, no-goal/empty states, goal updates, isolation across weeks, and progress above 100%.
-- Missing CSRF token, foreign Origin, unsupported content type, untrusted Host, and security response headers.
-- SQL-like activity names and script-like notes treated as data.
+## Browser checks
 
-## Browser observations
+Chrome against a separate local preview database at port 8082. Synthetic Alice Demo and Bob Demo addresses were used; data/messages remain outside the repository.
 
-Chrome on macOS, using synthetic records:
+Observed: school-domain registration → private local inbox CLI → code verification → profile goal/interest/availability save and discovery opt-in. Second student registered and verified, found opted-in Alice, and sent an in-app introduction. Alice signed in and accepted the invitation. Alice proposed a 120-minute shared goal, created a 30-minute routine, and logged a session with a synthetic private note. Bob signed in, separately accepted the goal-sharing confirmation and saw 30/120 minutes (25%) while his own workout/routine lists remained empty and Alice’s note stayed absent.
 
-- Empty initial dashboard shows zero totals and No goal set.
-- Empty submission shows field errors and preserves the valid date.
-- Saved Walking / 30 minutes appears in history and the weekly chart/totals.
-- A 60-minute target saves; an edit to 45 minutes survives page reload and shows **75%**, **45 of 60 minutes**.
-- Filtering by a nonmatching Running activity shows the expected empty-filter state.
-- Keep workout cancels deletion and preserves the record.
-- Confirmed deletion removes the synthetic record, leaving history empty.
-- At **390 × 844** viewport size the overview was readable and document scroll width equaled client width (390px). Desktop layout was also inspected. This was not a comprehensive assistive-technology or cross-browser audit.
+A desktop search-form action-width issue was fixed during review and reloaded. Shared goals and My workouts were checked at 390px; document scrollWidth equaled clientWidth (390). Temporary viewport was restored. No JavaScript console errors were observed in the partner-search review. This is not a comprehensive accessibility, browser compatibility or load audit. Sender/recipient cards additionally expose the declared profile through a details control for invitation review.
 
-The temporary test workout was removed through the confirmation flow. Runtime data is excluded from Git, the Docker build context, and the downloadable source archive.
+## Container and documents
 
-## Docker and Compose
+- Compose rebuilt and started successfully with loopback-only port publication and persistent existing volume.
+- Running UID/GID: 10001. Health check: healthy.
+- Existing volume was upgraded; legacy-status reported zero unclaimed workouts/goals in that volume. Seeded v1 preservation and conflict cases were exercised independently by automated tests.
+- All six LaTeX sources compiled with Tectonic. All 33 rendered pages were visually reviewed. Sources remain the required submission documents; compiled review PDFs are supplied separately.
 
-Docker Engine **29.8.2**. The pinned Python base resolved to the digest documented in Dockerfile/design-spec.tex.
+## Remaining evidence and limitations
 
-- `docker build` succeeded; the application image installed all eight pinned packages.
-- Container `/health` returned `{"status":"ok"}`.
-- Process UID was **10001**, not root.
-- A synthetic workout and weekly target survived a container restart using a named volume.
-- The temporary workout was removed after the persistence check.
-- The final digest-pinned Dockerfile also built with Compose; `docker compose config --quiet` passed and `docker compose up --build -d` started the application with **127.0.0.1:8080 → 8080**.
+29 manual TestRail cases are prepared, including separate routine add/edit/delete cases. They have not been imported or executed in a TestRail workspace because its URL is unknown. **Four genuine TestRail reports are still outstanding.** The fourth report allocation needs instructor clarification.
 
-The final Compose application is separate from the isolated persistence-check container. No image was pushed to a container registry.
-
-## Request timing sample
-
-With 1,000 synthetic workouts in a temporary database, a single Flask test-client request took:
-
-| Endpoint | Time |
-| --- | ---: |
-| `/api/workouts` | 2.57 ms |
-| `/api/summary?week=2026-12-01` | 0.79 ms |
-
-Both met the proposed one-second API target in this local sample. These are in-process server checks, not a browser/network load test or a general performance guarantee.
-
-## Documentation
-
-The six standalone LaTeX documents compiled with Tectonic and were rendered for visual review: SRS, SDD, user manual, design specification, snapshot objectives, and workflow. Version 1.0 SRS/SDD sources are preserved in a separate Git baseline commit; current sources are version 1.1. No historical snapshot tags or instructor approvals were fabricated.
-
-## Environment and limitations
-
-Local Python **3.13.3**, local SQLite **3.49.1**. Container Python **3.13.3**, container SQLite **3.40.1**. No Windows execution, public deployment, multi-user account testing, or real TestRail run was performed. The application is intentionally single-user/local. Group review and four genuine TestRail exports are required before final submission.
+Real SMTP delivery, multi-device HTTPS deployment, account recovery/deletion UI, broad accessibility testing and independent group review are not completed. Mocked TLS transport is not proof of real delivery. Local demo verification does not establish actual mailbox ownership or enrollment. Jira tasks remain open for human review rather than asserting teammates completed work.
