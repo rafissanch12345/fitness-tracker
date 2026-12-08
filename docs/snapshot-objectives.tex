@@ -1,38 +1,51 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,booktabs,longtable,tabularx,array}
+\usepackage{lmodern}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
-\setlength{\emergencystretch}{2em}
-\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.18}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\title{Fitness Tracker: Snapshot Objectives}
-\author{Group 2}
-\date{Version 1.1 --- December 6, 2026}
 \begin{document}
-\maketitle
-\section*{Version Description}
-\begin{tabularx}{\textwidth}{l Y l}
-\toprule Version & Description & Date\\\midrule
-0.1 & Initial planning starter. & Dec. 4, 2026\\
-1.1 & Updated for the implemented local application and actual verification. & Dec. 6, 2026\\\bottomrule
-\end{tabularx}
-\tableofcontents
-\newpage
+\hypersetup{pageanchor=false}
+\begin{titlepage}\centering\vspace*{1in}
+{\Huge\bfseries Fitness Tracker\par}\vspace{0.4in}
+{\LARGE Snapshot Objectives\par}\vspace{0.5in}
+{\Large Group 2\par}\vspace{0.25in}
+Rafael Sanchez\\Juan Contreras\\Kyle M Hulog\\KyuHo Lee\\Luc Sanders
+\vspace{0.5in}\par Version 2.0 --- Student collaboration review\\December 7, 2026
+\vfill\begin{minipage}{0.9\textwidth}Review build. Local demo inbox is enabled; real email delivery is not connected. Group acceptance and four genuine TestRail reports remain pending. This revision does not certify completion of earlier snapshots.\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\tableofcontents\newpage
+\section{Version Description}
+\begin{tabularx}{\textwidth}{@{}lYl@{}}\toprule Version & Description & Added\\\midrule
+1.0 & Original Snapshot 1 planning baseline; retained in Git history. & Dec. 4, 2026\\
+1.1 & Local single-user implementation and review documentation. & Dec. 6, 2026\\
+2.0 & Replaces the single-user scope with school accounts, profiles, discovery, partner invitations, private routines, and shared goals. & Dec. 7, 2026\\\bottomrule\end{tabularx}
 
-\section{Snapshot 1: Requirements and Design}
-Objectives: define scope, audience, acceptance criteria, architecture, UI and database; create public repository and Jira; prepare SRS/SDD version 1.0. Evidence: original Group 2 sources and Jira FIT-1/FIT-2 review tasks. Status: documents and workspace exist; team approval remains to be recorded. Do not backdate sign-off.
-\section{Snapshot 2: Working Core}
-Objectives: implement valid workout creation, history, inclusive filters, persistence, and corrective validation. Jira: FIT-3 (Juan Contreras) and FIT-4 (Kyle M Hulog). Current build includes these capabilities and automated checks; snapshot acceptance and a genuine Snapshot 2 TestRail run/export remain pending.
-\section{Snapshot 3: Goals and History Management}
-Objectives: implement weekly goals and dashboard summaries, editing, delete confirmation, and filtering refinements. Jira: FIT-5 (Rafael Sanchez) and FIT-6 (Luc Sanders). Current build includes these capabilities, boundary checks, and observed browser flows; team acceptance and a genuine Snapshot 3 run/export remain pending.
-\section{Snapshot 4: Reproduction, Review, and Release}
-Objectives: pin dependencies, verify Docker startup/non-root persistence, finish user instructions, perform accessibility/release review, and execute/export the required test reports. Jira: FIT-7 (KyuHo Lee), FIT-8 (Luc Sanders), FIT-9 (Kyle M Hulog). Docker and initial verification have run; team review, TestRail access/execution, and final instructor clarification remain outstanding.
-\section{Four TestRail Documents}
-The assignment names Snapshots 2, 3, and 4 but requests four documents. Provisional allocation: Snapshot 2 core run, Snapshot 3 feature run, Snapshot 4 acceptance run, Snapshot 4 regression run. The instructor must confirm this allocation. No TestRail site URL was supplied, so no TestRail run or export is claimed. Prepared cases and automated verification are not substitutes for these four exports.
-\section{Milestone Evidence and Revision Rules}
-Maintain a single evolving SRS and a single evolving SDD. Record actual revision dates, Git commits/tags, Jira identifiers, TestRail run URLs, and results. Tag snapshot-1 through snapshot-4 only when the corresponding milestones are genuinely reviewed/completed. A single build implementing later features does not establish a historical release sequence.
+\section{Purpose and Status}
+This single document defines objectives for all four snapshots under the student collaboration scope. These are planning/acceptance gates, not retroactive completion claims. Original baseline revisions remain in Git. SRS/SDD v2.0 reflect the new implementation review.
+\section{Snapshot 1: Requirements and Architecture}
+Agree on exact-domain school registration, local demo verification limits, profile fields/goals/availability, opt-in discovery, partner invitation rules, private routine/log ownership, and shared-goal consent. Review SRS/SDD, data model, workflow, scope exclusions, and page inventory. Define owners and acceptance criteria in Jira. Exit evidence: group-reviewed documents and a reproducible local account demo, with pending work identified.
+\section{Snapshot 2: Accounts, Search, and Invitations}
+Review account creation/login/code expiry/resend/session isolation, profile availability validation and opt-in search filters. Implement and test sending, accepting, declining, canceling, duplicate/crossed requests, and recipient-only access. Prepare/execute corresponding TestRail cases in the real workspace and export the agreed Snapshot 2 report. Update documents to match the reviewed build; preserve actual revision history.
+\section{Snapshot 3: Private Routines and Shared Goals}
+Review routine/log CRUD and filtering, private weekly goals/dashboard, mutually accepted shared targets and aggregate-only progress. Test unauthorized reads/updates, routine deletion preserving history, changing workouts affecting totals, archiving/end-partnership stopping sharing, and database restart persistence. Run/record TestRail evidence and export the agreed Snapshot 3 report. Reconcile defects and document known limits.
+\section{Snapshot 4: Reproduction and Release Review}
+Verify clean Docker build/non-root health, persistent storage, migration backup/unclaimed ownership, accurate setup/manual/dependency list, mobile/keyboard behavior and compiled LaTeX. Execute final regression in TestRail, export the agreed Snapshot 4 report and the instructor-specified fourth report. Review public repository for secrets/runtime data, teammate access, Jira status, and submission link. Group approval precedes a real release tag.
+\section{TestRail Report Allocation}
+The assignment requests four documents but identifies only Snapshots 2, 3, and 4 for testing. The team must ask the instructor what the fourth report represents. A possible regression/summary report is a proposal only until confirmed. No report filenames or passed outcomes may substitute for actual exports from executed runs.
+\section{Project Resources}
+Repository: \url{https://github.com/rafissanch12345/fitness-tracker}.
+
+Jira: \url{https://cs3338-group2.atlassian.net/browse/FIT}.
+
+The public repository contains source and documents; it does not host the running app. Jira requires workspace access. TestRail workspace details have not been supplied.
 
 \end{document}

@@ -1,43 +1,56 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,booktabs,longtable,tabularx,array}
+\usepackage{lmodern}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
-\setlength{\emergencystretch}{2em}
-\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.18}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\title{Fitness Tracker: High-Level Workflow}
-\author{Group 2}
-\date{Version 1.1 --- December 6, 2026}
 \begin{document}
-\maketitle
-\section*{Version Description}
-\begin{tabularx}{\textwidth}{l Y l}
-\toprule Version & Description & Date\\\midrule
-0.1 & Initial planning starter. & Dec. 4, 2026\\
-1.1 & Updated for the implemented local application and actual verification. & Dec. 6, 2026\\\bottomrule
-\end{tabularx}
-\tableofcontents
-\newpage
+\hypersetup{pageanchor=false}
+\begin{titlepage}\centering\vspace*{1in}
+{\Huge\bfseries Fitness Tracker\par}\vspace{0.4in}
+{\LARGE High-Level Workflow\par}\vspace{0.5in}
+{\Large Group 2\par}\vspace{0.25in}
+Rafael Sanchez\\Juan Contreras\\Kyle M Hulog\\KyuHo Lee\\Luc Sanders
+\vspace{0.5in}\par Version 2.0 --- Student collaboration review\\December 7, 2026
+\vfill\begin{minipage}{0.9\textwidth}Review build. Local demo inbox is enabled; real email delivery is not connected. Group acceptance and four genuine TestRail reports remain pending. This revision does not certify completion of earlier snapshots.\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\tableofcontents\newpage
+\section{Version Description}
+\begin{tabularx}{\textwidth}{@{}lYl@{}}\toprule Version & Description & Added\\\midrule
+1.0 & Original Snapshot 1 planning baseline; retained in Git history. & Dec. 4, 2026\\
+1.1 & Local single-user implementation and review documentation. & Dec. 6, 2026\\
+2.0 & Replaces the single-user scope with school accounts, profiles, discovery, partner invitations, private routines, and shared goals. & Dec. 7, 2026\\\bottomrule\end{tabularx}
 
-\section{How the Software Works}
+\section{Overview}
+A student browser talks to one application server. The server enforces account verification and permissions before reading/writing SQLite. Discovery and shared progress use different consent gates. Development services do not receive live workout data.
 \begin{center}
-\fbox{User on the local computer}\\[0.4em]
-$\downarrow$ opens $\uparrow$ interacts with\\[0.4em]
-\fbox{Browser UI: Overview / Workout history / Weekly goals}\\[0.4em]
-$\downarrow$ local HTTP/JSON requests $\uparrow$ results and errors\\[0.4em]
-\fbox{Flask application served by Waitress}\\[0.4em]
-\textit{Validate input, check request origin/token, calculate weekly progress}\\[0.4em]
-$\downarrow$ bound SQL values $\uparrow$ saved records\\[0.4em]
-\fbox{SQLite: workouts and weekly goals on the computer}
+\begin{tikzpicture}[node distance=0.65cm,box/.style={draw,rounded corners,align=center,text width=11.5cm,minimum height=.8cm,font=\small},flow/.style={-{Stealth},thick}]
+\node[box] (browser) {Student browser: register/login, profile, discovery, invitations, private routines/logs, shared goals};
+\node[box,below=of browser] (server) {Same-origin JSON / Flask + Waitress\\CSRF, verified revocable session, validation and owner/participant checks};
+\node[box,below=of server] (db) {Private SQLite storage\\Accounts/hashes; profiles/opt-in; invitations; owned workouts/routines/targets; two-member shared goals};
+\node[box,below=of db] (share) {Permitted responses\\Owner: private records. Verified students: opted-in profiles. Goal pair: weekly totals only after acceptance.};
+\draw[flow] (browser)--(server);\draw[flow] (server)--(db);\draw[flow] (db)--(share);
+\end{tikzpicture}
 \end{center}
-\section{Data and Access}
-The browser sends entered workout or goal information to the local application. The server validates it and commits valid changes to SQLite. Dashboard requests read saved records and calculate Monday-through-Sunday totals. The browser never opens the database file directly.
+\section{Access and Data Destinations}
+Registration sends only the verification message to either a private local .eml inbox (default, no real email) or optional authorized SMTP. Codes are never returned by the web API. A local operator reads demo messages using the CLI. Real email is not connected.
 
-The user, running application, and people/processes with sufficient computer or database-file access can read the data. This edition has no login and does not encrypt the database. Python startup binds to loopback. Docker exposes its service to the host loopback address and persists records in a named volume. No fitness data is sent to external services.
-\section{Tools Outside the Workout Data Path}
-GitHub contains source and documents. Jira contains tasks/assignments. TestRail is intended to hold cases and actual run evidence. Use only synthetic records in public artifacts. The public repository does not make the running app or its database public. Shared hosting would require a separate access-control and deployment design.
+Users control discovery. Profiles expose name/program/bio/goals/interests/experience/recurring availability, while school email and private workout data are omitted. Invitation recipients see the sender's declared profile. Accepted partners gain no automatic workout access. A shared goal requires a separate acceptance, then reveals only weekly aggregate minutes to its two members. Archive/end partnership stops totals. The server/computer operator and backup holders can access stored files; the DB is not encrypted at rest.
+\section{Development and Distribution}
+GitHub contains public source/documents, Jira contains planned work, and TestRail will contain sanitized cases/run evidence. None automatically receives live account data, notes, codes, or DB files. Local loopback is the default boundary. A public GitHub link lets the group download the project; it does not make a shared app server available. A separate deployment is required for remote students to connect to the same DB.
+\section{Project Resources}
+Repository: \url{https://github.com/rafissanch12345/fitness-tracker}.
+
+Jira: \url{https://cs3338-group2.atlassian.net/browse/FIT}.
+
+The public repository contains source and documents; it does not host the running app. Jira requires workspace access. TestRail workspace details have not been supplied.
 
 \end{document}

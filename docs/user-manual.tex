@@ -1,83 +1,117 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=0.85in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,booktabs,longtable,tabularx,array}
+\usepackage{lmodern}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 \usepackage[hidelinks]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
-\setlength{\emergencystretch}{2em}
-\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.18}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\title{Fitness Tracker: README and User Manual}
-\author{Group 2}
-\date{Version 1.1 --- December 6, 2026}
 \begin{document}
-\maketitle
-\section*{Version Description}
-\begin{tabularx}{\textwidth}{l Y l}
-\toprule Version & Description & Date\\\midrule
-0.1 & Initial planning starter. & Dec. 4, 2026\\
-1.1 & Updated for the implemented local application and actual verification. & Dec. 6, 2026\\\bottomrule
-\end{tabularx}
-\tableofcontents
-\newpage
+\hypersetup{pageanchor=false}
+\begin{titlepage}\centering\vspace*{1in}
+{\Huge\bfseries Fitness Tracker\par}\vspace{0.4in}
+{\LARGE README and User Manual\par}\vspace{0.5in}
+{\Large Group 2\par}\vspace{0.25in}
+Rafael Sanchez\\Juan Contreras\\Kyle M Hulog\\KyuHo Lee\\Luc Sanders
+\vspace{0.5in}\par Version 2.0 --- Student collaboration review\\December 7, 2026
+\vfill\begin{minipage}{0.9\textwidth}Review build. Local demo inbox is enabled; real email delivery is not connected. Group acceptance and four genuine TestRail reports remain pending. This revision does not certify completion of earlier snapshots.\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\tableofcontents\newpage
+\section{Version Description}
+\begin{tabularx}{\textwidth}{@{}lYl@{}}\toprule Version & Description & Added\\\midrule
+1.0 & Original Snapshot 1 planning baseline; retained in Git history. & Dec. 4, 2026\\
+1.1 & Local single-user implementation and review documentation. & Dec. 6, 2026\\
+2.0 & Replaces the single-user scope with school accounts, profiles, discovery, partner invitations, private routines, and shared goals. & Dec. 7, 2026\\\bottomrule\end{tabularx}
 
-\section{Objective and Need}
-Fitness Tracker helps an individual record exercise, review history, set weekly activity targets, and view progress without an external fitness account. The objectives are consistent workout capture, understandable weekly summaries, local data persistence, and reproducible setup for course review. It is a personal tracking tool, not a source of medical recommendations.
-\section{Access and Project Links}
-Public source repository: \url{https://github.com/rafissanch12345/fitness-tracker}.
+\section{Formal Objectives and Need}
+Fitness Tracker helps students build consistent habits and find workout partners with compatible interests/availability. Objective 1: protect private account workouts. Objective 2: support school-domain registration and code verification. Objective 3: let students choose what profile information appears in discovery. Objective 4: require recipient approval for partnerships and separate consent for shared totals. Objective 5: preserve data and provide reproducible local setup and verifiable testing.
+\section{Project Resources}
+Repository: \url{https://github.com/rafissanch12345/fitness-tracker}.
 
-Jira: \url{https://cs3338-group2.atlassian.net/browse/FIT}. Jira requires workspace access. Work items FIT-1 through FIT-9 cover documentation review, implementation, testing, and release review.
+Jira: \url{https://cs3338-group2.atlassian.net/browse/FIT}.
 
-Download the repository using Code / Download ZIP on GitHub, or clone it:
-\begin{verbatim}
-git clone https://github.com/rafissanch12345/fitness-tracker.git
-cd fitness-tracker
-\end{verbatim}
-\section{Local Installation and Startup}
-The verified Python version is 3.13.3. A recent browser and a Python distribution with sqlite3 support are required. From the repository root on macOS/Linux:
+The public repository contains source and documents; it does not host the running app. Jira requires workspace access. TestRail workspace details have not been supplied.
+
+\section{Download and Installation}
+Download the public GitHub repository using Code $\rightarrow$ Download ZIP and extract it, or clone it. Open a terminal in the extracted repository folder, which contains requirements.txt and serve.py. Python 3.13.3 was used for this review.
 \begin{verbatim}
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python serve.py
 \end{verbatim}
-On Windows use \texttt{py -3.13 -m venv .venv}, then activate with \texttt{.venv\textbackslash Scripts\textbackslash Activate.ps1} in PowerShell; the install/start commands are the same. Windows commands are documented but were not executed in this verification.
+Open \url{http://127.0.0.1:8080}. Keep the terminal running. Control+C stops the server. Windows PowerShell uses \texttt{py -3.13 -m venv .venv} and \texttt{.venv\textbackslash Scripts\textbackslash Activate.ps1}; these Windows commands were not exercised in this review.
 
-Open \url{http://127.0.0.1:8080}. Keep the terminal running and stop the server with Control+C. There is no login: this edition is for one user on one local computer. The first launch creates an empty database and a session-signing key under \texttt{instance/}.
-\section{Using Docker}
-Start Docker Desktop (or an equivalent Docker engine) first. From the repository root:
+First launch creates instance/fitness.sqlite3 and a private .session-key. Do not upload instance/ or copy the secret into chat. Set FITNESS\_DATA\_DIR for an alternate data directory, or FITNESS\_PORT for another local port.
+\section{Docker Setup and Inbox}
+Start Docker Desktop, then run from the repository root:
 \begin{verbatim}
 docker compose up --build -d
 \end{verbatim}
-Open \url{http://127.0.0.1:8080}. The port is published to the host loopback address. Inside the container the service listens on port 8080, runs as user 10001, and stores data in the named volume mounted at \texttt{/data}. Stop with \texttt{docker compose down}; the volume remains. Do not add \texttt{-v} unless you intend to remove that volume and its saved data.
+Open the same local URL. If port 8080 is already occupied, stop the other app. Docker publishes only to this computer, runs as UID 10001, and retains data in the fitness-data volume. Stop with \texttt{docker compose down}; this retains saved data. \textbf{Adding -v deletes the volume and records.}
 
-If another service uses 8080, stop it first or change only the host-side mapping in compose.yaml, for example to \texttt{127.0.0.1:8082:8080}. For local Python use, set \texttt{FITNESS\_PORT=8082} before startup. The app accepts localhost and loopback hostnames; deployment on other hosts is outside this release.
-\section{User Tasks}
-\subsection{Log a Workout}
-Choose Log a workout. Enter a valid date (1900--9998), an activity of 1--80 characters, and a whole-number duration of 1--1,440 minutes. Notes are optional, up to 1,000 characters. Save to persist the record and refresh totals. Invalid fields show corrective messages while valid entries remain. Cancel closes the form without saving.
-\subsection{Review and Filter History}
-Choose Workout history. Records appear newest-date-first; ties use newest record first. Filter by From date, To date, and an exact activity name (case-insensitive). Date limits are inclusive. Apply filters shows matching records; Reset clears all filters. History is independent of the dashboard week selector.
-\subsection{Edit or Delete}
-Choose Edit beside a record, change its fields, then Save workout. Delete opens a confirmation identifying the record. Keep workout cancels; Delete workout removes it from active storage and updates totals. User-made backups are not automatically changed.
-\subsection{Set Goals and Review the Dashboard}
-Use the week selector or arrow buttons to review a Monday-through-Sunday week. Choose Set weekly goal, enter a personal target of 1--10,080 minutes, and save. Other weeks retain their own targets. The dashboard shows total minutes, workout count, active days, a daily chart, and goal progress. The numeric percentage can exceed 100\%; its progress bar stops at full. With no target, the app displays No goal set.
-\section{Privacy, Backup, and Removal}
-Workouts remain in local SQLite storage. No workout data is sent to external fitness services, GitHub, Jira, or TestRail. The local database is not encrypted; people with sufficient computer/file access may read it. Avoid sensitive medical details. Public demonstrations must use synthetic records. Source code being public does not publish the running application or database.
-
-For a local backup, stop the server and copy \texttt{instance/fitness.sqlite3} to a safe location. To restore, stop the server, keep a copy of the current file, and replace the database with the backup. For a Docker backup, stop the Compose service, obtain its container ID using \texttt{docker compose ps -aq fitness-tracker}, then copy \texttt{CONTAINER:/data/fitness.sqlite3} with \texttt{docker cp}; restart using \texttt{docker compose start}. Restore only while the service is stopped, ensuring the file remains writable by UID 10001.
-
-Uninstalling Python packages does not delete saved records. To remove all local records, stop the app and remove its local database (and any backups you no longer want). For Docker, \texttt{docker compose down -v} removes the Compose volume and its records; this is destructive and should be deliberate.
-\section{Troubleshooting}
-If the page does not load, check that the app is running and the correct port is open locally. If the browser asks you to refresh after a failed request, reload and retry. Storage errors may indicate permissions, a locked database, or insufficient disk space; preserve records before changing storage files. See \texttt{docker compose logs} for container startup failures. Do not place credentials, database files, or sensitive notes in public issues.
-\section{Testing and Documentation Builds}
-Run \texttt{python -m unittest discover -s tests -v} from the repository root after installing dependencies. See \path{docs/testing/verification.md} for the actual observed checks. This evidence is separate from the four pending TestRail exports.
-
-Every main .tex document is standalone. With a LaTeX distribution providing latexmk:
+The default local demo inbox sends no real email. After registering with a synthetic school-domain address, a local operator can read its latest verification message:
 \begin{verbatim}
-cd docs
-latexmk -pdf -interaction=nonstopmode -halt-on-error *.tex
+# Local Python installation (same data-directory settings as server):
+python -m flask --app src.app mail-preview --email demo@calstatela.edu
+# Docker installation:
+docker compose exec fitness-tracker python -m flask --app src.app \
+  mail-preview --email demo@calstatela.edu
 \end{verbatim}
-The sources were also compiled with Tectonic during verification. Keep one evolving SRS and SDD; preserve actual milestones through Git commits/tags rather than fabricated historical revisions.
+Enter the eight-digit code in the browser within 15 minutes. The local inbox is an operator command, not a publicly readable webpage. Preview mode does not establish actual control of a Cal State LA mailbox or prove enrollment. Use synthetic data. Anyone with local operator/file access can read demo messages and DB content.
+
+\section{Account and Profile}
+Choose Create account, supply a display name, exact-domain school email, and independent 12--128 character password. Do not use your school password. Verify with the local preview code. Wrong codes are limited; after five wrong tries request a replacement, waiting at least 60 seconds between requests. A replacement invalidates the previous code. Pending accounts cannot access student/workout data.
+
+After verification, complete My profile: program, bio, goals, experience, interests, and recurring availability. Times are Pacific; split overnight slots across days. Discovery is off by default. Select at least one activity and one slot before enabling it. Opt-in reveals your profile to verified users; sending an invitation also reveals it to its recipient. School email and workout notes remain private in the app. Disabling discovery hides you from new searches but does not revoke profile access for existing invite participants/partners.
+
+Sign out when finished, particularly on shared computers. Server sessions expire after eight hours. Sign back in with the app password. Password recovery and account deletion screens are not implemented; do not use this review build as the sole store of important data.
+
+\section{Find and Connect with Partners}
+Open Find partners. Search by display name, activity interest, or available day. Expand slots for actual times. Filters are not a promise of exact matching times. Only opted-in verified students appear, with 24 results per page. Choose Invite, add an optional introduction, and send an in-app request. The invitation shares your profile, not your email or log. It does not email or message anyone externally.
+
+In Invitations, recipients choose Accept or Decline. Senders can cancel pending requests. Duplicate/crossed requests are blocked; a declined sender must wait 24 hours to try the same recipient again. Accepted partners appear below. End partnership requires confirmation and archives pending/active goals to stop progress sharing.
+
+\section{Routines, Logs, and Personal Goals}
+In My workouts, create a reusable routine with a name, activity, planned minutes and optional instructions. Log this routine opens a prefilled session form; adjust it and save. A routine is a template; edits do not rewrite past sessions. Deleting a routine preserves logged sessions and their stored routine name.
+
+Log workouts independently using date, activity, minutes and optional private notes. Dates are 1900--9998; minutes are whole numbers 1--1,440; activity is 1--80 characters; notes are at most 1,000 characters. Use Edit/Delete on a history entry; cancel in the confirmation to retain it. Date filters are inclusive; activity filtering is case-insensitive exact matching. History filters are separate from the overview week selector.
+
+Overview shows your private count, minutes, active days, daily chart and personal target for the Monday--Sunday week. Set/edit a personal goal of 1--10,080 whole minutes. Other weeks and other accounts have independent targets. Progress can exceed 100\%; no medical advice is given.
+
+\section{Shared Goals and Consent}
+From an accepted partner or Shared goals, propose a title, selected week and combined minute target (1--20,160). The invited partner must separately accept. Before acceptance, neither sees the other's workout totals. Acceptance shares each person's aggregate minutes for that entire week, including already logged sessions, with that partner. Notes, individual sessions and routines remain private. Workouts count toward each applicable active goal; the goal is not a competition or recommendation.
+
+Either person can archive a pending/active goal to stop exposing totals. Ending the partnership archives all its active/pending goals. Metadata (title, week, target and names) remains visible to the original pair. To change a target, archive it and propose another; targets cannot be silently edited.
+
+\section{Persistence, Upgrade, and Backups}
+To back up local data, stop the server and privately copy the complete instance/ directory, including SQLite and .session-key. Restore while stopped and retain the current directory first. For Docker, stop the service, use \texttt{docker compose ps -aq fitness-tracker} to find the container, then \texttt{docker cp CONTAINER:/data/. ./private-backup/}. Restore with Docker stopped and retain ownership writable by UID 10001. Restart with \texttt{docker compose start}. Never put backups, .eml files, or keys in the public repository.
+
+A v1 database is automatically backed up before schema migration. Old workouts and targets stay unclaimed and invisible to all accounts. The local operator can inspect counts:
+\begin{verbatim}
+python -m flask --app src.app legacy-status
+\end{verbatim}
+Only after verifying ownership and preserving the backup may the operator run:
+\begin{verbatim}
+python -m flask --app src.app claim-legacy --email OWNER@calstatela.edu --yes
+\end{verbatim}
+Use the Docker exec prefix for container storage. A conflicting weekly personal goal aborts the import without changes; have the owner/operator reconcile it privately before retrying. Do not assign old records to the first student who registers. Backup reuse on a failed migration requires deliberate review rather than automatic overwrite.
+
+\section{Configuration and Deployment Limits}
+.env.example lists optional mail settings. Preview mode is already usable with no provider. SMTP mode requires an authorized host/from-address and credentials supplied privately as environment variables; it always requests STARTTLS. Real delivery has not been configured or tested. Never enter provider keys in source control.
+
+The default URL is available only on this computer. All group members must reach the same running server to discover one another; separate local copies are isolated. A public repository is a source-sharing link, not app hosting. Before multi-device/public deployment, configure HTTPS, FITNESS\_COOKIE\_SECURE=1, trusted hosts, actual mail delivery, and privacy/retention/recovery support. Do not expose the demo inbox or DB files.
+
+\section{Testing and Submission}
+\begin{verbatim}
+python -m unittest discover -s tests -v
+\end{verbatim}
+See docs/testing/verification.md for executed checks and docs/testing/test-cases.csv for prepared manual cases. Four actual TestRail reports are still required; do not submit the CSV or this local verification as exported reports. Confirm the fourth report allocation with the instructor. Compile the six .tex sources with Tectonic or a LaTeX installation, then review the PDFs. Keep one evolving SRS/SDD in Git and tag snapshots only after actual milestone review.
 
 \end{document}

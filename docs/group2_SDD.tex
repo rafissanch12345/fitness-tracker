@@ -6,204 +6,111 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
-\setlength{\emergencystretch}{2em}
+\setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.18}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small Group 2 | Fitness Tracker}
-\fancyhead[R]{\small Implementation review | Version 1.1}
-\fancyfoot[C]{\thepage}
-\setlength{\headheight}{14pt}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \begin{document}
 \hypersetup{pageanchor=false}
-\begin{titlepage}
-\centering
-\vspace*{1.0in}
-{\Large Lab Assignment 14\par}
-\vspace{0.5in}
-{\Huge\bfseries Fitness Tracker\par}
-\vspace{0.25in}
-{\LARGE Software Design Document\par}
-\vspace{0.6in}
-{\Large Group 2\par}
-\vspace{0.2in}
-Rafael Sanchez\\
-Juan Contreras\\
-Kyle M Hulog\\
-KyuHo Lee\\
-Luc Sanders
-\vspace{0.5in}
-
-{\large Version 1.1 | Implementation review\par}
-{\large December 6, 2026\par}
-\vfill
-\begin{minipage}{0.9\textwidth}
-\textbf{Document status:} Implementation review baseline. The local application is implemented and has automated and browser checks. Group acceptance and genuine TestRail exports remain pending. The original Snapshot 1 v1.0 sources are preserved in Git history.
-\end{minipage}
+\begin{titlepage}\centering\vspace*{1in}
+{\Huge\bfseries Fitness Tracker\par}\vspace{0.4in}
+{\LARGE Software Design Document\par}\vspace{0.5in}
+{\Large Group 2\par}\vspace{0.25in}
+Rafael Sanchez\\Juan Contreras\\Kyle M Hulog\\KyuHo Lee\\Luc Sanders
+\vspace{0.5in}\par Version 2.0 --- Student collaboration review\\December 7, 2026
+\vfill\begin{minipage}{0.9\textwidth}Review build. Local demo inbox is enabled; real email delivery is not connected. Group acceptance and four genuine TestRail reports remain pending. This revision does not certify completion of earlier snapshots.\end{minipage}
 \end{titlepage}
-\pagenumbering{roman}
 \hypersetup{pageanchor=true}
-\tableofcontents
-\newpage
-\pagenumbering{arabic}
+\tableofcontents\newpage
 \section{Version Description}
-\begin{tabularx}{\textwidth}{@{}l Y l@{}}
-\toprule
-\textbf{Version} & \textbf{Description of additions} & \textbf{Date added}\\
-\midrule
-0.1 & Initial project planning draft. & Dec. 4, 2026\\
-1.0 & Snapshot 1 baseline reorganized for Lab 14; adds cover, interfaces, glossary, and project-specific detail. & Dec. 4, 2026\\
-1.1 & Records implemented local build, actual interfaces, validation, setup, and verification limitations. & Dec. 6, 2026\\
-\bottomrule
-\end{tabularx}
-
-\subsection*{Revision Policy}
-Maintain one evolving SDD and one evolving SRS. Update their version-description tables when requirements or design change, and use actual Git commits/tags to preserve completed snapshots. Do not label planned features as implemented or planned tests as passed.
-
+\begin{tabularx}{\textwidth}{@{}lYl@{}}\toprule Version & Description & Added\\\midrule
+1.0 & Original Snapshot 1 planning baseline; retained in Git history. & Dec. 4, 2026\\
+1.1 & Local single-user implementation and review documentation. & Dec. 6, 2026\\
+2.0 & Replaces the single-user scope with school accounts, profiles, discovery, partner invitations, private routines, and shared goals. & Dec. 7, 2026\\\bottomrule\end{tabularx}
 
 \section{Introduction}
-\subsection{Purpose of the Document}
-This Software Design Document (SDD) explains how Group 2 plans to implement the requirements in the companion SRS. It defines the architecture, user workflow, interfaces, database, and design constraints for Snapshot 1. Version 1.1 describes the implemented local build. Automated and browser checks have run; independent team acceptance and TestRail reports remain outstanding.
-\subsection{Intended Audience}
-The audience includes the Group 2 development and testing team, the course instructor, and future maintainers. Developers can use the component boundaries and data rules to divide work; testers can derive checks from the workflows and the SRS requirement identifiers.
-\subsection{Overview of the System}
-Fitness Tracker is planned as a local, single-user web application. A person will record workouts, browse and filter their history, set a weekly activity goal, and review progress. The baseline excludes accounts, wearable integrations, cloud synchronization, medical advice, and public hosting. Dates use the user's entered calendar date; weeks begin Monday and end Sunday.
-\subsection{Project Resources}
-Source repository: \url{https://github.com/rafissanch12345/fitness-tracker}.
+\subsection{Purpose and Audience}
+This SDD explains the implemented architecture, interfaces, database, and shared-goal design for Group 2 developers, reviewers, and testers. It accompanies SRS v2.0. The design supports private account data and explicit consent for student collaboration.
+\subsection{System Overview}
+One browser origin serves a static module-based UI and JSON endpoints. Flask feature blueprints run behind Waitress and persist data in SQLite. Every route derives its user from a verified, revocable session. Client-supplied owner identifiers never authorize access.
+\section{Project Resources}
+Repository: \url{https://github.com/rafissanch12345/fitness-tracker}.
 
-Jira project: \url{https://cs3338-group2.atlassian.net/browse/FIT}. Jira access requires an authorized workspace account.
+Jira: \url{https://cs3338-group2.atlassian.net/browse/FIT}.
 
-\newpage
+The public repository contains source and documents; it does not host the running app. Jira requires workspace access. TestRail workspace details have not been supplied.
+
 \section{System Architecture}
-\subsection{High-Level Workflow}
-\begin{center}
-\begin{tikzpicture}[
-node distance=8mm,
-box/.style={draw,rounded corners=2pt,align=center,text width=10.7cm,minimum height=12mm,font=\small},
-flow/.style={-{Latex[length=2mm]},thick}]
-\node[box] (u) {Local user\\Enters workouts, selects a week, and sets a goal};
-\node[box,below=of u] (b) {Browser UI: HTML, CSS, JavaScript\\Dashboard / Workout Form / History / Goal Settings};
-\node[box,below=of b] (a) {Python / Flask application\\Validates requests, coordinates storage, calculates summaries};
-\node[box,below=of a] (d) {Local SQLite database\\Workout records and weekly goals};
-\draw[flow] (u) -- (b);
-\draw[flow,<->] (b) -- node[right,font=\scriptsize]{Local HTTP / JSON} (a);
-\draw[flow,<->] (a) -- node[right,font=\scriptsize]{Bound SQL parameters} (d);
-\end{tikzpicture}
-\end{center}
+\subsection{Workflow}
+Visitor $\rightarrow$ school registration $\rightarrow$ pending account $\rightarrow$ expiring code $\rightarrow$ verified session $\rightarrow$ private dashboard/profile.
 
-To save a workout, the user submits the form; browser checks help catch missing fields, and the server applies all validation rules independently. The data layer writes the validated record in a transaction. After a successful response, the interface refreshes history and the relevant weekly summary. Reads travel from the browser through the application to storage, with results returning through the same layers.
-\subsection{Component Breakdown}
-\begin{tabularx}{\textwidth}{@{}p{0.23\textwidth} Y@{}}
-\toprule \textbf{Component} & \textbf{Responsibility}\\ \midrule
-Client-side UI & Navigation, labeled forms, loading/error states, history filters, and progress display. It never accesses SQLite directly.\\
-HTTP route layer & Serve the interface, parse JSON requests, return consistent status codes, and restrict requests to the intended local origin.\\
-Application services & Validate fields, normalize text, determine week boundaries, and calculate totals and goal progress.\\
-Data-access layer & Open/close database connections, bind SQL values, commit or roll back mutations, and return records.\\
-SQLite storage & Persist workouts and one goal per week in a local file outside source control.\\
-\bottomrule
-\end{tabularx}
-\newpage
-\subsection{Planned Application Interfaces}
-\begin{longtable}{@{}p{0.43\textwidth}p{0.50\textwidth}@{}}
-\toprule \textbf{Route} & \textbf{Behavior}\\ \midrule
-\endhead
-\texttt{GET /api/workouts} & Return workout records; optional start, end, and activity query filters. Dates are inclusive; activity matching is case-insensitive and exact after trimming.\\
-\texttt{POST /api/workouts} & Create a validated workout; return 201 with the saved record.\\
-\texttt{PATCH /api/workouts/:id} & Update supplied fields, preserving other values; return 200 with the updated record.\\
-\texttt{DELETE /api/workouts/:id} & Delete an existing record; return 204 without a response body. The client requests confirmation first.\\
-\texttt{GET /api/summary?week=DATE} & Normalize the supplied date to Monday; return week start, count, minutes, goal, and percentage.\\
-\texttt{PUT /api/goals/:week} & Normalize the supplied date to Monday; create or replace that week's target. Return 201 for creation or 200 for replacement.\\
-\bottomrule
-\end{longtable}
-The notation \texttt{:id} identifies an integer workout identifier; \texttt{:week} and \texttt{DATE} identify ISO calendar dates. Responses use JSON, except the empty delete response. Errors use an object with a stable code, a readable message, and optional field errors. Return 400 for invalid input, 404 for a missing workout, 415 for an unsupported mutation content type, 503 for unavailable database storage, and a generic 500 for unexpected failures.
-\subsection{Calculations and Failure Handling}
-For a selected Monday, include workout dates from that Monday up to, but not including, the following Monday. Calculate totals from saved workouts rather than storing duplicate summary records. Goal percentage equals $100\times\mathrm{minutes}/\mathrm{target}$. Round displayed percentages to one decimal place; do not cap the numeric result at 100\%. With no goal, return a null target/percentage and display ``No goal set.'' A progress bar can cap its fill at 100\% without changing the text.
+Opt-in profile $\rightarrow$ student search $\rightarrow$ partner invitation $\rightarrow$ recipient accepts $\rightarrow$ accepted partnership $\rightarrow$ shared-goal proposal $\rightarrow$ second acceptance $\rightarrow$ weekly aggregate progress. Archival or ending the partnership stops sharing. Workout details never become partner-readable.
+\subsection{Components}
+\begin{tabularx}{\textwidth}{@{}p{.28\textwidth}Y@{}}\toprule Component & Responsibility\\\midrule
+src/app.py & Factory, configuration, CSRF/origin checks, security headers, CLI, errors.\\
+src/security.py & Revocable sessions, verified guard, hashed tokens, persistent rate limits.\\
+src/db.py; validation.py & Schema/migration, DB lifecycle; strict reusable input checks.\\
+src/mail.py & Private local previews or TLS SMTP; no web inbox.\\
+features/auth.py & Registration, code issuance/verification, sign-in/out.\\
+features/profiles.py & Profile fields, opt-in directory, availability validation.\\
+features/partners.py & Invite state, recipient controls, accepted partners, ending sharing.\\
+features/workouts.py & Owner-scoped routine and workout CRUD/history.\\
+features/goals.py & Personal summaries/targets and participant-scoped shared goals.\\
+static/js/ & core/auth/profiles/partners/workouts/goals/dashboard modules coordinated by app.js.\\\bottomrule\end{tabularx}
+\subsection{Request Boundary}
+Unsafe methods require a signed-session CSRF token, same-origin header when supplied, and JSON. A random session id is held in an HTTP-only SameSite Strict cookie signed with a local secret; only its SHA-256 digest and eight-hour expiry are stored server-side. Logout revokes the stored token. Passwords use Werkzeug scrypt. Verification codes are HMAC-hashed with the secret and user id; sending a replacement invalidates the previous code. Wrong-code attempts and resend limits are persistent. Production-style SMTP must use STARTTLS; preview mode does not contact any mail service.
 
-On a failed write, roll back the transaction and preserve the user's form entries. Refresh summaries only after a confirmed successful mutation. Do not automatically retry an ambiguous creation response, since the first write may have succeeded. A missing or deleted workout produces a recoverable message and a history refresh. Logs must omit personal notes and detailed database errors from user-visible responses.
-\subsection{Access and Deployment Boundary}
-The server accesses SQLite for the browser. People with sufficient local file access can also read it; there are no accounts or per-user permissions. The service restricts hosts and origins, binds locally by default, and requires a CSRF token for mutations. GitHub, Jira, and TestRail hold project artifacts, not runtime workout data. Use synthetic records in public artifacts.
-\newpage
-\section{User Interface}
-\subsection{How to Use the Planned System}
-Run \texttt{python serve.py} after installing requirements, then open \url{http://127.0.0.1:8080}. Dashboard will show the current week's totals and a prompt to add a workout. Add Workout opens the form; saving valid data returns a confirmation and updates the displayed results. History lets the user change filters, edit a record, or confirm its deletion. Goal Settings lets the user select a week and save its minutes target. The interface will offer a route back to Dashboard from each view.
-\subsection{Page Design and Interaction States}
-\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth} Y@{}}
-\toprule \textbf{Page / part} & \textbf{Controls and behavior}\\ \midrule
-Dashboard & Week selector, total minutes, workout count, goal text, and progress bar. An empty week shows zeros; an unset goal shows a setup action.\\
-Workout Form & Date, activity, duration, and optional notes. Save and Cancel controls. Disable duplicate submission while a request is pending; associate inline errors with fields.\\
-Workout History & Workout date/activity/minutes list, date-range inputs, activity filter, reset action, Edit, and Delete. A filter with no matches has its own empty state.\\
-Delete confirmation & Identify the selected workout; offer Confirm and Cancel. Move focus into the confirmation and return it appropriately when closed.\\
-Goal Settings & Week selector and positive minutes input, with a save confirmation and field-level validation. Changing one week's target does not overwrite another's.\\
-Shared UI & Persistent navigation, keyboard focus indicators, visible labels, readable contrast, loading indicators, and recoverable errors. Render notes as text, not executable markup.\\
-\bottomrule
-\end{tabularx}
-\subsection{Validation Design}
-The server is authoritative. Accept valid calendar dates, activity names of 1--80 characters after trimming, integer workout duration of 1--1,440 minutes, and notes of up to 1,000 characters. Weekly targets must be integers of 1--10,080 minutes. Reject invalid ranges and identifiers. Store date-only values without timezone conversion. Store technical timestamps separately in UTC. Client checks mirror these rules for convenience but never replace server validation.
-\subsection{Screenshots}
-Screenshots remain optional and are omitted from this document. The implemented interface was inspected in Chrome at desktop width and at a 390-pixel mobile width. See docs/testing/verification.md for the observed checks.
-\newpage
-\subsection{Database Design and Explanation}
-The default local file is \texttt{instance/fitness.sqlite3}, excluded from Git. Python's sqlite3 module connects to the file; SQLite does not require a separate database-server service [2]. Separate workout and goal tables avoid repeating a week's target on every workout.
-\begin{longtable}{@{}p{0.29\textwidth}p{0.15\textwidth}p{0.47\textwidth}@{}}
-\toprule \textbf{Workout field} & \textbf{Type} & \textbf{Meaning / constraint}\\ \midrule
-\endhead
-\texttt{id} & INTEGER & Primary key; generated record identifier.\\
-\texttt{workout\_date} & TEXT & Required date in YYYY-MM-DD format; validated by the service.\\
-\texttt{activity} & TEXT & Required trimmed text, length 1--80.\\
-\texttt{duration\_minutes} & INTEGER & Required whole number, range 1--1,440.\\
-\texttt{notes} & TEXT & Optional text; default empty string; maximum 1,000 characters.\\
-\texttt{created\_at} & TEXT & Required UTC creation timestamp.\\
-\texttt{updated\_at} & TEXT & Required UTC timestamp of latest saved change.\\
-\bottomrule
-\end{longtable}
-\begin{tabularx}{\textwidth}{@{}p{0.29\textwidth}p{0.15\textwidth} Y@{}}
-\toprule \textbf{Weekly goal field} & \textbf{Type} & \textbf{Meaning / constraint}\\ \midrule
-\texttt{week\_start} & TEXT & Primary key, not null; Monday in YYYY-MM-DD format.\\
-\texttt{target\_minutes} & INTEGER & Required whole number, range 1--10,080.\\
-\texttt{updated\_at} & TEXT & Required UTC timestamp of latest saved change.\\
-\bottomrule
-\end{tabularx}
+\section{User Interface and Operation}
+The six authenticated pages and dialogs are specified in design-spec.tex. Profile controls explain discovery and invitation sharing. Shared-goal acceptance has an explicit second confirmation explaining whose weekly totals will be shared. Client refreshes are guarded against stale results after account changes. Text is created through textContent; no user HTML is executed. Native dialogs support cancel and return focus. The UI communicates validation errors and retains entries on failed saves.
 
-A goal relates to zero or more workouts through the calculated week of each workout date; a workout can exist without a goal. No foreign key is required because a saved goal is optional. Index the workout date to support date ranges; use date descending and identifier descending for history order. Add database checks for integer types, numeric ranges, and text lengths alongside service validation. Use bound parameters and transactions for mutations [2,3].
+\section{Database Design}
+\begin{longtable}{@{}p{.24\textwidth}p{.69\textwidth}@{}}\toprule Entity & Keys, data, and relationship\\\midrule\endhead
+users & id PK; unique normalized email, password hash, verification/creation timestamps. One profile; many sessions/routines/logs/targets.\\
+profiles & user\_id PK/FK; name, program, bio, fitness goals, experience, interests JSON, availability JSON, opt-in flag, timestamp.\\
+auth\_sessions & token\_hash PK; user FK and epoch expiry. No plaintext server token.\\
+verification\_challenges & user\_id PK/FK; code hash, expiry, attempts, last sent time. Deleted on success.\\
+rate\_limits & key PK; count and reset epoch for registration, login, resend, invitation, and proposal limits.\\
+partner\_requests & id PK; sender/recipient user FKs, sorted pair FKs, status, optional message, timestamps. Partial unique index permits only one pending/accepted row per pair.\\
+routines & id PK; owner FK, name, activity, planned minutes, private instructions, timestamps.\\
+workouts & id PK; nullable owner FK for quarantined legacy data, date, activity, minutes, private notes, routine FK ON DELETE SET NULL, routine-name snapshot, timestamps. Index on owner/date.\\
+weekly\_goals & Composite PK (user FK, Monday week); target minutes and timestamp.\\
+shared\_goals & id PK; creator/partner user FKs, title, Monday week, target minutes, status, timestamps.\\
+legacy\_weekly\_goals & Only after v1 migration; quarantined targets await explicit ownership assignment.\\\bottomrule\end{longtable}
+All writes use transactions. Foreign keys are enabled for each connection. Minute constraints reject non-integer/invalid ranges at validation and schema boundaries. Dates are validated as real ISO calendar dates; weeks are normalized to Monday. No SQL is constructed from untrusted table names.
 
-Deleting a workout removes its row, then the next summary query recalculates totals. Saving a goal inserts or updates the row identified by its Monday date. Do not store a separate user table in this single-user baseline. Back up the database before schema changes; later migrations must document any data conversion. User-made backups require separate handling when deleting all personal data.
-\subsection{Packages and Implementation Decisions}
-The planned runtime uses Python, Flask, a Python distribution with sqlite3 support, and browser HTML/CSS/JavaScript. No frontend package manager or external API is required by this design. Python 3.13.3 and the complete application package versions are recorded in requirements.txt and the design specification. The Dockerfile includes the runtime and app files, a writable persistent database volume, a non-root process, and a loopback-only host port mapping. The app runs with Waitress 3.0.2 locally and in the container. The Compose file publishes only to the host loopback address.
-\newpage
-\section{Implementation and Verification Status}
-The implementation includes dashboard summaries with a daily chart, creating, editing, and deleting workouts, inclusive history filters, weekly targets, SQLite persistence, same-origin/CSRF request checks, and a Docker configuration. Test evidence is recorded separately in \path{docs/testing/verification.md}. TestRail export files and team acceptance are still required. Snapshot labels describe the project plan and do not invent earlier releases or imply milestone approval.
+\section{Shared Goals: Detailed Design}
+\subsection{State and Consent}
+A proposal is allowed only between accepted partners. Its creator consents by proposing; its recipient separately accepts. State transitions are pending $\rightarrow$ active or declined; pending/active $\rightarrow$ archived by either member. Repeated acceptance returns a conflict. Creator self-acceptance is forbidden. A third party gets 404 for a goal id. The target is immutable so a partner cannot silently change an agreed commitment. To change it, archive and propose again.
+\subsection{Calculation and Exposure}
+For a selected goal Monday $w$, each participant's minutes equal the sum of their own workouts with $w \leq date < w+7$ days. Combined progress is $100(m_1+m_2)/target$. Each logged workout counts once per applicable goal, including workouts already logged for the week before acceptance. Multiple overlapping goals can each include the same workout; there is no competition leaderboard. Both members see the two totals and combined percentage only while the goal is active. No record ids, dates, activities, notes, or routine details are returned by the shared-goal response.
 
+Adding/editing/deleting a workout immediately affects later aggregate reads. Archiving returns null totals rather than a frozen historical total. Ending a partnership archives its pending and active goals in the same DB transaction, preventing further progress exposure. Declined/archived metadata remains visible to the original participants.
+\subsection{Authorization Matrix}
+\begin{tabularx}{\textwidth}{@{}p{.31\textwidth}YYY@{}}\toprule Resource/action & Owner/member & Other verified user & Pending/visitor\\\midrule
+Own profile/log/routine/target & Read/write own & No private access & Denied\\
+Opted-in directory profile & Read & Read public fields & Denied\\
+Pending invite response & Recipient only & Denied & Denied\\
+Goal proposal & Accepted partner & Denied & Denied\\
+Shared-goal totals & Two members; active only & Denied & Denied\\\bottomrule\end{tabularx}
+
+\section{Persistence, Migration, and Failure Handling}
+Schema v2 migration backs up v1 using SQLite backup, with file permissions 0600, then adds ownership/routine fields and quarantines old targets. Null-owner workouts are excluded from every account query. A local operator can inspect counts and explicitly claim records only after confirming their actual owner and a verified destination account. A conflicting week aborts the entire claim. Never import legacy data into an arbitrary first account.
+
+Delivery failure leaves an account pending, removes the undelivered challenge, and permits retry. A failed save reports an error rather than claiming success. Storage errors produce a generic 503; unexpected production errors produce 500 without stack traces. DB volumes, keys, and demo mail must be backed up privately while the service is stopped. Operator deletion of the DB/volume is irreversible without backups.
+
+\section{Constraints and Review}
+The default service is local and uses a private demo inbox. Real multi-device deployment, authorized SMTP delivery, email-provider failure behavior, load, comprehensive accessibility, account recovery/deletion, and institutional/privacy requirements remain deployment-review work. Automated and manual checks are documented separately from TestRail exports. Exact runtime versions and image inputs are in design-spec.tex.
 \section{Glossary}
-\begin{tabularx}{\textwidth}{@{}l Y@{}}
-\toprule \textbf{Acronym} & \textbf{Meaning}\\ \midrule
-API & Application Programming Interface; the routes used by the browser.\\
-CSS & Cascading Style Sheets; browser presentation rules.\\
-DB & Database; the saved workout and goal records.\\
-HTML & HyperText Markup Language; browser page structure.\\
-HTTP & Hypertext Transfer Protocol; local browser/server communication.\\
-JSON & JavaScript Object Notation; request and response representation.\\
-SDD & Software Design Document.\\
-SQL & Structured Query Language; database query language.\\
-SRS & Software Requirements Specification.\\
-UI & User Interface; screens and controls used by the person.\\
-UTC & Coordinated Universal Time; timezone for technical timestamps.\\
-WSGI & Web Server Gateway Interface; Python application/server interface.\\
-\bottomrule
-\end{tabularx}
+\begin{tabularx}{\textwidth}{@{}lY@{}}\toprule Acronym & Meaning\\\midrule
+SRS & Software Requirements Specification.\\SDD & Software Design Document.\\UI & User Interface.\\API & Application Programming Interface.\\DB & Database.\\CSRF & Cross-Site Request Forgery.\\SMTP & Simple Mail Transfer Protocol.\\TLS & Transport Layer Security.\\CRUD & Create, Read, Update, Delete.\\\bottomrule\end{tabularx}
 \section{References}
-\small
-\raggedright
-The following resources informed the planned design. Accessed December 4, 2026. Numbered citations in this document refer to this list.
-\begin{enumerate}
-\item Pallets. \textit{Flask Quickstart}. Routing, browser responses, and development-server behavior. \url{https://flask.palletsprojects.com/en/stable/quickstart/}.
-\item Python Software Foundation. \textit{sqlite3: DB-API 2.0 interface for SQLite databases}. Connections, bound parameters, and transaction handling. \url{https://docs.python.org/3/library/sqlite3.html}.
-\item SQLite. \textit{CREATE TABLE}. Table definitions, primary keys, and constraints. \url{https://www.sqlite.org/lang_createtable.html}.
-\item The LaTeX Project. \textit{LaTeX Documentation}. Document preparation resources. \url{https://www.latex-project.org/help/documentation/}.
-\item Group 2. \textit{Fitness Tracker Software Requirements Specification}, version 1.1, December 6, 2026. Companion file: \texttt{group2\_SRS.tex}.
-\item Lab Assignment 14: Building Software Documentation with LaTeX. Course assignment instructions supplied by the student.
-\end{enumerate}
+Course Lab Assignment 14 and final-project submission requirements supplied by the team.
+
+Flask security guidance: \url{https://flask.palletsprojects.com/en/stable/web-security/}.
+
+Werkzeug password helpers: \url{https://werkzeug.palletsprojects.com/en/stable/utils/}.
+
+Python SMTP library: \url{https://docs.python.org/3/library/smtplib.html}.
+
 \end{document}
