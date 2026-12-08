@@ -1,9 +1,5 @@
-# Application layout
+# Student collaboration application
 
-- `app.py`: Flask application factory, validation, routes, and SQLite access.
-- `templates/index.html`: responsive single-page UI, forms, dialogs, and navigation.
-- `static/app.js`: browser requests, week/history state, charts, and form handling.
-- `static/style.css`: responsive presentation and accessible focus states.
-- `../serve.py`: local Waitress entry point.
+`app.py` creates the Flask app and registers the accounts, profiles/search, partner invitation, workout/routine and goal blueprints in `features/`. Shared validation, storage/migration, session security and mail transport are separate modules.
 
-Run from the repository root; see the main README.
+The browser shell is `templates/index.html`. Feature modules under `static/js/` use same-origin JSON APIs; `style.css` and `student.css` provide the responsive UI without a build step or external assets. Start with `python serve.py` from the repository root; see the root README for registration and local demo inbox instructions.

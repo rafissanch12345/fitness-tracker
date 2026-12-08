@@ -1,121 +1,75 @@
-"""Fitness Tracker: a local, single-user Flask application."""
-from contextlib import closing
-from datetime import date, datetime, timedelta, timezone
-import os
+"""Application factory for student fitness accounts and partner collaboration."""
+from datetime import timedelta
+from email.parser import Parser
 from pathlib import Path
-import re
+import json
+import os
 import secrets
 import sqlite3
 
-from flask import Flask, g, jsonify, render_template, request, session
+import click
+from flask import Flask, jsonify, render_template, request, session
 from werkzeug.exceptions import HTTPException
-
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS workouts (
- id INTEGER PRIMARY KEY,
- workout_date TEXT NOT NULL,
- activity TEXT NOT NULL CHECK(length(activity) BETWEEN 1 AND 80),
- duration_minutes INTEGER NOT NULL CHECK(typeof(duration_minutes)='integer' AND duration_minutes BETWEEN 1 AND 1440),
- notes TEXT NOT NULL DEFAULT '' CHECK(length(notes)<=1000),
- created_at TEXT NOT NULL,
- updated_at TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS workouts_date ON workouts(workout_date);
-CREATE TABLE IF NOT EXISTS weekly_goals (
- week_start TEXT NOT NULL PRIMARY KEY,
- target_minutes INTEGER NOT NULL CHECK(typeof(target_minutes)='integer' AND target_minutes BETWEEN 1 AND 10080),
- updated_at TEXT NOT NULL
-);
-PRAGMA user_version=1;
-"""
-
-
-class InvalidInput(Exception):
-    def __init__(self, fields):
-        self.fields = fields
-
-
-def calendar_date(value, field):
-    if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
-        raise InvalidInput({field: 'Enter a date as YYYY-MM-DD.'})
-    try:
-        result = date.fromisoformat(value)
-        # Leave enough range for week navigation and the following Monday.
-        if not date(1900, 1, 1) <= result <= date(9998, 12, 31):
-            raise ValueError
-        return result
-    except ValueError:
-        raise InvalidInput({field: 'Enter a valid date between 1900 and 9998.'}) from None
-
-
-def integer(value, field, maximum):
-    if type(value) is not int or not 1 <= value <= maximum:
-        raise InvalidInput({field: f'Enter a whole number from 1 to {maximum:,}.'})
-    return value
-
-
-def monday(value):
-    return value - timedelta(days=value.weekday())
-
-
-def timestamp():
-    return datetime.now(timezone.utc).isoformat(timespec='seconds')
+from werkzeug.security import generate_password_hash
+from .db import close_db, get_db, initialize
+from .security import csrf_token
+from .validation import InvalidInput
 
 
 def create_app(config=None):
     app = Flask(__name__, instance_relative_config=True)
     data_dir = Path(os.environ.get('FITNESS_DATA_DIR', app.instance_path))
     app.config.update(
-        DATABASE=str(data_dir / 'fitness.sqlite3'),
-        MAX_CONTENT_LENGTH=16 * 1024,
-        SESSION_COOKIE_HTTPONLY=True,
-        SESSION_COOKIE_SAMESITE='Strict',
-        TRUSTED_HOSTS=['localhost', '127.0.0.1', '[::1]'],
+        DATABASE=str(data_dir/'fitness.sqlite3'), MAX_CONTENT_LENGTH=16*1024,
+        SCHOOL_DOMAINS=tuple(domain.strip().lower() for domain in os.environ.get('FITNESS_SCHOOL_DOMAINS', 'calstatela.edu').split(',') if domain.strip()),
+        MAIL_MODE=os.environ.get('FITNESS_MAIL_MODE', 'preview'),
+        MAIL_PREVIEW_DIR=str(data_dir/'mail-preview'),
+        MAIL_FROM=os.environ.get('FITNESS_MAIL_FROM', 'Fitness Tracker <no-reply@fitness-tracker.local>'),
+        SMTP_HOST=os.environ.get('FITNESS_SMTP_HOST', ''),
+        SMTP_PORT=int(os.environ.get('FITNESS_SMTP_PORT', '587')),
+        SMTP_USERNAME=os.environ.get('FITNESS_SMTP_USERNAME', ''),
+        SMTP_PASSWORD=os.environ.get('FITNESS_SMTP_PASSWORD', ''),
+        AUTH_TTL=8*3600, VERIFY_COOLDOWN=60,
+        SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Strict',
+        SESSION_COOKIE_SECURE=os.environ.get('FITNESS_COOKIE_SECURE') == '1',
+        PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
+        TRUSTED_HOSTS=[host.strip() for host in os.environ.get('FITNESS_TRUSTED_HOSTS', 'localhost,127.0.0.1,[::1]').split(',')],
+        SECRET_KEY=os.environ.get('FITNESS_SECRET_KEY'),
     )
     if config:
         app.config.update(config)
+    if not app.config['SCHOOL_DOMAINS']:
+        raise RuntimeError('At least one school email domain is required.')
+    if app.config['MAIL_MODE'] not in ('preview', 'smtp'):
+        raise RuntimeError('FITNESS_MAIL_MODE must be preview or smtp.')
+    if app.config['MAIL_MODE'] == 'smtp' and not app.config['SMTP_HOST']:
+        raise RuntimeError('SMTP mode requires FITNESS_SMTP_HOST and an authorized sender.')
     Path(app.config['DATABASE']).parent.mkdir(parents=True, exist_ok=True)
-    if not app.config.get('SECRET_KEY'):
-        data_dir.mkdir(parents=True, exist_ok=True)
-        secret_path = data_dir / '.session-key'
+    if not app.config['SECRET_KEY']:
+        directory = Path(app.config['DATABASE']).parent
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory/'.session-key'
         try:
-            fd = os.open(secret_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         except FileExistsError:
             pass
         else:
-            with os.fdopen(fd, 'w') as stream:
+            with os.fdopen(descriptor, 'w') as stream:
                 stream.write(secrets.token_hex(32))
-        app.config['SECRET_KEY'] = secret_path.read_text()
-    with closing(sqlite3.connect(app.config['DATABASE'])) as db:
-        version = db.execute('PRAGMA user_version').fetchone()[0]
-        if version not in (0, 1):
-            raise RuntimeError('Unsupported database version. Back up data before upgrading.')
-        db.executescript(SCHEMA)
-
-    def connection():
-        if 'db' not in g:
-            g.db = sqlite3.connect(app.config['DATABASE'], timeout=5)
-            g.db.row_factory = sqlite3.Row
-            g.db.create_function('CASEFOLD', 1, lambda text: text.casefold())
-        return g.db
-
-    @app.teardown_appcontext
-    def close_connection(_error):
-        if 'db' in g:
-            g.pop('db').close()
-
-    def error_response(status, code, message, fields=None):
-        return jsonify(error={'code': code, 'message': message, 'fields': fields or {}}), status
+        app.config['SECRET_KEY'] = path.read_text()
+    initialize(app.config['DATABASE'])
+    app.teardown_appcontext(close_db)
+    app.extensions['dummy_password_hash'] = generate_password_hash(secrets.token_hex(24), method='scrypt')
 
     @app.before_request
     def protect_mutations():
         if request.method in ('POST', 'PUT', 'PATCH', 'DELETE'):
             origin = request.headers.get('Origin')
             if origin and origin != request.host_url.rstrip('/'):
-                return error_response(403, 'origin_rejected', 'Use the application from its local browser address.')
+                return error_response(403, 'origin_rejected', 'Use this application from its own browser address.')
             expected = session.get('csrf_token', '')
             supplied = request.headers.get('X-CSRF-Token', '')
-            if not expected or not secrets.compare_digest(expected, supplied):
+            if not expected or not secrets.compare_digest(expected.encode(), supplied.encode()):
                 return error_response(403, 'csrf_rejected', 'Refresh the page and try again.')
             if not request.is_json:
                 return error_response(415, 'unsupported_type', 'Send a JSON request.')
@@ -127,6 +81,9 @@ def create_app(config=None):
         response.headers['Referrer-Policy'] = 'no-referrer'
         response.headers['Cache-Control'] = 'no-store'
         return response
+
+    def error_response(status, code, message, fields=None):
+        return jsonify(error={'code': code, 'message': message, 'fields': fields or {}}), status
 
     @app.errorhandler(InvalidInput)
     def invalid_input(error):
@@ -146,131 +103,66 @@ def create_app(config=None):
             raise error
         return error_response(500, 'server_error', 'Something went wrong. Please try again.')
 
-    def body(allowed):
-        payload = request.get_json()
-        if not isinstance(payload, dict):
-            raise InvalidInput({'form': 'Send an object containing the form fields.'})
-        if set(payload) - set(allowed):
-            raise InvalidInput({'form': 'The request contains unsupported fields.'})
-        return payload
-
-    def workout_data(payload, old=None):
-        values = dict(old or {})
-        values.update(payload)
-        fields = {}
-        cleaned = {}
-        for field in ('workout_date', 'activity', 'duration_minutes', 'notes'):
-            value = values.get(field, '' if field == 'notes' else None)
-            try:
-                if field == 'workout_date':
-                    cleaned[field] = calendar_date(value, field).isoformat()
-                elif field == 'duration_minutes':
-                    cleaned[field] = integer(value, field, 1440)
-                elif field == 'activity':
-                    if not isinstance(value, str) or not 1 <= len(value.strip()) <= 80:
-                        raise InvalidInput({field: 'Enter an activity name of 1–80 characters.'})
-                    cleaned[field] = value.strip()
-                else:
-                    if not isinstance(value, str) or len(value) > 1000:
-                        raise InvalidInput({field: 'Keep notes to 1,000 characters or fewer.'})
-                    cleaned[field] = value
-            except InvalidInput as error:
-                fields.update(error.fields)
-        if fields:
-            raise InvalidInput(fields)
-        return cleaned
-
-    def get_workout(identifier):
-        row = connection().execute('SELECT * FROM workouts WHERE id=?', (identifier,)).fetchone()
-        if row is None:
-            from flask import abort
-            abort(404, description='This workout no longer exists. Refresh your history.')
-        return dict(row)
-
     @app.get('/')
     def index():
-        if 'csrf_token' not in session:
-            session['csrf_token'] = secrets.token_urlsafe(32)
-        return render_template('index.html', csrf_token=session['csrf_token'])
+        return render_template('index.html', csrf_token=csrf_token())
 
     @app.get('/health')
     def health():
-        connection().execute('SELECT 1').fetchone()
+        get_db().execute('SELECT 1').fetchone()
         return jsonify(status='ok')
 
-    @app.get('/api/workouts')
-    def list_workouts():
-        clauses, params = [], []
-        dates = {}
-        for key, operator in [('start', '>='), ('end', '<=')]:
-            if request.args.get(key):
-                dates[key] = calendar_date(request.args[key], key).isoformat()
-                clauses.append(f'workout_date {operator} ?')
-                params.append(dates[key])
-        if dates.get('start', '') > dates.get('end', '9999-12-31'):
-            raise InvalidInput({'start': 'The start date must be on or before the end date.'})
-        activity = request.args.get('activity', '').strip()
-        if activity:
-            clauses.append('CASEFOLD(activity)=?')
-            params.append(activity.casefold())
-        where = ' WHERE ' + ' AND '.join(clauses) if clauses else ''
-        rows = connection().execute('SELECT * FROM workouts' + where + ' ORDER BY workout_date DESC, id DESC', params).fetchall()
-        return jsonify(workouts=[dict(row) for row in rows])
+    from .features.auth import auth
+    from .features.profiles import profiles
+    from .features.partners import partners
+    from .features.workouts import workouts
+    from .features.goals import goals
+    for blueprint in (auth, profiles, partners, workouts, goals):
+        app.register_blueprint(blueprint)
 
-    @app.post('/api/workouts')
-    def create_workout():
-        values = workout_data(body(('workout_date', 'activity', 'duration_minutes', 'notes')))
-        now = timestamp()
-        db = connection()
+    @app.cli.command('mail-preview')
+    @click.option('--email', required=True, help='School email used in a local demo registration.')
+    def mail_preview(email):
+        """Read the latest private local demo verification message for one address."""
+        if app.config['MAIL_MODE'] != 'preview':
+            raise click.ClickException('Mail preview is disabled in SMTP mode.')
+        files = sorted(Path(app.config['MAIL_PREVIEW_DIR']).glob('*.eml'), key=lambda path: path.stat().st_mtime_ns, reverse=True)
+        for path in files:
+            message = Parser().parsestr(path.read_text())
+            if message['To'].lower() == email.strip().lower():
+                click.echo(message.get_payload())
+                return
+        raise click.ClickException('No local preview message exists for that email.')
+
+    @app.cli.command('legacy-status')
+    def legacy_status():
+        """Report counts of quarantined old records without exposing their contents."""
+        db = get_db()
+        workouts_count = db.execute('SELECT count(*) FROM workouts WHERE user_id IS NULL').fetchone()[0]
+        exists = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='legacy_weekly_goals'").fetchone()
+        goals_count = db.execute('SELECT count(*) FROM legacy_weekly_goals').fetchone()[0] if exists else 0
+        click.echo(json.dumps({'unclaimed_workouts': workouts_count, 'unclaimed_goals': goals_count}))
+
+    @app.cli.command('claim-legacy')
+    @click.option('--email', required=True, help='Verified account of the confirmed owner of old single-user data.')
+    @click.option('--yes', is_flag=True, help='Confirm that you have established ownership and kept the migration backup.')
+    def claim_legacy(email, yes):
+        """Explicit operator-only import. No first-registrant auto-assignment."""
+        if not yes:
+            raise click.ClickException('Confirm the data owner and retain a backup, then rerun with --yes.')
+        db = get_db()
+        owner = db.execute('SELECT id FROM users WHERE email=? AND verified_at IS NOT NULL', (email.strip().lower(),)).fetchone()
+        if not owner:
+            raise click.ClickException('The confirmed owner must have a verified account first.')
         with db:
-            cursor = db.execute('INSERT INTO workouts (workout_date,activity,duration_minutes,notes,created_at,updated_at) VALUES (?,?,?,?,?,?)', (*values.values(), now, now))
-        return jsonify(workout=get_workout(cursor.lastrowid)), 201
-
-    @app.patch('/api/workouts/<int:identifier>')
-    def update_workout(identifier):
-        previous = get_workout(identifier)
-        payload = body(('workout_date', 'activity', 'duration_minutes', 'notes'))
-        if not payload:
-            raise InvalidInput({'form': 'Provide at least one field to update.'})
-        values = workout_data(payload, previous)
-        db = connection()
-        with db:
-            db.execute('UPDATE workouts SET workout_date=?,activity=?,duration_minutes=?,notes=?,updated_at=? WHERE id=?', (*values.values(), timestamp(), identifier))
-        return jsonify(workout=get_workout(identifier))
-
-    @app.delete('/api/workouts/<int:identifier>')
-    def delete_workout(identifier):
-        get_workout(identifier)
-        db = connection()
-        with db:
-            db.execute('DELETE FROM workouts WHERE id=?', (identifier,))
-        return '', 204
-
-    @app.get('/api/summary')
-    def summary():
-        start = monday(calendar_date(request.args.get('week', date.today().isoformat()), 'week'))
-        end = start + timedelta(days=7)
-        db = connection()
-        rows = db.execute('SELECT workout_date, duration_minutes FROM workouts WHERE workout_date>=? AND workout_date<?', (start.isoformat(), end.isoformat())).fetchall()
-        goal = db.execute('SELECT target_minutes FROM weekly_goals WHERE week_start=?', (start.isoformat(),)).fetchone()
-        total = sum(row['duration_minutes'] for row in rows)
-        target = goal['target_minutes'] if goal else None
-        days = [{'date': (start + timedelta(days=i)).isoformat(), 'minutes': 0} for i in range(7)]
-        for row in rows:
-            days[(date.fromisoformat(row['workout_date']) - start).days]['minutes'] += row['duration_minutes']
-        return jsonify(week_start=start.isoformat(), minutes=total, count=len(rows), target_minutes=target,
-                       progress_percent=round(total / target * 100, 1) if target else None,
-                       active_days=sum(day['minutes'] > 0 for day in days), days=days)
-
-    @app.put('/api/goals/<week>')
-    def save_goal(week):
-        start = monday(calendar_date(week, 'week')).isoformat()
-        payload = body(('target_minutes',))
-        target = integer(payload.get('target_minutes'), 'target_minutes', 10080)
-        db = connection()
-        exists = db.execute('SELECT 1 FROM weekly_goals WHERE week_start=?', (start,)).fetchone()
-        with db:
-            db.execute('INSERT INTO weekly_goals VALUES (?,?,?) ON CONFLICT(week_start) DO UPDATE SET target_minutes=excluded.target_minutes,updated_at=excluded.updated_at', (start, target, timestamp()))
-        return jsonify(week_start=start, target_minutes=target), 200 if exists else 201
+            db.execute('BEGIN IMMEDIATE')
+            exists = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='legacy_weekly_goals'").fetchone()
+            if exists and db.execute('SELECT 1 FROM weekly_goals w JOIN legacy_weekly_goals l ON w.week_start=l.week_start WHERE w.user_id=?', (owner['id'],)).fetchone():
+                raise click.ClickException('A personal goal conflicts with a legacy week. Resolve the conflict before importing; no records were changed.')
+            db.execute('UPDATE workouts SET user_id=? WHERE user_id IS NULL', (owner['id'],))
+            if exists:
+                db.execute('''INSERT INTO weekly_goals SELECT ?,week_start,target_minutes,updated_at FROM legacy_weekly_goals''', (owner['id'],))
+                db.execute('DELETE FROM legacy_weekly_goals')
+        click.echo('Legacy records assigned to the confirmed verified owner. Backup retained.')
 
     return app
