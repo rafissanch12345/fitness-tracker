@@ -20,3 +20,5 @@ __pycache__/
 instance/
 .session-key
 *.sqlite3-*
+*.bak
+mail-preview/

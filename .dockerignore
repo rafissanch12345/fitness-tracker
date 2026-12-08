@@ -9,3 +9,5 @@ instance
 docs
 tests
 work
+*.bak
+mail-preview

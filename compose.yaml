@@ -3,6 +3,17 @@ services:
     build: .
     ports:
       - "127.0.0.1:8080:8080"
+    environment:
+      FITNESS_MAIL_MODE: ${FITNESS_MAIL_MODE:-preview}
+      FITNESS_SCHOOL_DOMAINS: ${FITNESS_SCHOOL_DOMAINS:-calstatela.edu}
+      FITNESS_TRUSTED_HOSTS: ${FITNESS_TRUSTED_HOSTS:-localhost,127.0.0.1,[::1]}
+      FITNESS_SECRET_KEY: ${FITNESS_SECRET_KEY:-}
+      FITNESS_COOKIE_SECURE: ${FITNESS_COOKIE_SECURE:-0}
+      FITNESS_MAIL_FROM: ${FITNESS_MAIL_FROM:-Fitness Tracker <no-reply@fitness-tracker.local>}
+      FITNESS_SMTP_HOST: ${FITNESS_SMTP_HOST:-}
+      FITNESS_SMTP_PORT: ${FITNESS_SMTP_PORT:-587}
+      FITNESS_SMTP_USERNAME: ${FITNESS_SMTP_USERNAME:-}
+      FITNESS_SMTP_PASSWORD: ${FITNESS_SMTP_PASSWORD:-}
     volumes:
       - fitness-data:/data
     restart: unless-stopped
