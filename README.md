@@ -4,6 +4,7 @@ A student workout partner app with private fitness tracking, opt-in discovery, i
 
 - **Repository:** https://github.com/rafissanch12345/fitness-tracker
 - **Jira:** https://cs3338-group2.atlassian.net/browse/FIT
+- **TestRail:** https://fitness.testrail.io
 - **Version:** 2.0 implementation for team review; milestone acceptance and four real TestRail exports remain pending.
 - **Email mode:** private local demo inbox. No real email is sent. Demo verification does not prove real mailbox ownership or current enrollment.
 
