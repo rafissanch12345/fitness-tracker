@@ -1,15 +1,25 @@
-# TestRail evidence — still required
+# TestRail reports and current status
 
-No TestRail site URL has been identified. No TestRail run has been executed here and there are no genuine TestRail exports in `reports/`.
+Four genuine TestRail-generated report PDFs are in [reports/](reports/). The original three group exports are unchanged. The fourth is a current-build follow-up from the workspace accessible to Rafael; it is not a retroactive snapshot run.
 
-`test-cases.csv` contains 29 prepared cases. Review and import them into the actual TestRail project using the CSV import screen, mapping Title, Steps, and Expected Result to the appropriate fields. Reference, Requirements, and Planned run can be mapped to custom fields or kept in case descriptions. No test status or run result is fabricated in the import file.
+| Report | Source | Recorded results |
+| --- | --- | --- |
+| [Snapshot 2 Summary](reports/Snapshot%202%20Summary%20-%20TestRail.pdf) | [fitness report 9](https://fitness.testrail.io/index.php?/reports/view/9), KyuHo Lee, Dec. 11, 2026 | 14 cases: 13 passed, 1 blocked (C50 login/logout/session). |
+| [Snapshot 3 Summary](reports/Snapshot%203%20Summary%20-%20TestRail.pdf) | [fitness report 11](https://fitness.testrail.io/index.php?/reports/view/11), KyuHo Lee, Dec. 11, 2026 | 11 cases: 11 passed. |
+| [Snapshot 4 Summary](reports/Snapshot%204%20Summary%20-%20TestRail.pdf) | [fitness report 12](https://fitness.testrail.io/index.php?/reports/view/12), KyuHo Lee, Dec. 11, 2026 | 4 cases: 3 passed, 1 failed (C73 responsive keyboard review). |
+| [Snapshot 4 Follow-up Regression](reports/Snapshot%204%20Follow-up%20Regression%20-%20TestRail.pdf) | [rafaelsa report 4](https://rafaelsa.testrail.io/index.php?/reports/view/4), [run R13](https://rafaelsa.testrail.io/index.php?/runs/view/13), Dec. 13, 2026 Pacific | 3 follow-up cases: 2 passed, 1 blocked. The automated-suite case contains 23 passing integration checks; it is one TestRail case, not 23 separately imported results. |
 
-Provisional report allocation, subject to instructor clarification:
-1. Snapshot 2 core run.
-2. Snapshot 3 feature run.
-3. Snapshot 4 acceptance run.
-4. Snapshot 4 regression run.
+## Workspace and date boundaries
 
-Execute cases against identified actual builds, record pass/fail/blocked results, link defects, and export four separate reports into `reports/`. Include run ID/URL, actual execution date, build commit/tag, environment, counts and results. Use only synthetic accounts/profile/workout data and never upload codes, email messages, hashes, cookies, or database files. Do not backdate runs or mark planned work as passed.
+The group workspace is https://fitness.testrail.io. It was not accessible with Rafael's current login during this follow-up. The new follow-up lives in https://rafaelsa.testrail.io, project 2, suite 6. Original cases/results in the group workspace were not modified. TestRail records the new report at December 14, 2026 04:32 UTC, equivalent to December 13, 2026 20:32 Pacific. The PDF is downloaded directly from TestRail and has not been edited or regenerated locally.
 
-`verification.md` records automated/browser/Docker checks performed here. This is separate evidence, not a TestRail report and not a replacement for the four exports.
+## What remains
+
+- Review the original C73 failure comments and perform complete measured mobile/keyboard acceptance testing. A desktop routine-dialog check alone is not a full pass. The new REG-03 result is Blocked; the earlier group C73 remains Failed.
+- The login/session follow-up passed current browser checks and automated expiry/revocation checks, but the historical group C50 result remains Blocked until reviewed by that workspace's authorized tester.
+- Ask the instructor whether the current-build regression summary is the intended fourth report; the assignment names only three testing snapshots. Four report files do not imply all acceptance criteria passed.
+- Complete independent team review and reconcile results in the group workspace when access is available. No previous snapshot dates or outcomes were fabricated.
+
+[test-cases.csv](test-cases.csv) retains the 29 original prepared cases matching the group reports' subject areas. The three follow-up cases are documented in [follow-up-cases.csv](follow-up-cases.csv); neither CSV is a run report. [verification.md](verification.md) separates current executed checks from historical local verification.
+
+Use synthetic data. Never upload credentials, verification mail, session cookies, or databases to TestRail or GitHub. Real SMTP delivery remains unconfigured and untested.
