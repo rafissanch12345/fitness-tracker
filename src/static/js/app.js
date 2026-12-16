@@ -1,5 +1,5 @@
 // The application shell coordinates independently scoped feature modules.
-import { $, $$, addDays, api, notify, showError, today, weekStart, weekText } from './core.js';
+import { $, $$, addDays, api, captureFocus, restoreFocus, notify, showError, today, weekStart, weekText } from './core.js';
 import { setupAuth } from './auth.js';
 import { setupProfiles } from './profiles.js';
 import { setupPartners } from './partners.js';
@@ -31,7 +31,7 @@ function clearPrivateContent(){
 }
 ctx.refresh=async()=>{
   if(!ctx.session.user?.verified)return;
-  const sequence=++refreshSequence,epoch=ctx.epoch;
+  const sequence=++refreshSequence,epoch=ctx.epoch,focus=captureFocus();
   const [profile,partners,requests,routines,workouts,summary,shared]=await Promise.all([
     api('/profile'),api('/partners'),api('/partner-requests'),api('/routines'),api('/workouts'),api('/summary?week='+ctx.week),api('/shared-goals')
   ]);
@@ -39,6 +39,7 @@ ctx.refresh=async()=>{
   ctx.store={profile:profile.profile,partners:partners.partners,requests:requests.requests,routines:routines.routines,workouts:workouts.workouts,summary,shared:shared.goals};
   renderDashboard(summary);profileFeature.renderOwn();partnerFeature.render();goalFeature.render();await workoutFeature.render();
   if(ctx.view==='discover')await profileFeature.search();
+  if(!document.activeElement?.getClientRects().length||document.activeElement===document.body)restoreFocus(focus);
 };
 function setWeek(value){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(value)||value<'1900-01-01'||value>'9998-12-31')return;
@@ -54,7 +55,11 @@ const authFeature=setupAuth(async(session,newAccount=false)=>{
   }
 });
 $('#previous-week').addEventListener('click',()=>setWeek(addDays(ctx.week,-7)));$('#next-week').addEventListener('click',()=>setWeek(addDays(ctx.week,7)));$('#this-week').addEventListener('click',()=>setWeek(today()));$('#week-date').addEventListener('change',event=>setWeek(event.target.value));
-window.addEventListener('hashchange',switchView);
+// The skip link must focus the current screen without changing the route.
+$('.skip').addEventListener('click',event=>{
+  event.preventDefault();$(ctx.session.user?.verified?'#main':'#auth-main').focus();
+});
+window.addEventListener('hashchange',()=>{switchView();if(ctx.session.user?.verified)$('#main').focus();});
 let restoring=false;
 document.addEventListener('session-expired',()=>{if(restoring)return;restoring=true;bootstrap().finally(()=>restoring=false);});
 async function bootstrap(){

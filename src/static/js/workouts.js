@@ -41,8 +41,8 @@ export function setupWorkouts(ctx) {
       const row=el('div','workout-row');row.append(el('span','workout-icon','↗'));
       const main=el('div','workout-main');main.append(el('strong','',record.activity),el('p','workout-meta',dateText(record.workout_date)+(record.routine_name?' · '+record.routine_name:'')));
       if(editable&&record.notes)main.append(el('p','workout-notes',record.notes));row.append(main,el('span','workout-time',`${record.duration_minutes} min`));
-      if(editable){const actions=el('div','row-actions');const edit=button('Edit',()=>openWorkout(record),'text-button');edit.setAttribute('aria-label',`Edit workout ${record.activity} on ${dateText(record.workout_date)}`);
-        const remove=button('Delete',()=>confirmAction('Delete this workout?',`${record.activity} · ${dateText(record.workout_date)} · ${record.duration_minutes} min. Your personal and active shared-goal totals will update.`,'Delete workout',async()=>{await api(`/workouts/${record.id}`,'DELETE',{});notify('Workout deleted. Your totals are up to date.');await ctx.refresh();}),'text-button delete');remove.setAttribute('aria-label',`Delete workout ${record.activity} on ${dateText(record.workout_date)}`);actions.append(edit,remove);row.append(actions);}
+      if(editable){const actions=el('div','row-actions');const edit=button('Edit',()=>openWorkout(record),'text-button');edit.dataset.focusKey=`workout-${record.id}-edit`;edit.setAttribute('aria-label',`Edit workout ${record.activity} on ${dateText(record.workout_date)}`);
+        const remove=button('Delete',()=>confirmAction('Delete this workout?',`${record.activity} · ${dateText(record.workout_date)} · ${record.duration_minutes} min. Your personal and active shared-goal totals will update.`,'Delete workout',async()=>{await api(`/workouts/${record.id}`,'DELETE',{});notify('Workout deleted. Your totals are up to date.');await ctx.refresh();}),'text-button delete');remove.dataset.focusKey=`workout-${record.id}-delete`;remove.setAttribute('aria-label',`Delete workout ${record.activity} on ${dateText(record.workout_date)}`);actions.append(edit,remove);row.append(actions);}
       host.append(row);
     });
   }
@@ -62,7 +62,7 @@ export function setupWorkouts(ctx) {
     ctx.store.routines.forEach(routine=>{
       const card=el('article','card routine-card');card.append(el('p','eyebrow',routine.activity),el('h3','',routine.name),el('p','routine-duration',`${routine.duration_minutes} planned minutes`));
       if(routine.instructions)card.append(el('p','routine-instructions',routine.instructions));
-      const actions=el('div','inline-actions');actions.append(button('Log this routine',()=>openWorkout(null,routine),'primary'),button('Edit',()=>openRoutine(routine),'text-button'),button('Delete',()=>confirmAction('Delete this routine?',`${routine.name} will be removed. Past workout logs keep their saved routine name and minutes.`,'Delete routine',async()=>{await api(`/routines/${routine.id}`,'DELETE',{});notify('Routine deleted. Past workout logs are preserved.');await ctx.refresh();}),'text-button delete'));card.append(actions);host.append(card);
+      const actions=el('div','inline-actions');actions.append(button('Log this routine',()=>openWorkout(null,routine),'primary',`routine-${routine.id}-log`),button('Edit',()=>openRoutine(routine),'text-button',`routine-${routine.id}-edit`),button('Delete',()=>confirmAction('Delete this routine?',`${routine.name} will be removed. Past workout logs keep their saved routine name and minutes.`,'Delete routine',async()=>{await api(`/routines/${routine.id}`,'DELETE',{});notify('Routine deleted. Past workout logs are preserved.');await ctx.refresh();}),'text-button delete',`routine-${routine.id}-delete`));card.append(actions);host.append(card);
     });
     await loadHistory();
   }

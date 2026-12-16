@@ -15,7 +15,7 @@ export function setupPartners(ctx) {
     const actions=el('div','inline-actions');
     if(request.status==='pending'&&request.direction==='incoming'){
       actions.append(button('Accept',()=>respond(request.id,'accept'),'primary'),button('Decline',()=>respond(request.id,'decline'),'secondary'));
-    }else if(request.status==='pending')actions.append(el('span','status-pill','Pending'),button('Cancel',()=>confirmAction('Cancel this invitation?',`Your invitation to ${request.student.display_name} will be canceled.`,'Cancel invitation',async()=>{await api(`/partner-requests/${request.id}`,'DELETE',{});await ctx.refresh();}),'text-button'));
+    }else if(request.status==='pending')actions.append(el('span','status-pill','Pending'),button('Cancel',()=>confirmAction('Cancel this invitation?',`Your invitation to ${request.student.display_name} will be canceled.`,'Cancel invitation',async()=>{await api(`/partner-requests/${request.id}`,'DELETE',{});await ctx.refresh();}),'text-button',`request-${request.id}-cancel`));
     else actions.append(el('span','status-pill',request.status[0].toUpperCase()+request.status.slice(1)));
     main.append(actions);card.append(main);return card;
   }
@@ -32,8 +32,8 @@ export function setupPartners(ctx) {
     ctx.store.partners.forEach(partner=>{
       const row=el('div','workout-row');row.append(el('span','student-avatar small',initials(partner.display_name)));
       const main=el('div','workout-main');main.append(el('strong','',partner.display_name),el('p','workout-meta',partner.program||'Workout partner'));row.append(main);
-      row.append(button('Set a shared goal',()=>ctx.openSharedGoal(partner.id),'secondary'));
-      row.append(button('End partnership',()=>confirmAction('End this partnership?',`Your connection with ${partner.display_name} will end. Pending and active shared goals will be archived, stopping progress sharing.`,'End partnership',async()=>{await api(`/partners/${partner.id}`,'DELETE',{});notify('Partnership ended. Shared-goal progress is no longer shared.');await ctx.refresh();}),'text-button'));host.append(row);
+      row.append(button('Set a shared goal',()=>ctx.openSharedGoal(partner.id),'secondary',`partner-${partner.id}-goal`));
+      row.append(button('End partnership',()=>confirmAction('End this partnership?',`Your connection with ${partner.display_name} will end. Pending and active shared goals will be archived, stopping progress sharing.`,'End partnership',async()=>{await api(`/partners/${partner.id}`,'DELETE',{});notify('Partnership ended. Shared-goal progress is no longer shared.');await ctx.refresh();}),'text-button',`partner-${partner.id}-end`));host.append(row);
     });
     $('#community-heading').textContent=ctx.store.partners.length?`${ctx.store.partners.length} partner${ctx.store.partners.length===1?'':'s'} in your corner.`:'Find your workout people.';
     $('#community-detail').textContent=ctx.store.partners.length?'Create a shared goal or find another student who fits your rhythm.':'Complete your profile, choose your availability, and discover students with similar interests.';

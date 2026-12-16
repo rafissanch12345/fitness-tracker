@@ -1,6 +1,7 @@
 import { $, api, bindForm, clearErrors, closeModal, report, showError, values } from './core.js';
 
 export function setupAuth(onSession) {
+  let previousState=null;
   function choose(register) {
     $('#login-form').hidden=register;$('#register-form').hidden=!register;
     $('#login-tab').setAttribute('aria-pressed',String(!register));$('#register-tab').setAttribute('aria-pressed',String(register));
@@ -30,6 +31,9 @@ export function setupAuth(onSession) {
       const message=session.delivery==='unavailable'?'Delivery is unavailable. Try Resend code in a moment.':session.mail_mode==='preview'?'Local demo: no email was sent. Read the code from the private local demo inbox.':'Check your school inbox. If you need another code, choose Resend code.';
       showError($('#delivery-note'),message);
     }
+    const state=verified?'verified':session.user?'pending':'anonymous';
+    if(previousState!==null&&previousState!==state)$(verified?'#main':session.user?'#verification-code':$('#login-form').hidden?'#register-name':'#login-email').focus();
+    previousState=state;
     if(!session.user){$('#login-form').reset();$('#register-form').reset();clearErrors($('#login-form'));clearErrors($('#register-form'));}
   }};
 }

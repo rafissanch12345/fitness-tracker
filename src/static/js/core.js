@@ -48,21 +48,45 @@ export function bindForm(id,callback) {
   const form=$('#'+id);
   form.addEventListener('submit',async event=>{
     event.preventDefault();const button=$('[type="submit"]',form);if(button.disabled)return;
+    const focus=captureFocus();
     clearErrors(form);button.disabled=true;form.setAttribute('aria-busy','true');
     try { await callback(form); }
     catch(error){report(form,error);}
-    finally {button.disabled=false;form.removeAttribute('aria-busy');}
+    finally {button.disabled=false;form.removeAttribute('aria-busy');if(document.activeElement===document.body&&form.getClientRects().length)restoreFocus(focus);}
   });
 }
 export function values(form) { return Object.fromEntries(new FormData(form)); }
+// Keep a stable return target when a successful action redraws its card.
+export function captureFocus(node=document.activeElement) {
+  const dialog=node?.closest?.('dialog');
+  if(dialog?._returnFocus)return dialog._returnFocus;
+  return {node,id:node?.id,key:node?.dataset?.focusKey};
+}
+export function restoreFocus(target) {
+  const candidates=[target?.node,target?.id&&document.getElementById(target.id),
+    target?.key&&$$('[data-focus-key]').find(node=>node.dataset.focusKey===target.key),$('#main')];
+  const node=candidates.find(node=>node?.isConnected&&node.getClientRects().length&&!node.closest('[hidden]')&&!node.disabled);
+  node?.focus();
+}
 export function showModal(id) {
-  const dialog=$('#'+id);dialog._trigger=document.activeElement;dialog.showModal();
+  const dialog=$('#'+id);dialog._returnFocus=captureFocus();dialog.showModal();
   const form=$('form',dialog);if(form)clearErrors(form);
 }
 export function closeModal(id) { $('#'+id).close(); }
 $$('[data-close]').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
+// Native modal inertness blocks background controls; explicitly wrap Tab at
+// both ends so browser chrome cannot steal focus during form traversal.
+$$('dialog').forEach(dialog=>dialog.addEventListener('keydown',event=>{
+  if(event.key!=='Tab')return;
+  const controls=$$('button,input,select,textarea,a[href],summary,[tabindex]',dialog)
+    .filter(node=>!node.disabled&&node.tabIndex>=0&&node.getClientRects().length);
+  const first=controls[0],last=controls.at(-1);
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}
+}));
 $$('dialog').forEach(dialog=>dialog.addEventListener('close',()=>{
-  if(dialog._trigger?.isConnected)dialog._trigger.focus();else $('#add-workout')?.focus();
+  restoreFocus(dialog._returnFocus);
+  delete dialog._returnFocus;
 }));
 let confirmation=null;
 export function confirmAction(title,description,label,callback) {
@@ -86,6 +110,6 @@ export function weekStart(text){return addDays(text,-((parseDate(text).getDay()+
 export function dateText(text,options={month:'short',day:'numeric',year:'numeric'}){return parseDate(text).toLocaleDateString('en-US',options);}
 export function weekText(start){return `${dateText(start,{month:'short',day:'numeric'})} – ${dateText(addDays(start,6))}`;}
 export function empty(host,title,description){host.replaceChildren();const node=el('div','empty-state');node.append(el('span','','↗'),el('h3','',title),el('p','',description));host.append(node);}
-export function button(text,callback,className='secondary'){const node=el('button',className,text);node.type='button';node.addEventListener('click',async()=>{if(node.disabled)return;node.disabled=true;try{await callback();}catch(error){showError($('#page-error'),error.message);}finally{node.disabled=false;}});return node;}
+export function button(text,callback,className='secondary',focusKey=''){const node=el('button',className,text);if(focusKey)node.dataset.focusKey=focusKey;node.type='button';node.addEventListener('click',async()=>{if(node.disabled)return;node.disabled=true;try{await callback();}catch(error){showError($('#page-error'),error.message);}finally{node.disabled=false;}});return node;}
 export function initials(name){return name.trim().split(/\s+/).slice(0,2).map(part=>part[0]).join('').toUpperCase();}
 export function option(select,value,text){const node=el('option','',text);node.value=value;select.append(node);}

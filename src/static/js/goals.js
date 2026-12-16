@@ -29,9 +29,9 @@ export function setupGoals(ctx) {
       const actions=el('div','inline-actions');
       if(goal.status==='pending'&&!goal.created_by_me){
         card.append(el('p','privacy-copy','Accepting shares each person’s total logged workout minutes for this week. Individual workout details stay private.'));
-        actions.append(button('Accept & share totals',()=>confirmAction('Accept and share weekly totals?',`You and ${goal.partner.display_name} will see each other’s total logged minutes for ${weekText(goal.week_start)}. Either of you can archive the goal to stop sharing.`,'Accept & share',()=>respond(goal.id,'accept')),'primary'),button('Decline',()=>respond(goal.id,'decline'),'text-button'));
+        actions.append(button('Accept & share totals',()=>confirmAction('Accept and share weekly totals?',`You and ${goal.partner.display_name} will see each other’s total logged minutes for ${weekText(goal.week_start)}. Either of you can archive the goal to stop sharing.`,'Accept & share',()=>respond(goal.id,'accept')),'primary',`goal-${goal.id}-accept`),button('Decline',()=>respond(goal.id,'decline'),'text-button'));
       }else if(goal.status==='pending')actions.append(el('span','muted','Waiting for your partner’s acceptance.'));
-      if(['pending','active'].includes(goal.status))actions.append(button(goal.status==='pending'&&goal.created_by_me?'Cancel proposal':'Archive',()=>confirmAction('Archive this shared goal?','This stops sharing weekly progress for both members. Your private workouts remain unchanged.','Archive goal',()=>respond(goal.id,'archive')),'text-button'));
+      if(['pending','active'].includes(goal.status))actions.append(button(goal.status==='pending'&&goal.created_by_me?'Cancel proposal':'Archive',()=>confirmAction('Archive this shared goal?','This stops sharing weekly progress for both members. Your private workouts remain unchanged.','Archive goal',()=>respond(goal.id,'archive')),'text-button',`goal-${goal.id}-archive`));
       card.append(actions);host.append(card);
     });
   }
