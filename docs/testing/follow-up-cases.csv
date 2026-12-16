@@ -2,3 +2,4 @@ Case,Test,Title,Result,Evidence
 C46,T105,Automated student collaboration regression,Passed,23 isolated integration checks passed in 3.338s; Python 3.13.3; build 72fb246/app 56515f3.
 C47,T106,Login/logout/session-expiry follow-up to group C50,Passed,Browser wrong/correct login and sign-out; automated expired/revoked synthetic session checks. Original group result unchanged.
 C48,T107,Responsive keyboard follow-up to group C73,Blocked,Desktop routine dialog Tab/Escape/focus passed; complete measured mobile/keyboard check and original group failure comments unavailable.
+C49 / UI-01,T109,Current-build mobile and keyboard acceptance,Passed,December 15 Pacific; application d3de608; R14; report 6; independently scoped current-build acceptance; historical C48/C73 unchanged.

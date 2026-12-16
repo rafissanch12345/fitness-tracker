@@ -1,5 +1,7 @@
 # TestRail reports and current status
 
+**December 15 update:** [current-build mobile/keyboard acceptance passed](mobile-keyboard-2026-12-15.md) on application `d3de608`, recorded as [C49/T109 in R14](https://rafaelsa.testrail.io/index.php?/tests/view/109) and [supplemental report 6](https://rafaelsa.testrail.io/index.php?/reports/view/6). The four earlier PDFs below remain historical exports.
+
 Four genuine TestRail-generated report PDFs are in [reports/](reports/). The original three group exports are unchanged. The fourth is a current-build follow-up from the workspace accessible to Rafael; it is not a retroactive snapshot run.
 
 | Report | Source | Recorded results |
@@ -15,7 +17,7 @@ The group workspace is https://fitness.testrail.io. It was not accessible with R
 
 ## What remains
 
-- Review the original C73 failure comments and perform complete measured mobile/keyboard acceptance testing. A desktop routine-dialog check alone is not a full pass. The new REG-03 result is Blocked; the earlier group C73 remains Failed.
+- Reconcile the original C73 failure comments in the group workspace. Current-build measured mobile/keyboard checks passed under separate C49/T109; C48 explicitly requires the original comments, so historical REG-03 remains Blocked and group C73 remains Failed until reviewed there.
 - The login/session follow-up passed current browser checks and automated expiry/revocation checks, but the historical group C50 result remains Blocked until reviewed by that workspace's authorized tester.
 - Ask the instructor whether the current-build regression summary is the intended fourth report; the assignment names only three testing snapshots. Four report files do not imply all acceptance criteria passed.
 - Complete independent team review and reconcile results in the group workspace when access is available. No previous snapshot dates or outcomes were fabricated.

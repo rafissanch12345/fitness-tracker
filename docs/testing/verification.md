@@ -1,4 +1,10 @@
-# Current testing update — December 13, 2026 Pacific
+# Current testing update — December 15, 2026 Pacific
+
+Mobile and keyboard acceptance passed after fixes on application `d3de608`. See [the executed checklist, fixes, dimensions, screenshots and limitations](mobile-keyboard-2026-12-15.md), [Passed T109](https://rafaelsa.testrail.io/index.php?/tests/view/109) and [report 6](https://rafaelsa.testrail.io/index.php?/reports/view/6). Fresh backend regression: **23 tests passed in 3.304 seconds**. Original C73 and C48/T107 retain their historical statuses pending original-comment reconciliation. This is an independent current-build check, not group milestone sign-off.
+
+---
+
+# Historical testing update — December 13, 2026 Pacific
 
 Tested build: **72fb246**; application code unchanged from **56515f3**. The current public build was refreshed before the follow-up. Command `python -m unittest discover -s tests -v` passed **23 tests in 3.338 seconds** under Python 3.13.3 using isolated temporary databases and synthetic students.
 
