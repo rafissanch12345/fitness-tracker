@@ -20,7 +20,7 @@
 {\LARGE Snapshot Objectives\par}\vspace{0.5in}
 {\Large Group 2\par}\vspace{0.25in}
 Rafael Sanchez\\Juan Contreras\\Kyle M Hulog\\KyuHo Lee\\Luc Sanders
-\vspace{0.5in}\par Version 2.2 --- Final Review\\December 14, 2026
+\vspace{0.5in}\par Version 2.3 --- Mobile and keyboard review\\December 15, 2026
 
 \vfill\begin{minipage}{0.9\textwidth}
 Review build. Local demo inbox is enabled; real email delivery is not connected. Four TestRail reports are available. Remaining limitations and future improvements are documented.
@@ -39,6 +39,7 @@ Review build. Local demo inbox is enabled; real email delivery is not connected.
 2.0 & Replaces the single-user scope with school accounts, profiles, discovery, partner invitations, private routines, and shared goals. & Dec. 7, 2026\\
 2.1 & Updated testing evidence and four TestRail reports. & Dec. 13, 2026\\
 2.2 & Added snapshot reflections, testing results, and future work. & Dec. 14, 2026\\
+2.3 & Mobile/keyboard fixes and independent C49/T109 acceptance; historical failure reconciliation remains open. & Dec. 15, 2026\\
 \bottomrule
 \end{tabularx}
 
@@ -85,5 +86,12 @@ TestRail: \url{https://fitness.testrail.io}.
 Follow-up TestRail Report: \url{https://rafaelsa.testrail.io/index.php?/reports/view/4}.
 
 The public repository contains source code, project documentation, and testing reports. The application can be run locally using Python or Docker. Jira and TestRail require workspace access.
+
+\section{Mobile and Keyboard Retest --- December 15, 2026}
+Application build \texttt{d3de608} corrects skip-link routing, account/page focus, availability-slot focus, narrow native date/time layout, dialog Tab boundaries, and focus recovery after asynchronous redraws. Stable action keys identify replacement card buttons; if an action disappears, focus returns to the visible main region. Native dialog Escape and background inertness are retained.
+
+Independent current-build acceptance case C49/UI-01 passed in run R14 (T109, supplemental TestRail report 6). Chrome measured 320, 390 and 1280 pixel document widths without page overflow on all six signed-in pages and login/registration. All six dialog types passed traversal, Tab/Shift+Tab, Cancel and Escape checks at desktop and 390 pixels. Validation labels/errors, native controls, account transitions, redraw recovery and textual progress were reviewed. The fresh local backend suite passed 23 tests in 3.304 seconds; no fresh Docker run is claimed.
+
+Original group C73 remains Failed and historical C48/T107 remains Blocked because its explicit original-comment reconciliation condition requires access to the group workspace. Those records and the four earlier report PDFs are preserved. The new result covers the independently stated current-build checks; it does not certify physical devices, screen readers, other browsers, historical defect closure, or independent team acceptance. See \url{https://rafaelsa.testrail.io/index.php?/reports/view/6} and docs/testing/mobile-keyboard-2026-12-15.md for measurements, screenshots and limits. Instructor confirmation of the fourth-report allocation remains pending.
 
 \end{document}

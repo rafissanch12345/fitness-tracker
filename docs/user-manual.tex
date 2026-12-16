@@ -18,8 +18,8 @@
 {\LARGE README and User Manual\par}\vspace{0.5in}
 {\Large Group 2\par}\vspace{0.25in}
 Rafael Sanchez\\Juan Contreras\\Kyle M Hulog\\KyuHo Lee\\Luc Sanders
-\vspace{0.5in}\par Version 2.1 --- Testing evidence review\\December 13, 2026
-\vfill\begin{minipage}{0.9\textwidth}Review build. Local demo inbox is enabled; real email delivery is not connected. Four genuine TestRail PDFs are available. Full responsive/keyboard acceptance, group review, and the instructor's fourth-report allocation remain pending. This revision does not certify completion of earlier snapshots.\end{minipage}
+\vspace{0.5in}\par Version 2.3 --- Mobile and keyboard review\\December 15, 2026
+\vfill\begin{minipage}{0.9\textwidth}Review build. Local demo inbox is enabled; real email delivery is not connected. Four genuine TestRail PDFs are available. Current-build mobile/keyboard checks passed; historical group failure reconciliation, independent group review, and the instructor's fourth-report allocation remain pending. This revision does not certify completion of earlier snapshots.\end{minipage}
 \end{titlepage}
 \hypersetup{pageanchor=true}
 \tableofcontents\newpage
@@ -28,7 +28,8 @@ Rafael Sanchez\\Juan Contreras\\Kyle M Hulog\\KyuHo Lee\\Luc Sanders
 1.0 & Original Snapshot 1 planning baseline; retained in Git history. & Dec. 4, 2026\\
 1.1 & Local single-user implementation and review documentation. & Dec. 6, 2026\\
 2.0 & Replaces the single-user scope with school accounts, profiles, discovery, partner invitations, private routines, and shared goals. & Dec. 7, 2026\\
-2.1 & Records three original group TestRail exports and a dated follow-up (two passed, one blocked); preserves unresolved acceptance limits. & Dec. 13, 2026\\\bottomrule\end{tabularx}
+2.1 & Records three original group TestRail exports and a dated follow-up (two passed, one blocked); preserves unresolved acceptance limits. & Dec. 13, 2026\\2.3 & Mobile/keyboard fixes and independent C49/T109 acceptance; historical failure reconciliation remains open. & Dec. 15, 2026\\
+\bottomrule\end{tabularx}
 
 \section{Formal Objectives and Need}
 Fitness Tracker helps students build consistent habits and find workout partners with compatible interests/availability. Objective 1: protect private account workouts. Objective 2: support school-domain registration and code verification. Objective 3: let students choose what profile information appears in discovery. Objective 4: require recipient approval for partnerships and separate consent for shared totals. Objective 5: preserve data and provide reproducible local setup and verifiable testing.
@@ -117,5 +118,12 @@ See docs/testing/verification.md for executed checks and docs/testing/test-cases
 
 \section{Testing Evidence Update}
 As of December 13, 2026 Pacific, four genuine TestRail report PDFs are stored in docs/testing/reports. Three were exported by the group from fitness.testrail.io on December 11; the fourth is a current-build follow-up from the accessible rafaelsa.testrail.io workspace (run R13, report 4), with two passed cases and one blocked full responsive/keyboard acceptance case. Its automated-suite case contains 23 passing subchecks. Original group C50 remains Blocked and C73 remains Failed in the historical exports; no earlier outcomes were overwritten. Server timestamps for the new report show December 14 UTC. This evidence update does not certify all acceptance requirements or historical snapshot completion. The instructor must confirm the fourth-report allocation; see docs/testing/README.md for source links and remaining work.
+
+\section{Mobile and Keyboard Retest --- December 15, 2026}
+Application build \texttt{d3de608} corrects skip-link routing, account/page focus, availability-slot focus, narrow native date/time layout, dialog Tab boundaries, and focus recovery after asynchronous redraws. Stable action keys identify replacement card buttons; if an action disappears, focus returns to the visible main region. Native dialog Escape and background inertness are retained.
+
+Independent current-build acceptance case C49/UI-01 passed in run R14 (T109, supplemental TestRail report 6). Chrome measured 320, 390 and 1280 pixel document widths without page overflow on all six signed-in pages and login/registration. All six dialog types passed traversal, Tab/Shift+Tab, Cancel and Escape checks at desktop and 390 pixels. Validation labels/errors, native controls, account transitions, redraw recovery and textual progress were reviewed. The fresh local backend suite passed 23 tests in 3.304 seconds; no fresh Docker run is claimed.
+
+Original group C73 remains Failed and historical C48/T107 remains Blocked because its explicit original-comment reconciliation condition requires access to the group workspace. Those records and the four earlier report PDFs are preserved. The new result covers the independently stated current-build checks; it does not certify physical devices, screen readers, other browsers, historical defect closure, or independent team acceptance. See \url{https://rafaelsa.testrail.io/index.php?/reports/view/6} and docs/testing/mobile-keyboard-2026-12-15.md for measurements, screenshots and limits. Instructor confirmation of the fourth-report allocation remains pending.
 
 \end{document}
