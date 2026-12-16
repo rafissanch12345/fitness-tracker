@@ -1,0 +1,955 @@
+{
+  "application_build": "d3de608",
+  "date_pacific": "2026-12-15",
+  "observations": [
+    {
+      "label": "fixed 390 skip retains profile",
+      "client": 390,
+      "focus": "main",
+      "height": 844,
+      "invalid": [],
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "fixed add slot",
+      "client": 390,
+      "focus": "availability-2-day",
+      "height": 844,
+      "invalid": [],
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "fixed remove slot",
+      "client": 390,
+      "focus": "availability-1-day",
+      "height": 844,
+      "invalid": [],
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "fixed 320 profile",
+      "client": 320,
+      "focus": "availability-1-day",
+      "height": 740,
+      "invalid": [],
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "label": "320 final dashboard",
+      "client": 320,
+      "focus": "main",
+      "height": 740,
+      "invalid": [],
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "label": "320 final discover",
+      "client": 320,
+      "focus": "main",
+      "height": 740,
+      "invalid": [],
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "label": "320 final invitations",
+      "client": 320,
+      "focus": "main",
+      "height": 740,
+      "invalid": [],
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "label": "320 final workouts",
+      "client": 320,
+      "focus": "main",
+      "height": 740,
+      "invalid": [],
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "label": "320 final goals",
+      "client": 320,
+      "focus": "main",
+      "height": 740,
+      "invalid": [],
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "label": "320 final profile",
+      "client": 320,
+      "focus": "main",
+      "height": 740,
+      "invalid": [],
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "label": "390 final dashboard",
+      "client": 390,
+      "focus": "main",
+      "height": 844,
+      "invalid": [],
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "390 final discover",
+      "client": 390,
+      "focus": "main",
+      "height": 844,
+      "invalid": [],
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "390 final invitations",
+      "client": 390,
+      "focus": "main",
+      "height": 844,
+      "invalid": [],
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "390 final workouts",
+      "client": 390,
+      "focus": "main",
+      "height": 844,
+      "invalid": [],
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "390 final goals",
+      "client": 390,
+      "focus": "main",
+      "height": 844,
+      "invalid": [],
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "390 final profile",
+      "client": 390,
+      "focus": "main",
+      "height": 844,
+      "invalid": [],
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "1280 final dashboard",
+      "client": 1280,
+      "focus": "main",
+      "height": 900,
+      "invalid": [],
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "1280 final discover",
+      "client": 1280,
+      "focus": "main",
+      "height": 900,
+      "invalid": [],
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "1280 final invitations",
+      "client": 1280,
+      "focus": "main",
+      "height": 900,
+      "invalid": [],
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "1280 final workouts",
+      "client": 1280,
+      "focus": "main",
+      "height": 900,
+      "invalid": [],
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "1280 final goals",
+      "client": 1280,
+      "focus": "main",
+      "height": 900,
+      "invalid": [],
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "1280 final profile",
+      "client": 1280,
+      "focus": "main",
+      "height": 900,
+      "invalid": [],
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "pending account skip after template reload",
+      "focus": "auth-main",
+      "hash": "#discover",
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "anonymous skip after template reload",
+      "focus": "auth-main",
+      "hash": "#profile",
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "profile save completed focus",
+      "focus": "Save profile",
+      "hash": "#profile",
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "full Tab sequence routine-dialog",
+      "width": 1280,
+      "trace": [
+        {
+          "dialog": "routine-dialog",
+          "first": true,
+          "id": "",
+          "label": "Close routine form"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "routine-name",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "routine-activity",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "routine-duration",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "routine-instructions",
+          "label": "TEXTAREA"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "routine-dialog Escape return final",
+      "focus": "add-routine",
+      "hash": "#workouts",
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "full Tab sequence routine-dialog",
+      "width": 1280,
+      "trace": [
+        {
+          "dialog": "routine-dialog",
+          "first": true,
+          "id": "",
+          "label": "Close routine form"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "routine-name",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "routine-activity",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "routine-duration",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "routine-instructions",
+          "label": "TEXTAREA"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "routine-dialog Escape return final",
+      "focus": "add-routine",
+      "hash": "#workouts",
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "full Tab sequence workout-dialog",
+      "width": 1280,
+      "trace": [
+        {
+          "dialog": "workout-dialog",
+          "first": true,
+          "id": "",
+          "label": "Close workout form"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-routine",
+          "label": "SELECT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-date",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-date",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-date",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-date",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-duration",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-activity",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-notes",
+          "label": "TEXTAREA"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "workout-dialog Escape return final",
+      "focus": "add-workout",
+      "hash": "#workouts",
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "full Tab sequence personal-goal-dialog",
+      "width": 1280,
+      "trace": [
+        {
+          "dialog": "personal-goal-dialog",
+          "first": true,
+          "id": "",
+          "label": "Close personal goal form"
+        },
+        {
+          "dialog": "personal-goal-dialog",
+          "first": false,
+          "id": "personal-goal-target",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "personal-goal-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "personal-goal-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "personal-goal-dialog Escape return final",
+      "focus": "dashboard-goal",
+      "hash": "#dashboard",
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "full Tab sequence invite-dialog",
+      "width": 1280,
+      "trace": [
+        {
+          "dialog": "invite-dialog",
+          "first": true,
+          "id": "",
+          "label": "Close partner invitation"
+        },
+        {
+          "dialog": "invite-dialog",
+          "first": false,
+          "id": "invite-message",
+          "label": "TEXTAREA"
+        },
+        {
+          "dialog": "invite-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "invite-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "invite-dialog Escape return final",
+      "focus": "Invite to partner \u2197",
+      "hash": "#discover",
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "full Tab sequence shared-goal-dialog",
+      "width": 1280,
+      "trace": [
+        {
+          "dialog": "shared-goal-dialog",
+          "first": true,
+          "id": "",
+          "label": "Close shared goal form"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-partner",
+          "label": "SELECT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-name",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-week",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-week",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-week",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-week",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-target",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "shared-goal-dialog Escape return final",
+      "focus": "add-shared-goal",
+      "hash": "#goals",
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "full Tab sequence confirm-dialog",
+      "width": 1280,
+      "trace": [
+        {
+          "dialog": "confirm-dialog",
+          "first": false,
+          "id": "confirm-cancel",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "confirm-dialog",
+          "first": false,
+          "id": "confirm-action",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "confirm-dialog Escape return final",
+      "focus": "Archive",
+      "hash": "#goals",
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "full Tab sequence routine-dialog",
+      "width": 390,
+      "trace": [
+        {
+          "dialog": "routine-dialog",
+          "first": true,
+          "id": "",
+          "label": "Close routine form"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "routine-name",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "routine-activity",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "routine-duration",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "routine-instructions",
+          "label": "TEXTAREA"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "routine-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "routine-dialog Escape return final",
+      "focus": "add-routine",
+      "hash": "#workouts",
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "full Tab sequence workout-dialog",
+      "width": 390,
+      "trace": [
+        {
+          "dialog": "workout-dialog",
+          "first": true,
+          "id": "",
+          "label": "Close workout form"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-routine",
+          "label": "SELECT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-date",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-date",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-date",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-date",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-duration",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-activity",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "workout-notes",
+          "label": "TEXTAREA"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "workout-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "workout-dialog Escape return final",
+      "focus": "add-workout",
+      "hash": "#workouts",
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "full Tab sequence personal-goal-dialog",
+      "width": 390,
+      "trace": [
+        {
+          "dialog": "personal-goal-dialog",
+          "first": true,
+          "id": "",
+          "label": "Close personal goal form"
+        },
+        {
+          "dialog": "personal-goal-dialog",
+          "first": false,
+          "id": "personal-goal-target",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "personal-goal-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "personal-goal-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "personal-goal-dialog Escape return final",
+      "focus": "dashboard-goal",
+      "hash": "#dashboard",
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "full Tab sequence invite-dialog",
+      "width": 390,
+      "trace": [
+        {
+          "dialog": "invite-dialog",
+          "first": true,
+          "id": "",
+          "label": "Close partner invitation"
+        },
+        {
+          "dialog": "invite-dialog",
+          "first": false,
+          "id": "invite-message",
+          "label": "TEXTAREA"
+        },
+        {
+          "dialog": "invite-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "invite-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "invite-dialog Escape return final",
+      "focus": "Invite to partner \u2197",
+      "hash": "#discover",
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "full Tab sequence shared-goal-dialog",
+      "width": 390,
+      "trace": [
+        {
+          "dialog": "shared-goal-dialog",
+          "first": true,
+          "id": "",
+          "label": "Close shared goal form"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-partner",
+          "label": "SELECT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-name",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-week",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-week",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-week",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-week",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "shared-goal-target",
+          "label": "INPUT"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "shared-goal-dialog",
+          "first": false,
+          "id": "",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "shared-goal-dialog Escape return final",
+      "focus": "add-shared-goal",
+      "hash": "#goals",
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "full Tab sequence confirm-dialog",
+      "width": 390,
+      "trace": [
+        {
+          "dialog": "confirm-dialog",
+          "first": false,
+          "id": "confirm-cancel",
+          "label": "BUTTON"
+        },
+        {
+          "dialog": "confirm-dialog",
+          "first": false,
+          "id": "confirm-action",
+          "label": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "confirm-dialog Escape return final",
+      "focus": "Archive",
+      "hash": "#goals",
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "320 shared goal dialog final",
+      "client": 320,
+      "focus": "BUTTON",
+      "height": 740,
+      "invalid": [],
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "label": "320 registration final",
+      "client": 320,
+      "focus": "register-tab",
+      "height": 740,
+      "invalid": [],
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "label": "320 login final",
+      "client": 320,
+      "focus": "login-tab",
+      "height": 740,
+      "invalid": [],
+      "scroll": 320,
+      "width": 320
+    },
+    {
+      "label": "390 registration final",
+      "client": 390,
+      "focus": "register-tab",
+      "height": 844,
+      "invalid": [],
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "390 login final",
+      "client": 390,
+      "focus": "login-tab",
+      "height": 844,
+      "invalid": [],
+      "scroll": 390,
+      "width": 390
+    },
+    {
+      "label": "1280 registration final",
+      "client": 1280,
+      "focus": "register-tab",
+      "height": 900,
+      "invalid": [],
+      "scroll": 1280,
+      "width": 1280
+    },
+    {
+      "label": "1280 login final",
+      "client": 1280,
+      "focus": "login-tab",
+      "height": 900,
+      "invalid": [],
+      "scroll": 1280,
+      "width": 1280
+    }
+  ]
+}
