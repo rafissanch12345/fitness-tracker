@@ -4,7 +4,10 @@ A student workout partner app with private fitness tracking, opt-in discovery, i
 
 - **Repository:** https://github.com/rafissanch12345/fitness-tracker
 - **Jira:** https://cs3338-group2.atlassian.net/browse/FIT
-- **Version:** 2.0 implementation for team review; milestone acceptance and four real TestRail exports remain pending.
+- **TestRail (group):** https://fitness.testrail.io
+- **TestRail (latest UI retest):** https://rafaelsa.testrail.io/index.php?/reports/view/6
+- **TestRail (Dec. 13 follow-up):** https://rafaelsa.testrail.io/index.php?/reports/view/4
+- **Version:** 2.3 mobile/keyboard fixes and acceptance review. Measured Chrome checks passed at 320px, 390px and 1280px; [executed evidence and limits](docs/testing/mobile-keyboard-2026-12-15.md). Historical group failure reconciliation, independent milestone review and instructor confirmation of the fourth report allocation remain pending.
 - **Email mode:** private local demo inbox. No real email is sent. Demo verification does not prove real mailbox ownership or current enrollment.
 
 ## Objectives
@@ -97,7 +100,7 @@ docs/            # six evolving LaTeX documents, Jira plan, test preparation/evi
 python -m unittest discover -s tests -v
 ```
 
-See [executed verification](docs/testing/verification.md) and [prepared TestRail cases](docs/testing/test-cases.csv). These are **not** actual TestRail run exports. Four real reports are still needed; confirm the fourth report's allocation with the instructor since only three testing snapshots are named.
+See [four genuine TestRail report PDFs and their source register](docs/testing/README.md), [executed verification](docs/testing/verification.md), and [29 original prepared cases](docs/testing/test-cases.csv). The three original group exports remain unchanged. The fourth is a current-build follow-up with **2 passed and 1 blocked**; its automated-suite case contains 23 passing subchecks. A later [current-build mobile/keyboard acceptance check passed](docs/testing/mobile-keyboard-2026-12-15.md) after fixes, recorded as C49/T109 in R14 and supplemental report 6. Original C48/C73 comment reconciliation still requires access to the group workspace. Confirm the fourth report allocation with the instructor; the assignment names only three testing snapshots. CSVs and local test output are not exported reports.
 
 | Requirement | Source |
 | --- | --- |

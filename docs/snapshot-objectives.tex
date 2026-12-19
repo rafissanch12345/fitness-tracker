@@ -11,41 +11,87 @@
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.18}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
 \begin{document}
 \hypersetup{pageanchor=false}
+
 \begin{titlepage}\centering\vspace*{1in}
 {\Huge\bfseries Fitness Tracker\par}\vspace{0.4in}
 {\LARGE Snapshot Objectives\par}\vspace{0.5in}
 {\Large Group 2\par}\vspace{0.25in}
 Rafael Sanchez\\Juan Contreras\\Kyle M Hulog\\KyuHo Lee\\Luc Sanders
-\vspace{0.5in}\par Version 2.0 --- Student collaboration review\\December 7, 2026
-\vfill\begin{minipage}{0.9\textwidth}Review build. Local demo inbox is enabled; real email delivery is not connected. Group acceptance and four genuine TestRail reports remain pending. This revision does not certify completion of earlier snapshots.\end{minipage}
+\vspace{0.5in}\par Version 2.3 --- Mobile and keyboard review\\December 15, 2026
+
+\vfill\begin{minipage}{0.9\textwidth}
+Review build. Local demo inbox is enabled; real email delivery is not connected. Four TestRail reports are available. Remaining limitations and future improvements are documented.
+\end{minipage}
 \end{titlepage}
+
 \hypersetup{pageanchor=true}
 \tableofcontents\newpage
+
 \section{Version Description}
-\begin{tabularx}{\textwidth}{@{}lYl@{}}\toprule Version & Description & Added\\\midrule
+\begin{tabularx}{\textwidth}{@{}lYl@{}}
+\toprule Version & Description & Added\\
+\midrule
 1.0 & Original Snapshot 1 planning baseline; retained in Git history. & Dec. 4, 2026\\
 1.1 & Local single-user implementation and review documentation. & Dec. 6, 2026\\
-2.0 & Replaces the single-user scope with school accounts, profiles, discovery, partner invitations, private routines, and shared goals. & Dec. 7, 2026\\\bottomrule\end{tabularx}
+2.0 & Replaces the single-user scope with school accounts, profiles, discovery, partner invitations, private routines, and shared goals. & Dec. 7, 2026\\
+2.1 & Updated testing evidence and four TestRail reports. & Dec. 13, 2026\\
+2.2 & Added snapshot reflections, testing results, and future work. & Dec. 14, 2026\\
+2.3 & Mobile/keyboard fixes and independent C49/T109 acceptance; historical failure reconciliation remains open. & Dec. 15, 2026\\
+\bottomrule
+\end{tabularx}
 
 \section{Purpose and Status}
-This single document defines objectives for all four snapshots under the student collaboration scope. These are planning/acceptance gates, not retroactive completion claims. Original baseline revisions remain in Git. SRS/SDD v2.0 reflect the new implementation review.
+This single document defines objectives and reflections for all four snapshots under the student collaboration scope. Original baseline revisions remain in Git.
+
 \section{Snapshot 1: Requirements and Architecture}
-Agree on exact-domain school registration, local demo verification limits, profile fields/goals/availability, opt-in discovery, partner invitation rules, private routine/log ownership, and shared-goal consent. Review SRS/SDD, data model, workflow, scope exclusions, and page inventory. Define owners and acceptance criteria in Jira. Exit evidence: group-reviewed documents and a reproducible local account demo, with pending work identified.
+During the first snapshot, our group established the main objectives of the Fitness Tracker application, identified the required features, and divided responsibilities among five members. We developed the initial SRS, SDD, workflow diagram, and project architecture. We also identified the dependencies and tools needed for development.
+
 \section{Snapshot 2: Accounts, Search, and Invitations}
-Review account creation/login/code expiry/resend/session isolation, profile availability validation and opt-in search filters. Implement and test sending, accepting, declining, canceling, duplicate/crossed requests, and recipient-only access. Prepare/execute corresponding TestRail cases in the real workspace and export the agreed Snapshot 2 report. Update documents to match the reviewed build; preserve actual revision history.
+During the second snapshot, we implemented account registration, login, profile customization, student discovery, and partner invitations. We created 14 test cases in TestRail, of which 13 passed and one was blocked due to session expiry testing limitations. Session expiry was subsequently verified through automated testing.
+
 \section{Snapshot 3: Private Routines and Shared Goals}
-Review routine/log CRUD and filtering, private weekly goals/dashboard, mutually accepted shared targets and aggregate-only progress. Test unauthorized reads/updates, routine deletion preserving history, changing workouts affecting totals, archiving/end-partnership stopping sharing, and database restart persistence. Run/record TestRail evidence and export the agreed Snapshot 3 report. Reconcile defects and document known limits.
+During the third snapshot, we implemented workout logging, reusable routines, workout history filters, personal goals, and shared fitness goals. These features allow students to track their individual progress and work toward common goals with their workout partners. All 11 test cases in this snapshot were recorded as passed.
+
 \section{Snapshot 4: Reproduction and Release Review}
-Verify clean Docker build/non-root health, persistent storage, migration backup/unclaimed ownership, accurate setup/manual/dependency list, mobile/keyboard behavior and compiled LaTeX. Execute final regression in TestRail, export the agreed Snapshot 4 report and the instructor-specified fourth report. Review public repository for secrets/runtime data, teammate access, Jira status, and submission link. Group approval precedes a real release tag.
+During the final snapshot, we tested the application, verified the Docker configuration, and updated the project documentation. Docker successfully built and ran the application while retaining stored data after restarting.
+
+Three of the four original Snapshot 4 test cases passed. We identified a mobile responsiveness issue where the shared goal button slightly overlaps the workout partner information. Additional regression testing was conducted, with two of three follow-up cases passing and full responsive and keyboard testing remaining blocked. All four TestRail reports were uploaded to our GitHub repository.
+
+\section{Reflection}
+Future improvements include:
+
+\begin{itemize}
+\item Improving mobile responsiveness and accessibility.
+\item Implementing actual CSULA email verification.
+\item Hosting the application online so students can connect from different devices.
+\item Adding password recovery and account deletion.
+\item Expanding workout tracking and partner discovery features.
+\end{itemize}
+
 \section{TestRail Report Allocation}
-The assignment requests four documents but identifies only Snapshots 2, 3, and 4 for testing. The team must ask the instructor what the fourth report represents. A possible regression/summary report is a proposal only until confirmed. No report filenames or passed outcomes may substitute for actual exports from executed runs.
+Four TestRail reports are available in the GitHub repository, including reports for Snapshots 2, 3, and 4, and an additional regression report.
+
+The original three reports contain 29 test cases, of which 27 passed, one failed, and one was blocked. The allocation of the fourth report remains subject to instructor confirmation.
+
 \section{Project Resources}
 Repository: \url{https://github.com/rafissanch12345/fitness-tracker}.
 
 Jira: \url{https://cs3338-group2.atlassian.net/browse/FIT}.
 
-The public repository contains source and documents; it does not host the running app. Jira requires workspace access. TestRail workspace details have not been supplied.
+TestRail: \url{https://fitness.testrail.io}.
+
+Follow-up TestRail Report: \url{https://rafaelsa.testrail.io/index.php?/reports/view/4}.
+
+The public repository contains source code, project documentation, and testing reports. The application can be run locally using Python or Docker. Jira and TestRail require workspace access.
+
+\section{Mobile and Keyboard Retest --- December 15, 2026}
+Application build \texttt{d3de608} corrects skip-link routing, account/page focus, availability-slot focus, narrow native date/time layout, dialog Tab boundaries, and focus recovery after asynchronous redraws. Stable action keys identify replacement card buttons; if an action disappears, focus returns to the visible main region. Native dialog Escape and background inertness are retained.
+
+Independent current-build acceptance case C49/UI-01 passed in run R14 (T109, supplemental TestRail report 6). Chrome measured 320, 390 and 1280 pixel document widths without page overflow on all six signed-in pages and login/registration. All six dialog types passed traversal, Tab/Shift+Tab, Cancel and Escape checks at desktop and 390 pixels. Validation labels/errors, native controls, account transitions, redraw recovery and textual progress were reviewed. The fresh local backend suite passed 23 tests in 3.304 seconds; no fresh Docker run is claimed.
+
+Original group C73 remains Failed and historical C48/T107 remains Blocked because its explicit original-comment reconciliation condition requires access to the group workspace. Those records and the four earlier report PDFs are preserved. The new result covers the independently stated current-build checks; it does not certify physical devices, screen readers, other browsers, historical defect closure, or independent team acceptance. See \url{https://rafaelsa.testrail.io/index.php?/reports/view/6} and docs/testing/mobile-keyboard-2026-12-15.md for measurements, screenshots and limits. Instructor confirmation of the fourth-report allocation remains pending.
 
 \end{document}

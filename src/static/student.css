@@ -158,3 +158,19 @@ legend {font-size:.84rem;font-weight:650;margin-bottom:10px}
 }
 .filter-form .filter-actions {flex:0 0 auto;min-width:max-content}
 @media(max-width:760px){.filter-form .filter-actions{flex:1 1 100%;min-width:0}}
+
+/* Preserve readable native controls and visible keyboard focus at narrow widths. */
+summary:focus-visible {outline:3px solid #bf632d;outline-offset:4px}
+@media(max-width:480px) {
+  .form-grid {grid-template-columns:minmax(0,1fr)}
+  .availability-row {grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+  .availability-row>div:first-child {grid-column:1/-1}
+  .availability-row input,.availability-row select {min-width:0;font-size:.85rem}
+  .availability-row .icon-button {width:34px;min-width:34px}
+  .dialog-actions {flex-wrap:wrap}
+}
+@media(max-width:360px) {
+  .availability-row {grid-template-columns:minmax(0,1fr) 36px}
+  .availability-row>div {grid-column:1/-1}
+  .availability-row>.icon-button {grid-column:2;justify-self:end}
+}

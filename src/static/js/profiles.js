@@ -16,9 +16,12 @@ export function setupProfiles(ctx) {
       if(type==='select')DAYS.forEach((day,index)=>option(input,index,day));else input.type='time';input.value=slot[key];
       wrap.append(label,input);row.append(wrap);
     }
-    const remove=button('×',()=>row.remove(),'icon-button');remove.setAttribute('aria-label','Remove availability slot');row.append(remove);$('#availability-list').append(row);
+    const remove=button('×',()=>{
+      const next=row.nextElementSibling,previous=row.previousElementSibling;row.remove();
+      (next?.querySelector('select')||previous?.querySelector('select')||$('#add-availability')).focus();
+    },'icon-button');remove.setAttribute('aria-label','Remove availability slot');row.append(remove);$('#availability-list').append(row);
   }
-  $('#add-availability').addEventListener('click',()=>addSlot());
+  $('#add-availability').addEventListener('click',()=>{addSlot();$('#availability-list .availability-row:last-child select')?.focus();});
   bindForm('profile-form',async form=>{
     const input=values(form),data=new FormData(form);
     const slots=$$('.availability-row',form).map(row=>({day:Number($('[data-slot-field="day"]',row).value),start:$('[data-slot-field="start"]',row).value,end:$('[data-slot-field="end"]',row).value}));
@@ -45,7 +48,7 @@ export function setupProfiles(ctx) {
     const availability=el('details','student-availability');availability.append(el('summary','',`${student.availability.length} available time slot${student.availability.length===1?'':'s'} · Pacific`));
     const list=el('ul');student.availability.forEach(slot=>list.append(el('li','',`${DAYS[slot.day]} · ${slot.start}–${slot.end}`)));availability.append(list);article.append(availability);
     const relation=student.relationship.status;
-    if(relation==='none')article.append(button('Invite to partner ↗',()=>ctx.openInvite(student),'primary full-width'));
+    if(relation==='none')article.append(button('Invite to partner ↗',()=>ctx.openInvite(student),'primary full-width',`student-${student.id}-invite`));
     else if(relation==='incoming')article.append(button('Review incoming invitation',()=>{location.hash='invitations';},'secondary full-width'));
     else article.append(el('p','relationship-status',relation==='partner'?'✓ You’re workout partners':'↗ Invitation pending'));
     return article;

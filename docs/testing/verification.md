@@ -1,3 +1,25 @@
+# Current testing update — December 15, 2026 Pacific
+
+Mobile and keyboard acceptance passed after fixes on application `d3de608`. See [the executed checklist, fixes, dimensions, screenshots and limitations](mobile-keyboard-2026-12-15.md), [Passed T109](https://rafaelsa.testrail.io/index.php?/tests/view/109) and [report 6](https://rafaelsa.testrail.io/index.php?/reports/view/6). Fresh backend regression: **23 tests passed in 3.304 seconds**. Original C73 and C48/T107 retain their historical statuses pending original-comment reconciliation. This is an independent current-build check, not group milestone sign-off.
+
+---
+
+# Historical testing update — December 13, 2026 Pacific
+
+Tested build: **72fb246**; application code unchanged from **56515f3**. The current public build was refreshed before the follow-up. Command `python -m unittest discover -s tests -v` passed **23 tests in 3.338 seconds** under Python 3.13.3 using isolated temporary databases and synthetic students.
+
+A separate local preview server at 127.0.0.1:8083 was used for browser checks: synthetic registration and local inbox verification; wrong password produced the generic rejection; correct password restored verified private navigation; logout returned the account screen. The routine dialog initially focused its close button, Tab moved to routine-name, and Escape restored focus to add-routine. These observed checks do not establish full mobile/keyboard acceptance.
+
+A requested 390x844 browser override was not applied to the app tab: measured inner/client/scroll widths were all 1039. It was reset. Therefore no fresh 390px pass is claimed. Original group C73 remains Failed; the full follow-up is recorded Blocked pending original failure details and valid mobile/keyboard retesting.
+
+Three group TestRail report PDFs were inspected from the repository, and a fourth report was generated from real recorded follow-up results in the accessible rafaelsa workspace. New run [R13](https://rafaelsa.testrail.io/index.php?/runs/view/13) and [report 4](https://rafaelsa.testrail.io/index.php?/reports/view/4): **2 passed, 1 blocked, 0 untested**. The automated-suite result represents 23 subchecks under one TestRail case. See [the report register](README.md) for exact source workspaces, original results, time zones and remaining review requirements. Four PDFs are present; milestone acceptance and instructor confirmation of the fourth allocation remain pending.
+
+---
+
+## Historical local review — December 7, 2026
+
+The following is preserved as the earlier review record, not a claim that its pending TestRail status remains current.
+
 # Executed verification — student collaboration v2.0
 
 Review date: December 7, 2026 (America/Los_Angeles). This replaces the v1.1 result summary; previous results remain in Git history. These observations are not TestRail exports or independent team acceptance.
@@ -27,7 +49,7 @@ A desktop search-form action-width issue was fixed during review and reloaded. S
 - Existing volume was upgraded; legacy-status reported zero unclaimed workouts/goals in that volume. Seeded v1 preservation and conflict cases were exercised independently by automated tests.
 - All six LaTeX sources compiled with Tectonic. All 33 rendered pages were visually reviewed. Sources remain the required submission documents; compiled review PDFs are supplied separately.
 
-## Remaining evidence and limitations
+## Limitations recorded on December 7 (historical)
 
 29 manual TestRail cases are prepared, including separate routine add/edit/delete cases. They have not been imported or executed in a TestRail workspace because its URL is unknown. **Four genuine TestRail reports are still outstanding.** The fourth report allocation needs instructor clarification.
 
