@@ -110,3 +110,8 @@ Real SMTP delivery, multi-device HTTPS deployment, account recovery/deletion UI,
 - Partnership acceptance does not automatically activate shared goals.
 - Synthetic test accounts were used.
 - Group review and actual TestRail ST-12 execution remain pending.
+
+### Final submission clarification
+
+The merged main branch contains four genuine TestRail PDF reports in docs/testing/reports. Earlier statements about missing reports describe the previous review state. Independent team approval, historical test-result reconciliation, and instructor confirmation of the fourth report allocation remain pending.
+
