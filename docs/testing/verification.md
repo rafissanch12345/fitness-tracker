@@ -54,3 +54,64 @@ A desktop search-form action-width issue was fixed during review and reloaded. S
 29 manual TestRail cases are prepared, including separate routine add/edit/delete cases. They have not been imported or executed in a TestRail workspace because its URL is unknown. **Four genuine TestRail reports are still outstanding.** The fourth report allocation needs instructor clarification.
 
 Real SMTP delivery, multi-device HTTPS deployment, account recovery/deletion UI, broad accessibility testing and independent group review are not completed. Mocked TLS transport is not proof of real delivery. Local demo verification does not establish actual mailbox ownership or enrollment. Jira tasks remain open for human review rather than asserting teammates completed work.
+
+## December 18, 2026 recheck
+
+### LaTeX compilation and visual review
+
+- Recompiled all six LaTeX source documents using `latexmk -pdf -interaction=nonstopmode -halt-on-error`.
+- All six documents compiled successfully: design-spec, group2_SDD, group2_SRS, snapshot-objectives, user-manual, and workflow.
+- Generated PDFs totaled 33 pages.
+- Opened the generated PDFs in macOS Preview and visually reviewed all six documents.
+- Documents opened successfully and appeared readable, with no obvious text clipping or overlapping content.
+- The documents use primarily written explanations; pictures and tables were not included. They were not required for the reviewed content.
+- Generated PDFs and temporary LaTeX build files were kept in `/tmp/fitness-tracker-latex-build/`, outside the project repository.
+- This recheck confirms document compilation and visual review; it does not replace the separate TestRail execution or independent group review requirements.
+
+### Workout functionality and accessibility review
+
+- Successfully created and saved workout records.
+- Confirmed saved workouts appeared in workout history.
+- Confirmed workout records persisted after logout and login.
+- Rapid duplicate submission resulted in only one workout record.
+- Required field validation displayed an error.
+- Keyboard navigation using Tab and Enter worked.
+- Visible keyboard focus and input labels were reviewed.
+- Delete confirmation and workout deletion worked.
+- Application layout was reviewed on desktop and iPhone.
+- Empty workout history displayed the expected message.
+- Application refreshed and returned to the workout page successfully.
+- Source inspection confirmed loading-screen implementation, accessible action labels, aria-busy attributes, and disabled submission buttons.
+- The transient loading message was not visually confirmed.
+- Screenshots were collected as supporting evidence.
+
+### Automated testing
+
+- Executed python -m unittest discover -s tests -v.
+- All 23 automated tests passed.
+
+### Release documentation review
+
+- Reviewed the eight pinned Python dependencies in requirements.txt.
+- Reviewed the document inventory and recent Git version history.
+- Reviewed GETTING-STARTED.md and outstanding submission requirements.
+- Independent team approval and genuine TestRail reports remain outstanding.
+
+### FIT-11: Recipient-only acceptance of partner requests
+
+- Reviewed build v2.0 against SRS IN-02.
+- All six collaboration tests passed in 1.089 seconds.
+- One supplemental automated test passed in 0.184 seconds.
+- Confirmed recipient-only invitation acceptance.
+- Sender and outsider acceptance attempts returned HTTP 404.
+- Repeated responses returned HTTP 409.
+- Confirmed exactly one partnership appears for both accounts.
+- Private workout logs remain protected.
+- Partnership acceptance does not automatically activate shared goals.
+- Synthetic test accounts were used.
+- Group review and actual TestRail ST-12 execution remain pending.
+
+### Final submission clarification
+
+The merged main branch contains four genuine TestRail PDF reports in docs/testing/reports. Earlier statements about missing reports describe the previous review state. Independent team approval, historical test-result reconciliation, and instructor confirmation of the fourth report allocation remain pending.
+

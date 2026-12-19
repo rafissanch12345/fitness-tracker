@@ -125,3 +125,11 @@ flowchart TD
   G --> T[Two members see weekly totals only]
   S --> O[Owner sees private routines, logs and personal dashboard]
 ```
+
+## Final Project Presentation
+
+CS3338 - Software Engineering Tools
+Fall 2026 - Group 2
+
+[Watch our final project presentation on YouTube](https://www.youtube.com/watch?v=lG30-TelJyg)
+
