@@ -74,3 +74,17 @@ Real SMTP delivery, multi-device HTTPS deployment, account recovery/deletion UI,
 - Reviewed the document inventory and recent Git version history.
 - Reviewed GETTING-STARTED.md and outstanding submission requirements.
 - Independent team approval and genuine TestRail reports remain outstanding.
+
+### FIT-11: Recipient-only acceptance of partner requests
+
+- Reviewed build v2.0 against SRS IN-02.
+- All six collaboration tests passed in 1.089 seconds.
+- One supplemental automated test passed in 0.184 seconds.
+- Confirmed recipient-only invitation acceptance.
+- Sender and outsider acceptance attempts returned HTTP 404.
+- Repeated responses returned HTTP 409.
+- Confirmed exactly one partnership appears for both accounts.
+- Private workout logs remain protected.
+- Partnership acceptance does not automatically activate shared goals.
+- Synthetic test accounts were used.
+- Group review and actual TestRail ST-12 execution remain pending.
